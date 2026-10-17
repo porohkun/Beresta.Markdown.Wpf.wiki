@@ -46,9 +46,8 @@ private void OnTaskToggled(object? sender, MdTaskToggledEventArgs e)
 }
 ```
 
-With a binding, write the new text into your view model instead of `Viewer.Markdown`: setting the
-property directly would replace the binding. The text is applied as edits, so the rest of the document
-does not move — see [Live Preview](Live-Preview).
+The text is applied as edits, so the rest of the document does not move — see
+[Live Preview](Live-Preview).
 
 ## Copying and the look
 

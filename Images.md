@@ -24,7 +24,7 @@ linked image opens its link like a text link does.
 
 An `<img>` tag on its own line, `<a href><img></a>` and `<picture>` are images too, and
 `<p align="center">` centers them — see
-[Supported Markdown → HTML from READMEs](Supported-Markdown#html-from-readmes).
+[How It Renders → HTML from READMEs](How-It-Renders#html-from-readmes).
 
 ## Where images come from
 

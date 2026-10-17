@@ -117,7 +117,7 @@ It is the usual table of the theme: selected by cells and copied as Markdown as 
 
 ## Properties card
 
-`PropertiesCard`: the [front matter](Supported-Markdown#front-matter) at the start of the document is a
+`PropertiesCard`: the [front matter](How-It-Renders#front-matter-is-not-drawn) at the start of the document is a
 «key — value» table. Values are parsed only to be shown: `key: value` with or without quotes; lists
 `[a, b]` and `- a` lines become one line with commas; `|` and `>` text keeps its lines; anything nested
 is shown as text. The parsed data is not given out: the text of the block is still in `FrontMatter`,

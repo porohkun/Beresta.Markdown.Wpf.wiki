@@ -95,8 +95,8 @@ private void OnCopy(object sender, ExecutedRoutedEventArgs e)
 By default the viewer has a menu with «Copy», «Copy as Markdown» and «Select All». Its captions are
 theme keys — translate them as described in [Theming](Theming#interface-strings).
 
-Your own menu is the ordinary `ContextMenu` property. Point the commands at the viewer with
-`CommandTarget`: otherwise they go to the element with keyboard focus.
+Your own menu is the ordinary `ContextMenu` property; its commands are pointed at the viewer with
+`CommandTarget`.
 
 **`MainWindow.xaml`**:
 

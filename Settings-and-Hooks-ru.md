@@ -1,0 +1,105 @@
+﻿[English](Settings-and-Hooks) | **Русский**
+
+Всё, что можно настроить у вьюера, и все места, где можно вмешаться, — на одной странице. В строке
+сказано, что происходит по умолчанию и как это поменять; подробности и примеры — на страницах по
+ссылкам. Свойства с пометкой *наследуется* можно задать один раз на окне или списке вьюеров.
+
+## Документ
+
+| Что | По умолчанию | Как поменять |
+|---|---|---|
+| `Markdown` | пусто | текст документа; новое значение ложится правками — [Живой предпросмотр](Live-Preview-ru) |
+| `MarkdownPipeline` | `UseAdvancedExtensions()` + `UseYamlFrontMatter()` | свой конвейер Markdig включает и выключает элементы — [Что поддерживается](Supported-Markdown-ru#включение-и-выключение) |
+| `Extensions` | пусто | свои расширения, готовые и наборы; одна коллекция на много вьюеров через стиль — [Расширения](Extensions-ru#общие-расширения-на-много-вьюеров), [Наборы](Kit-Sets-ru) |
+| `BaseUri` | нет: картинка с относительным адресом показывает alt | адрес документа — [Картинки](Images-ru#откуда-берутся-картинки) |
+| `FrontMatter` | только чтение | текст front matter без разбора — [Как рисует вьюер](How-It-Renders-ru#front-matter-не-рисуется) |
+| `TextMap` | только чтение | текст документа, его заголовки и якоря — [Выделение](Selection-ru#позиции-текстовая-карта) |
+
+## Ссылки
+
+| Что | По умолчанию | Как поменять |
+|---|---|---|
+| `MarkdownLink.Navigate` — всплывающее маршрутизируемое событие | не обработано: якорь прокручивает, остальное уходит открывателю ссылок | обработать, чтобы взять щелчок на себя: свои схемы, любая ссылка — [Ссылки приложения](Application-Links-ru#событие-navigate) |
+| `MarkdownLink.Command` — вложенное свойство | нет | команда вместо обработчика; параметр — ссылка — [Ссылки приложения](Application-Links-ru#команда-вместо-обработчика) |
+| `MarkdownLink.Opener` — вложенное свойство, наследуется | `MdSystemLinkOpener`: веб и почту отдаёт системе, остальное не открывает | свой `IMdLinkOpener`; `{x:Null}` — ни одна ссылка не уходит из приложения — [Ссылки приложения](Application-Links-ru#свой-открыватель-ссылок) |
+| `MarkdownLink.ActivateCommand`, `MarkdownLink.Activate(element, href)` | — | контрол твоего виджета идёт по ссылке так же, как ссылка в тексте — [Расширения](Extensions-ru#ссылка-из-виджета) |
+
+## Картинки
+
+| Что | По умолчанию | Как поменять |
+|---|---|---|
+| `ImageLoader` | `MdImageLoader`: `http`, `https`, файлы, `pack://`, `data:` | свой `IMdImageLoader`; `{x:Null}` — alt вместо картинок — [Картинки](Images-ru#свой-загрузчик) |
+
+## Выделение и копирование
+
+| Что | По умолчанию | Как поменять |
+|---|---|---|
+| `IsSelectionEnabled` | `True` | `False` — ничего не выделяется — [Выделение](Selection-ru#выключить-выделение) |
+| `SelectionBrush` | ключ темы `Md.Selection.Brush` | любая полупрозрачная кисть — [Выделение](Selection-ru#выключить-выделение) |
+| `MdSelection.IsInteractive` — вложенное свойство | выделение не начинается на кнопках, флажках, полях ввода, списках, полосах прокрутки | `True` на своём элементе, который сам обрабатывает мышь — [Выделение](Selection-ru#мышь-и-клавиатура) |
+| `SelectionChanged` — событие | — | отозваться на новое выделение — [Выделение](Selection-ru#что-выделено) |
+| `IsCopyEnabled` | `True`: Ctrl+C берёт вьюер | `False` — Ctrl+C уходит к привязке команды приложения — [Копирование](Copying-ru#ctrlc-отдаётся-приложению) |
+| `DataObject.Copying` — событие перед буфером обмена | — | добавить свой формат или отменить копирование — [Копирование](Copying-ru#своё-в-копировании) |
+| `MarkdownViewer.CopyMarkdownCommand` | Ctrl+Shift+C и контекстное меню | своя кнопка — [Копирование](Copying-ru#копировать-как-markdown) |
+| `ContextMenu` | «Копировать», «Копировать как Markdown», «Выделить всё»: ресурс `Md.ContextMenu` | своё меню; `{x:Null}` — без меню — [Копирование](Copying-ru#контекстное-меню) |
+| `Decorations` | нет | подсвеченные куски: найденное, изменённые строки — [Подсветка найденного](Search-Highlighting-ru) |
+
+## Задачи, код, номера строк
+
+| Что | По умолчанию | Как поменять |
+|---|---|---|
+| `CanToggleTasks` — наследуется | `False`: флажки только показывают состояние | `True` и обработчик `TaskToggled`, который правит текст — [Списки задач](Task-Lists-ru#переключение-задач) |
+| `TaskToggled` — всплывающее маршрутизируемое событие | — | место `[ ]` в исходнике и нужное состояние — [Списки задач](Task-Lists-ru#переключение-задач) |
+| `ShowCodeCopyButton` — наследуется | `True` | `False` прячет кнопку копирования блоков кода — [Блоки кода](Code-Blocks-ru#кнопка-копирования) |
+| `ShowCodeLineNumbers` — наследуется | `False` | `True` нумерует строки внутри блоков кода — [Блоки кода](Code-Blocks-ru#номера-строк-в-коде) |
+| `ShowSourceLineNumbers` | `False` | `True` показывает номера строк исходника на полях — [Номера строк](Line-Numbers-ru) |
+
+## Прокрутка
+
+| Что | По умолчанию | Как поменять |
+|---|---|---|
+| `ViewportChanged` — событие | — | видимая часть могла сместиться: оглавление, строка состояния — [Ссылки и якоря](Links-and-Anchors-ru#оглавление) |
+| `NestedScroll.PassWheelToParent` — вложенное свойство | стоит на таблицах и блоках кода вьюера | `True` на `ScrollViewer` своего виджета — [Прокрутка и виртуализация](Scrolling-and-Virtualization-ru#вложенная-прокрутка) |
+| `MdScrollSync` | — | два вьюера прокручиваются вместе — [Строки исходника и две панели](Source-Lines-and-Two-Panes-ru#две-панели) |
+
+## Вид
+
+| Что | По умолчанию | Как поменять |
+|---|---|---|
+| ключи темы `Md.<Блок>.<Свойство>` | тема вьюера | перекрыть в ресурсах: цвета, размеры, отступы — [Тема](Theming-ru) |
+| подписи интерфейса: `Md.ContextMenu.*`, `Md.CodeBlock.CopyToolTip`, `Md.Callout.<Вид>.Title`, `Md.Details.Title` | по-английски | перевести в ресурсах — [Тема](Theming-ru#подписи-интерфейса) |
+| стили `Md.<Блок>.Style` | тема вьюера | свой шаблон контрола блока — [Стили и шаблоны](Styles-and-Templates-ru#стили-блоков) |
+| `StyleProvider` | `Md.DefaultStyleProvider` | `MdStyleProvider` с `BasedOn` и своими шаблонами блоков — [Стили и шаблоны](Styles-and-Templates-ru#шаблоны-блоков) |
+| `AutomationProperties.Name` | нет | имя документа для экранных дикторов — [Доступность](Accessibility-ru) |
+
+## Свой синтаксис
+
+| Что | Зачем |
+|---|---|
+| `MdExtension` | расширение: свой разбор, модель виджета и его шаблон — [Расширения](Extensions-ru#устройство) |
+| `MdExtensionSet` | несколько расширений как одно — [Расширения](Extensions-ru#наборы-расширений) |
+| `IMdTextSource`, `IMdCopyText`, `IMdMarkdownText` | как виджет выделяется и копируется — [Расширения](Extensions-ru#текст-виджета) |
+| `CreateState`, `MdWidget.State`, `IMdClickableState` | состояние виджета, которое живёт дольше его контрола — [Расширения](Extensions-ru#состояние-виджета) |
+
+## Готовые расширения
+
+| Что | Где | По умолчанию | Как поменять |
+|---|---|---|---|
+| `Without` | любой набор | подключены все части | части, которые набор не подключает, — [Наборы](Kit-Sets-ru#выключение-частей) |
+| `Resolver` | `WikiLinks`, `WikiEmbeds`, `Mentions`, `GitHubSet`, `ObsidianSet`, `ChatSet` | любая страница есть, имя — как написано | свой `IMdLinkResolver` — [Связи](Kit-Links-ru#подключение) |
+| `Templates`, `IssueTemplates` | `IssueLinks`; `GitHubSet`, `GitLabSet` | шаблонов нет: `#123` остаётся текстом | префикс и адрес с `{0}` — [Связи](Kit-Links-ru#ссылки-на-задачи) |
+| `LoadThumbnails` | `VideoCards`, `Shortcodes`, `HackMDSet` | `True` | `False` — без превью из сети — [Медиа и данные](Kit-Media-ru#карточки-видео) |
+| `Handlers`, `ShortcodeHandlers` | `Shortcodes`; `HackMDSet` | `youtube`, `vimeo`, `gist`, `pdf`, `toc` | свои имена со своими виджетами — [Медиа и данные](Kit-Media-ru#шорткоды) |
+| `AllowDecisions`, событие `CriticMarkup.Decided` | `CriticMarkup` | `False`: кнопок нет | «принять» и «отклонить» у каждой правки — [Чипы и работа над текстом](Kit-Text-ru#criticmarkup) |
+
+## Что можно вызвать
+
+| Члены | Зачем |
+|---|---|
+| `Select(start, length)`, `SelectAll()`, `ClearSelection()` | поменять выделение — [Выделение](Selection-ru#выделение-из-кода) |
+| `SelectionStart`, `SelectionLength`, `SelectedText`, `SelectedMarkdown` | прочитать выделение — [Выделение](Selection-ru#что-выделено) |
+| `Copy()`, `CopyMarkdown()` | скопировать выделенное — [Копирование](Copying-ru) |
+| `ScrollToAnchor`, `ScrollToRange`, `ScrollToSourceLine` | прокрутить к месту — [Ссылки и якоря](Links-and-Anchors-ru#прокрутка-к-месту) |
+| `GetRangeRects`, `GetRangeBounds`, `GetPositionFromPoint` | где кусок текста на экране — [Выделение](Selection-ru#где-текст-на-экране) |
+| `GetSourceLineOffset`, `GetSourceLineAt`, `GetVisibleSourceLine` | строки исходника и позиции — [Строки исходника и две панели](Source-Lines-and-Two-Panes-ru#строки-из-кода) |
+| `TextMap.RangeOfSourceLines`, `TextMap.SourceLineOf`, `TextMap.Headings`, `MdTextMap.AnchorOf` | текстовая карта, строки исходника, заголовки — [Выделение](Selection-ru#позиции-текстовая-карта), [Ссылки и якоря](Links-and-Anchors-ru#оглавление) |

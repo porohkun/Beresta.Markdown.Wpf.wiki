@@ -1,63 +1,50 @@
 ﻿**English** | [Русский](Home-ru)
 
-Markdig.Wpf.Viewer is a WPF control that shows Markdown as native WPF elements:
-[Markdig](https://github.com/xoofx/markdig) parses the text, WPF templates draw it. No browser, no
-HTML in between.
+Markdig.Wpf.Viewer is a WPF control that shows Markdown. [Markdig](https://github.com/xoofx/markdig)
+parses the text, and the viewer draws it with WPF controls and templates.
 
 ![The viewer in the showcase theme](images/overview.png)
 
-What you get:
+## Why this viewer
 
-- **One control in your own scrolling.** The viewer creates only the blocks you can see, so a long
-  document, a page with other content around it or a chat list of messages stays fast.
-- **Text like in a document.** Selection runs across paragraphs, lists and tables; copying puts plain
-  text, Markdown and HTML on the clipboard at once.
-- **Navigation.** Links open in the browser, anchors and footnotes scroll inside the document, headings
-  give a table of contents, and your application can take over any link.
-- **Your look.** Every color, font and margin is a resource key; any block can get your own template.
-- **Your syntax.** Extensions turn your own Markdown constructs into your own widgets.
-- **Source lines.** The viewer maps source lines to screen positions and back: line numbers, sync with
-  an editor, two panes side by side.
+- **Its own fast native rendering.** Markdown becomes real WPF controls, with no browser and no HTML
+  in between — see [How It Renders](How-It-Renders).
+- **Full virtualization.** Only the blocks you see are created: in a `ScrollViewer`, on a page next to
+  other content, inside a list of messages — see [Scrolling and Virtualization](Scrolling-and-Virtualization).
+- **Selection like in a document.** One selection runs across paragraphs, lists, tables and code, even
+  through blocks out of view; copying puts plain text, Markdown and HTML on the clipboard — see
+  [Selection](Selection) and [Copying](Copying).
+- **Easy to extend.** Your own syntax becomes your own widgets, and built-in syntax can be taken over —
+  see [Extensions](Extensions).
+- **Easy to restyle.** Every color, font and margin is a resource key, and any kind of block can get
+  your own template — see [Theming](Theming) and [Styles and Templates](Styles-and-Templates).
+- **Many Markdown elements, only the ones you need.** CommonMark, Markdig extensions and HTML from
+  READMEs out of the box; the syntax of GitHub, GitLab, Obsidian, MkDocs, Docusaurus, HackMD and chats
+  as ready-made extensions, one by one or as sets — see [Supported Markdown](Supported-Markdown).
 
-## Documentation
+Also: a [live preview](Live-Preview) that does not flicker, [source line numbers](Line-Numbers),
+[sync with an editor and two panes](Source-Lines-and-Two-Panes),
+[search highlighting](Search-Highlighting), [screen reader support](Accessibility).
 
-**Basics**
+## Where to go
 
-- [Getting Started](Getting-Started) — install, connect the theme, show the first document
-- [Supported Markdown](Supported-Markdown) — what is drawn and how
-- [Scrolling and Virtualization](Scrolling-and-Virtualization) — where to put the viewer
-
-**Working with Text**
-
-- [Selection](Selection) — mouse, keyboard, selection from code, positions on screen
-- [Copying](Copying) — clipboard formats, your own copy logic, context menu
-- [Links and Anchors](Links-and-Anchors) — anchors, table of contents, scrolling to a place
-- [Accessibility](Accessibility) — screen readers and keyboard
-
-**Appearance**
-
-- [Theming](Theming) — theme keys, dark theme, interface strings
-- [Styles and Templates](Styles-and-Templates) — inline styles, block styles and templates
-- [Code Blocks](Code-Blocks) — header, copy button, line numbers inside code
-- [Line Numbers](Line-Numbers) — source line numbers in the margin
-
-**Extensibility and Integration**
-
-- [Extensions](Extensions) — your own syntax, widgets and their state, overriding built-in syntax
-- [Images](Images) — sizes, sources, your own loader
-- [Task Lists](Task-Lists) — check boxes your application toggles
-- [Application Links](Application-Links) — links into your application, your own link opener
-- [Source Lines and Two Panes](Source-Lines-and-Two-Panes) — sync with an editor, side-by-side diff
-- [Live Preview](Live-Preview) — text that changes while you look at it
-- [Search Highlighting](Search-Highlighting) — highlighting found text and other ranges
-
-**Ready-made Extensions**
-
-- [Sets](Kit-Sets) — the syntax of GitHub, GitLab, Obsidian, MkDocs, Docusaurus, HackMD or a chat in one line
-- [Callouts and Collapsibles](Kit-Callouts) — Obsidian callouts, MkDocs admonitions, `:::kind` containers
-- [Links and References](Kit-Links) — wiki links, tags, mentions, issue links, a table of contents in place
-- [Chips and Text Review](Kit-Text) — chips, color codes, CriticMarkup, comments, spoilers, task statuses
-- [Media and Data](Kit-Media) — video cards, emoji, shortcodes, tables from CSV, a properties card
+| I want to | Page |
+|---|---|
+| compare the viewer with other ways to show Markdown in WPF | [Comparison](Comparison) |
+| put the viewer into my application | [Getting Started](Getting-Started) |
+| see every setting and every place to hook in | [Settings and Hooks](Settings-and-Hooks) |
+| know which Markdown is drawn and how to turn it on and off | [Supported Markdown](Supported-Markdown) |
+| connect the syntax of GitHub, Obsidian or another program | [Sets](Kit-Sets) |
+| open links of my application myself | [Application Links](Application-Links) |
+| change colors and fonts, add a dark theme | [Theming](Theming) |
+| draw a kind of block my own way | [Styles and Templates](Styles-and-Templates) |
+| add my own syntax | [Extensions](Extensions) |
+| show a chat or a feed of messages | [Scrolling and Virtualization](Scrolling-and-Virtualization#in-a-virtualized-list) |
+| show a preview next to an editor | [Live Preview](Live-Preview) |
+| find and highlight text | [Search Highlighting](Search-Highlighting) |
+| let users tick tasks | [Task Lists](Task-Lists) |
+| load images from my own storage | [Images](Images#your-own-loader) |
+| decide what is copied | [Copying](Copying) |
 
 ## Showcase
 

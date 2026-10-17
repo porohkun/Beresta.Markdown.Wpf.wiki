@@ -31,7 +31,7 @@ Viewer.Extensions.Add(new ObsidianCallouts());
 
 ## Kinds
 
-All three draw the same [callouts](Supported-Markdown#callouts). Besides the five GitHub kinds there
+All three draw the same [callouts](How-It-Renders#callouts-of-any-kind). Besides the five GitHub kinds there
 are ten more, each with its own color, icon and title — the theme keys `Md.Callout.<Kind>.Brush`,
 `.Icon` and `.Title`, see [Theming → Callout kinds](Theming#callout-kinds). Letter case does not
 matter. Another name of a kind gets the look of that kind and keeps itself as the title.

@@ -1,7 +1,8 @@
 ﻿**English** | [Русский](Search-Highlighting-ru)
 
 `Decorations` paints ranges of the text map with brushes: found text, changed lines, comments,
-anything your application marks. Decorations are drawn under the text and under the selection.
+anything your application marks. Decorations are drawn over the text, so keep their brushes
+semi-transparent; the selection is drawn over the decorations.
 
 ![Found words highlighted next to a selection](images/selection.png)
 

@@ -105,5 +105,4 @@ private void OnViewportChanged(object? sender, EventArgs e)
 }
 ```
 
-The list updates by itself when the text changes: a new text builds a new map. To indent nested
-headings, bind the margin of an item to `Level` through a converter.
+A new text builds a new map, so the list follows the text; `Level` tells how deep a heading is.

@@ -23,7 +23,7 @@ The logo in a line of text: <img src="images/logo.png" alt="Logo" width="120" he
 открывает свою ссылку, как текстовая.
 
 Тег `<img>` своей строкой, `<a href><img></a>` и `<picture>` — тоже картинки, а `<p align="center">`
-ставит их по центру — см. [Что рисуется → HTML из README](Supported-Markdown-ru#html-из-readme).
+ставит их по центру — см. [Как рисует вьюер → HTML из README](How-It-Renders-ru#html-из-readme).
 
 ## Откуда берутся картинки
 

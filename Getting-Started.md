@@ -1,4 +1,4 @@
-﻿**English** | [Русский](Getting-Started-ru)
+**English** | [Русский](Getting-Started-ru)
 
 The viewer is a library: you add it to a WPF application, connect its theme once and put
 `MarkdownViewer` where the document should be.
@@ -13,16 +13,6 @@ As a NuGet package.
 
 ```bash
 dotnet add package Markdig.Wpf.Viewer
-```
-
-Or as a Git submodule with a project reference — handy when you change the viewer together with your
-application.
-
-**Terminal**, in the root of your repository:
-
-```bash
-git submodule add https://github.com/porohkun/Markdig.Wpf.Viewer.git external/Markdig.Wpf.Viewer
-dotnet add YourApp/YourApp.csproj reference external/Markdig.Wpf.Viewer/Markdig.Wpf.Viewer/Markdig.Wpf.Viewer.csproj
 ```
 
 ## Connect the theme
@@ -76,25 +66,17 @@ Viewer.Markdown = """
     """;
 ```
 
-With MVVM bind the text as usual: `Markdown="{Binding Text}"`. A new value is applied to the shown
-document as edits, so a text that changes often is fine — see [Live Preview](Live-Preview).
+`Markdown` can be bound: `Markdown="{Binding Text}"`. A new value is applied to the shown document as
+edits, so a text that changes often is fine — see [Live Preview](Live-Preview).
 
-The font and the text color come from your application: the viewer inherits them from the window like
-any other control and sets only sizes, margins and accents.
+The viewer does not set the font and the color of the text: they come from your window. The theme
+sets only sizes, margins and accents.
 
-## XAML namespaces
+## Next steps
 
-The examples in this wiki use these prefixes:
-
-| Prefix | Namespace | What is there |
-|---|---|---|
-| `mdv` | `clr-namespace:MarkdigWpfViewer;assembly=Markdig.Wpf.Viewer` | `MarkdownViewer`, `MarkdownLink` |
-| `s` | `clr-namespace:MarkdigWpfViewer.Styling;assembly=Markdig.Wpf.Viewer` | `MdStyleProvider` |
-| `p` | `clr-namespace:MarkdigWpfViewer.Presenters;assembly=Markdig.Wpf.Viewer` | controls for block templates |
-| `vm` | `clr-namespace:MarkdigWpfViewer.ViewModels;assembly=Markdig.Wpf.Viewer` | models of blocks and inlines |
-| `mdx` | `clr-namespace:MarkdigWpfViewer.Extensions;assembly=Markdig.Wpf.Viewer` | `MdWidget`, `MdExtensionCollection` |
-| `sel` | `clr-namespace:MarkdigWpfViewer.Selection;assembly=Markdig.Wpf.Viewer` | `MdSelection` |
-| `b` | `clr-namespace:MarkdigWpfViewer.Behaviors;assembly=Markdig.Wpf.Viewer` | `NestedScroll` |
-| `local` | `clr-namespace:YourApp` | your classes from the examples |
-
-The C# namespaces are the same: `MarkdigWpfViewer`, `MarkdigWpfViewer.Selection` and so on.
+- Open the links of your application, or decide what happens with every link —
+  [Application Links](Application-Links).
+- Change colors and fonts, add a dark theme — [Theming](Theming).
+- Connect the syntax of GitHub, Obsidian or another program — [Sets](Kit-Sets).
+- Show a chat or a feed — [Scrolling and Virtualization](Scrolling-and-Virtualization#in-a-virtualized-list).
+- See everything that can be set or hooked — [Settings and Hooks](Settings-and-Hooks).

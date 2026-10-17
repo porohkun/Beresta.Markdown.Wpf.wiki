@@ -8,8 +8,7 @@ application, a window or a viewer applies at once — even while the application
 
 ## Overriding keys
 
-A key defined closer to the viewer wins: the viewer's resources, then the window's, then the
-application's. Inside one dictionary, its own keys win over its merged dictionaries.
+A key is overridden in the resources of the application, a window or one viewer.
 
 **`App.xaml`**, the application resources (`xmlns:sys="clr-namespace:System;assembly=System.Runtime"`
 on the root element):
@@ -52,9 +51,7 @@ application.
 ## Dark theme
 
 A dark theme is one more dictionary with the same keys, merged after the theme of the viewer and
-removed to go back. Keys defined right in `Application.Resources` win over any merged dictionary, so
-keep the light values in a dictionary of their own too. The text color and the background come from
-your window, so switch them there.
+removed to go back. The text color and the background come from your window, so switch them there.
 
 **`Themes/MarkdownDark.xaml`**, a resource dictionary in your application:
 
@@ -83,26 +80,6 @@ your window, so switch them there.
 </ResourceDictionary>
 ```
 
-**`App.xaml.cs`**, in the application class:
-
-```csharp
-private ResourceDictionary? _dark;
-
-public void SetDarkMarkdown(bool dark)
-{
-    if (dark && _dark is null)
-    {
-        _dark = new ResourceDictionary { Source = new Uri("pack://application:,,,/YourApp;component/Themes/MarkdownDark.xaml") };
-        Resources.MergedDictionaries.Add(_dark);
-    }
-    else if (!dark && _dark is not null)
-    {
-        Resources.MergedDictionaries.Remove(_dark);
-        _dark = null;
-    }
-}
-```
-
 ## Interface strings
 
 The captions of the context menu, the name of the code copy button, the titles of callout kinds and
@@ -126,7 +103,7 @@ application resources.
 
 ## Callout kinds
 
-A [callout](Supported-Markdown#callouts) kind looks the way three keys say: `Md.Callout.<Kind>.Brush`
+A [callout](How-It-Renders#callouts-of-any-kind) kind looks the way three keys say: `Md.Callout.<Kind>.Brush`
 is the color of the bar, the icon and the title, `Md.Callout.<Kind>.Icon` is a `Geometry`,
 `Md.Callout.<Kind>.Title` is the title. `<Kind>` is the kind from the Markdown with a capital first
 letter: `[!question]` takes `Md.Callout.Question.*`. A kind with its own `Brush` gets its own color and

@@ -41,8 +41,8 @@ and `#fnref:1`, so the event can take over in-document navigation too.
 
 ## A command instead of a handler
 
-With MVVM, attach a command: it gets `Href` as its parameter. A command whose `CanExecute(href)` returns
-`false` leaves the event unhandled, exactly like a handler that returns.
+`MarkdownLink.Command` takes a command instead of a handler: it gets `Href` as its parameter. A command
+whose `CanExecute(href)` returns `false` leaves the event unhandled, exactly like a handler that returns.
 
 **`MainWindow.xaml`**:
 

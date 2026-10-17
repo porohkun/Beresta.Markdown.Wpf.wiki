@@ -94,8 +94,7 @@ private void OnCopy(object sender, ExecutedRoutedEventArgs e)
 По умолчанию у вьюера меню из «Copy», «Copy as Markdown» и «Select All». Подписи — ключи темы,
 переводятся, как описано в [Теме](Theming-ru#подписи-интерфейса).
 
-Своё меню — обычное свойство `ContextMenu`. Команды направляют во вьюер через `CommandTarget`:
-иначе они уходят элементу с фокусом клавиатуры.
+Своё меню — обычное свойство `ContextMenu`; его команды направляют во вьюер через `CommandTarget`.
 
 **`MainWindow.xaml`**:
 

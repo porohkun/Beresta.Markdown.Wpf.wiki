@@ -80,7 +80,7 @@ selects anything until it is back.
 ```
 
 The selection color is the theme key `Md.Selection.Brush` or the `SelectionBrush` property of a
-viewer. The brush is drawn under the text, so keep it semi-transparent.
+viewer. The brush is drawn over the text, so keep it semi-transparent.
 
 ## Where the text is on the screen
 

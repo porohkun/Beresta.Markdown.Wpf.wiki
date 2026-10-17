@@ -3,14 +3,18 @@
 **Basics**
 
 - [Getting Started](Getting-Started)
+- [How It Renders](How-It-Renders)
 - [Supported Markdown](Supported-Markdown)
+- [Settings and Hooks](Settings-and-Hooks)
 - [Scrolling and Virtualization](Scrolling-and-Virtualization)
+- [Comparison](Comparison)
 
 **Working with Text**
 
 - [Selection](Selection)
 - [Copying](Copying)
 - [Links and Anchors](Links-and-Anchors)
+- [Search Highlighting](Search-Highlighting)
 - [Accessibility](Accessibility)
 
 **Appearance**
@@ -20,15 +24,17 @@
 - [Code Blocks](Code-Blocks)
 - [Line Numbers](Line-Numbers)
 
-**Extensibility and Integration**
+**Integration**
 
-- [Extensions](Extensions)
+- [Application Links](Application-Links)
 - [Images](Images)
 - [Task Lists](Task-Lists)
-- [Application Links](Application-Links)
 - [Source Lines and Two Panes](Source-Lines-and-Two-Panes)
 - [Live Preview](Live-Preview)
-- [Search Highlighting](Search-Highlighting)
+
+**Your Own Syntax**
+
+- [Extensions](Extensions)
 
 **Ready-made Extensions**
 
@@ -52,14 +58,18 @@
 **Основы**
 
 - [Начало работы](Getting-Started-ru)
-- [Что рисуется](Supported-Markdown-ru)
+- [Как рисует вьюер](How-It-Renders-ru)
+- [Что поддерживается](Supported-Markdown-ru)
+- [Настройки и перехват](Settings-and-Hooks-ru)
 - [Прокрутка и виртуализация](Scrolling-and-Virtualization-ru)
+- [Сравнение](Comparison-ru)
 
 **Работа с текстом**
 
 - [Выделение](Selection-ru)
 - [Копирование](Copying-ru)
 - [Ссылки и якоря](Links-and-Anchors-ru)
+- [Подсветка найденного](Search-Highlighting-ru)
 - [Доступность](Accessibility-ru)
 
 **Оформление**
@@ -69,15 +79,17 @@
 - [Блоки кода](Code-Blocks-ru)
 - [Номера строк](Line-Numbers-ru)
 
-**Расширение и интеграция**
+**Встраивание в приложение**
 
-- [Расширения](Extensions-ru)
+- [Ссылки приложения](Application-Links-ru)
 - [Картинки](Images-ru)
 - [Списки задач](Task-Lists-ru)
-- [Ссылки приложения](Application-Links-ru)
 - [Строки исходника и две панели](Source-Lines-and-Two-Panes-ru)
 - [Живой предпросмотр](Live-Preview-ru)
-- [Подсветка найденного](Search-Highlighting-ru)
+
+**Свой синтаксис**
+
+- [Расширения](Extensions-ru)
 
 **Готовые расширения**
 

@@ -66,9 +66,8 @@ messages, and a long message creates only its visible blocks.
 </ItemsControl>
 ```
 
-`VirtualizingPanel.ScrollUnit="Pixel"` scrolls smoothly through long messages instead of jumping by
-whole items. It is also required for scrolling to a source line, a range or an anchor: the viewer moves
-the scroll position by pixels.
+Keep `VirtualizingPanel.ScrollUnit="Pixel"`: scrolling to a source line, a range or an anchor moves the
+scroll position by pixels.
 
 ## Without scrolling
 

@@ -1,7 +1,7 @@
 ﻿**English** | [Русский](Accessibility-ru)
 
-The viewer describes the document to UI Automation — the interface that screen readers such as
-Narrator and NVDA and testing tools use — with the same structure you see.
+The viewer describes the document to UI Automation — to screen readers and UI tests — with the same
+structure you see.
 
 ## What screen readers get
 
@@ -44,6 +44,3 @@ The viewer creates controls only for visible blocks — see
 blocks: the text of blocks out of view is not in the automation tree until they are scrolled into
 view, so «read all» stops at the end of the created part. A short text placed without a scrolling
 container around it creates all its blocks and is visible to UI Automation in full.
-
-To check what a reader gets, use Narrator or
-[Accessibility Insights for Windows](https://accessibilityinsights.io/docs/windows/overview/).

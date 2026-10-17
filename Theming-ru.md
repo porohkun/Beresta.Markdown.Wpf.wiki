@@ -8,8 +8,7 @@
 
 ## Перекрытие ключей
 
-Побеждает ключ, определённый ближе к вьюеру: ресурсы вьюера, затем окна, затем приложения. Внутри
-одного словаря его собственные ключи побеждают влитые в него словари.
+Ключ перекрывают в ресурсах приложения, окна или одного вьюера.
 
 **`App.xaml`**, ресурсы приложения (`xmlns:sys="clr-namespace:System;assembly=System.Runtime"` на
 корневом элементе):
@@ -51,9 +50,7 @@
 ## Тёмная тема
 
 Тёмная тема — ещё один словарь с теми же ключами: его вливают после темы вьюера и убирают, чтобы
-вернуться. Ключи, определённые прямо в `Application.Resources`, побеждают любой влитый словарь,
-поэтому светлые значения тоже держат в своём словаре. Цвет текста и фон дают окна приложения — их
-переключают там же.
+вернуться. Цвет текста и фон дают окна приложения — их переключают там же.
 
 **`Themes/MarkdownDark.xaml`**, словарь ресурсов в приложении:
 
@@ -82,26 +79,6 @@
 </ResourceDictionary>
 ```
 
-**`App.xaml.cs`**, в классе приложения:
-
-```csharp
-private ResourceDictionary? _dark;
-
-public void SetDarkMarkdown(bool dark)
-{
-    if (dark && _dark is null)
-    {
-        _dark = new ResourceDictionary { Source = new Uri("pack://application:,,,/YourApp;component/Themes/MarkdownDark.xaml") };
-        Resources.MergedDictionaries.Add(_dark);
-    }
-    else if (!dark && _dark is not null)
-    {
-        Resources.MergedDictionaries.Remove(_dark);
-        _dark = null;
-    }
-}
-```
-
 ## Подписи интерфейса
 
 Пункты контекстного меню, имя кнопки копирования кода, заголовки видов плашек и сворачиваемого блока
@@ -124,7 +101,7 @@ public void SetDarkMarkdown(bool dark)
 
 ## Виды плашек
 
-Вид [плашки](Supported-Markdown-ru#плашки) выглядит так, как говорят три ключа:
+Вид [плашки](How-It-Renders-ru#плашка-любого-вида) выглядит так, как говорят три ключа:
 `Md.Callout.<Вид>.Brush` — цвет черты, значка и заголовка, `Md.Callout.<Вид>.Icon` — `Geometry`,
 `Md.Callout.<Вид>.Title` — заголовок. `<Вид>` — вид из Markdown с заглавной первой буквой:
 `[!question]` берёт `Md.Callout.Question.*`. Вид со своим `Brush` получает свои цвет и значок, любой

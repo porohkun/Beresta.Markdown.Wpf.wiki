@@ -1,0 +1,137 @@
+﻿[English](Comparison) | **Русский**
+
+Как вьюер выглядит рядом с другими способами показать Markdown в приложении WPF. Факты взяты из
+открытой документации, страниц пакетов и исходного кода каждого проекта и самого WPF, проверены
+17 октября 2026 года; ссылки — [ниже](#источники). «Не указано» значит, что документация об этом молчит,
+а не что возможности нет. Если здесь что-то неверно или устарело — открой, пожалуйста, issue.
+
+Способы показать Markdown в WPF:
+
+- **Элементы WPF:** абзац — текстовым блоком, таблица — сеткой — этот вьюер, MarkdownViewer.Wpf.
+- **Один `FlowDocument`** в `FlowDocumentScrollViewer` — MdXaml, Markdig.Wpf.
+- **Строки рисует сам контрол** через `TextFormatter`, без элемента на каждый элемент разметки —
+  WpfMarkdownViewer.
+- **Платный контрол** — Syncfusion SfMarkdownViewer.
+- **Браузер** — Markdig превращает текст в HTML, WebView2 его показывает.
+
+## В чём этот вьюер сильнее
+
+- **Элементы WPF есть только у видимых блоков.** `FlowDocumentScrollViewer` раскладывает весь документ одной
+  бесконечной страницей и рисует только видимую часть; вьюер блоки за краем экрана не создаёт и не
+  раскладывает вовсе. Поэтому длинный документ и список сообщений не тормозят.
+- **Он живёт в твоей прокрутке.** Своих полос прокрутки у вьюера нет: он стоит на странице рядом с другим
+  содержимым или в виртуализированном списке. `FlowDocumentScrollViewer` сам — прокручиваемый контрол.
+- **Новый текст ложится правками.** MdXaml и Markdig.Wpf при каждом изменении строят документ из всего
+  текста заново; вьюер сохраняет неизменные блоки, выделение и положение прокрутки — это годится для
+  живого предпросмотра и ответов, которые приходят потоком.
+- **Копирование даёт Markdown.** В буфер разом ложатся обычный текст, Markdown и HTML; из `FlowDocument`
+  WPF копирует обычный текст, RTF и XAML.
+- **Он знает исходник.** Номера строк исходника, прокрутка к строке, редактор и две панели, идущие в ногу.
+- **Он говорит, где текст на экране.** Прямоугольники любого куска текста и позиция любой строки исходника
+  в координатах вьюера: рисуй свои пометки рядом с текстом или полосы между двумя панелями, которые
+  соединяют одинаковые части, как в программах сравнения.
+- **Синтаксис других программ — готов.** GitHub, GitLab, Obsidian, MkDocs, Docusaurus, HackMD и чаты
+  подключаются [наборами](Kit-Sets-ru) одной строкой, а свой синтаксис — [расширением](Extensions-ru).
+
+## В чём другие сильнее
+
+- **MdXaml и Markdig.Wpf** работают на .NET Framework, их `FlowDocument` — документ, который WPF умеет
+  печатать, а у `FlowDocumentScrollViewer` есть свой диалог поиска. MdXaml подсвечивает код через
+  AvalonEdit и объединяет ячейки таблиц.
+- **WpfMarkdownViewer** рисует формулы, диаграммы Mermaid и SVG и подсвечивает код плагинами, а ещё у
+  него есть готовая оболочка чата.
+- **Syncfusion SfMarkdownViewer** идёт с платной поддержкой и большим набором контролов и сам грузит
+  Markdown из файла или по адресу.
+- **Браузер** показывает любой HTML и CSS и рисует формулы и диаграммы библиотеками на JavaScript.
+  Плата — среда WebView2 Runtime со своими процессами; поверх обычного контрола WebView2 элементы WPF
+  не рисуются, только поверх `WebView2CompositionControl`.
+- **Этому вьюеру** нужен .NET 10, и из коробки у него нет подсветки кода, формул, диаграмм и печати:
+  это оставлено [расширениям](Extensions-ru).
+
+## Проект
+
+| | Этот вьюер | MdXaml | Markdig.Wpf | Syncfusion SfMarkdownViewer | WpfMarkdownViewer | MarkdownViewer.Wpf | WebView2 + Markdig |
+|---|---|---|---|---|---|---|---|
+| Как рисует | элементами WPF | `FlowDocument` | `FlowDocument` | не указано | сам рисует строки через `TextFormatter` | элементами WPF | HTML в движке Edge |
+| Разбор | Markdig | свой, от Markdown.Xaml | Markdig | пакет `Syncfusion.Markdown` | Markdig | Markdig | Markdig |
+| Лицензия | MIT | MIT | MIT | платная; бесплатная лицензия сообщества для небольших компаний | MIT | MIT | нужна среда WebView2 Runtime |
+| .NET | .NET 10 | .NET Framework 4.5+, .NET Core 3.0+, .NET 6 | .NET Framework 4.5.2+, .NET Core 3.1, .NET 5 | .NET Framework 4.6.2+, .NET 8 | .NET 10 | .NET 10 | — |
+| Состояние на октябрь 2026 | 0.6.0 | 1.27.0 от февраля 2024, 2.0 в предварительной версии | в архиве с марта 2024 | 35.1.40, появился в 2026 | 0.1.0-preview.1 | 2.0.4368 | — |
+
+## Работа с документом
+
+| | Этот вьюер | MdXaml | Markdig.Wpf | Syncfusion SfMarkdownViewer | WpfMarkdownViewer | MarkdownViewer.Wpf | WebView2 + Markdig |
+|---|---|---|---|---|---|---|---|
+| Блоки за краем экрана | не создаются | раскладываются, не рисуются | раскладываются, не рисуются | не указано | не создаются, и между сообщениями | не указано | раскладывает браузер |
+| Прокрутка | твоя: на странице, в списке | своя | своя | не указано | не указано | не указано | своя, браузера |
+| Выделение сквозь блоки | да | да | да | не указано | да, и между сообщениями | не указано | да |
+| Копирование | обычный текст, Markdown, HTML | обычный текст, RTF, XAML | обычный текст, RTF, XAML | не указано | Markdown текстом | не указано | обычный текст, HTML |
+| Новый текст | ложится правками | весь текст заново | весь текст заново | не указано | потоком в последний блок | не указано | на совести твоих скриптов |
+| Поиск | любые куски подсвечиваются поверх текста | диалог поиска WPF | диалог поиска WPF | не указано | не указано | не указано | на совести твоих скриптов |
+| Строки исходника: номера, прокрутка к строке, две панели | да | не указано | не указано | не указано | не указано | не указано | на совести твоих скриптов |
+| Где текст на экране | прямоугольники куска текста, позиция строки исходника — [`GetRangeRects`](Selection-ru#где-текст-на-экране), [`GetSourceLineOffset`](Source-Lines-and-Two-Panes-ru#строки-из-кода) | позиции символов через `TextPointer.GetCharacterRect` из WPF | позиции символов через `TextPointer.GetCharacterRect` из WPF | не указано | не указано | не указано | на совести твоих скриптов |
+| Задачи, которые отмечает пользователь | да, текст правит приложение | не указано | не указано | не указано | не указано | не указано | на совести твоих скриптов |
+| Редактирование | точечные правки приложением: отмеченная задача, принятая правка — см. [Редактирование](#редактирование) | не указано | не указано | не указано | не указано | не указано; в его примере редактор стоит рядом с предпросмотром | редактором на JavaScript |
+| Кнопка копирования у блока кода | да | не указано | не указано | не указано | да | да | на совести твоих скриптов |
+| Приложение перехватывает щелчки по ссылкам | событие, команда, свой открыватель | команда | не указано | событие с отменой | не указано | свой навигатор | события навигации WebView2 |
+| Вид | ключи ресурсов, стили, шаблоны блоков | стили WPF | не указано | настройки стиля | запись стиля, светлая и тёмная | словари ресурсов | CSS |
+| Свой синтаксис | расширения: разбор, модель, шаблон | плагины | не указано | не указано | плагины для кода, формул, SVG, Mermaid | свои рендереры | расширения Markdig и HTML |
+
+## Markdown
+
+| | Этот вьюер | MdXaml | Markdig.Wpf | Syncfusion SfMarkdownViewer | WpfMarkdownViewer | MarkdownViewer.Wpf | WebView2 + Markdig |
+|---|---|---|---|---|---|---|---|
+| Таблицы | да, и сетки-таблицы, и CSV | да, с объединением ячеек | обычные и сетки, частично | да | да | да | да |
+| Списки задач | да | не указано | да | не указано | да | да | да |
+| Сноски | да | не указано | не указано | не указано | нет, в планах | не указано | да |
+| Списки определений | да | не указано | не указано | не указано | не указано | не указано | да |
+| Плашки `> [!NOTE]` | да | не указано | не указано | не указано | не указано | не указано | да, со своим CSS |
+| HTML | теги README: `<details>`, `<p align>`, `<img>` и другие | отдельным пакетом | не указано | не указано | несколько строчных тегов | частично | весь |
+| Подсветка кода | нет | да | не указано | не указано | да, плагином | не указано | скриптом |
+| Формулы | исходным текстом | не указано | не указано | не указано | да, плагином | не указано | скриптом |
+| Диаграммы Mermaid | кодом | не указано | не указано | не указано | да, плагином | не указано | скриптом |
+| Синтаксис других программ: вики-ссылки, плашки Obsidian, шорткоды | [готовые расширения](Kit-Sets-ru) | не указано | не указано | не указано | не указано | не указано | свои расширения Markdig |
+
+## Редактирование
+
+Компоненты выше показывают Markdown, своего режима правки у них нет. Редакторы Markdown на WPF есть, и
+они правят исходник; компонента, который правит Markdown прямо там, где он нарисован, не нашлось.
+Редактирование Markdown бывает четырёх видов:
+
+| Вид | Что это | Где есть |
+|---|---|---|
+| Предпросмотр рядом с редактором исходника | исходник в текстовом редакторе, нарисованный документ рядом | компоненты: AvalonEdit, в котором есть подсветка Markdown, и Rhizine.AvalonEdit.MarkdownEditor на его основе — с любым вьюером отсюда рядом; RichMarkdownPad — редактор с предпросмотром в WebView2. Приложение на WPF: Markdown Monster, его редактор и предпросмотр — в WebView2. Этот вьюер кладёт каждое изменение правками, поэтому предпросмотр не прыгает — см. [Живой предпросмотр](Live-Preview-ru) |
+| Точечные правки | контрол внутри документа меняет свой кусок исходника | этот вьюер: отметка [задачи](Task-Lists-ru), принятие [правки](Kit-Text-ru#criticmarkup). Приложение получает место в исходнике и правит текст |
+| Правка нарисованного документа | текст правят таким, каким он выглядит, как в текстовом процессоре | WPF правит `FlowDocument` в `RichTextBox`, но MdXaml и Markdig.Wpf не говорят, что превращают правленый документ обратно в Markdown |
+| Правка по блокам | блок под курсором показывает свой Markdown, остальное остаётся нарисованным | приложения: живой предпросмотр Obsidian, Typora. Компонента WPF, который так умеет, не нашлось |
+
+## Источники
+
+- MdXaml: [репозиторий](https://github.com/whistyun/MdXaml), [пакет](https://www.nuget.org/packages/MdXaml),
+  [свой синтаксис](https://github.com/whistyun/MdXaml/blob/master/docs/original_enhance.md),
+  [`MarkdownScrollViewer`](https://github.com/whistyun/MdXaml/blob/master/MdXaml/MarkdownScrollViewer.cs).
+- Markdig.Wpf: [репозиторий](https://github.com/Kryptos-FR/markdig.wpf),
+  [пакет](https://www.nuget.org/packages/Markdig.Wpf),
+  [`MarkdownViewer`](https://github.com/Kryptos-FR/markdig.wpf/blob/master/src/Markdig.Wpf/MarkdownViewer.cs).
+- Syncfusion SfMarkdownViewer: [документация](https://help.syncfusion.com/wpf/markdownviewer/overview),
+  [API](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Markdown.SfMarkdownViewer.html),
+  [пакет](https://www.nuget.org/packages/Syncfusion.SfMarkdownViewer.Wpf),
+  [лицензия сообщества](https://www.syncfusion.com/products/communitylicense).
+- WpfMarkdownViewer: [репозиторий](https://github.com/QuickerOrg/WpfMarkdownViewer),
+  [пакет](https://www.nuget.org/packages/WpfMarkdownViewer).
+- MarkdownViewer.Wpf: [репозиторий](https://github.com/KyleC69/MarkdownViewer.Wpf),
+  [пакет](https://www.nuget.org/packages/MarkdownViewer.Wpf).
+- Редакторы: [AvalonEdit](https://github.com/icsharpcode/AvalonEdit),
+  [Rhizine.AvalonEdit.MarkdownEditor](https://www.nuget.org/packages/Rhizine.AvalonEdit.MarkdownEditor),
+  [RichMarkdownPad](https://www.nuget.org/packages/RichMarkdownPad.Controller),
+  [Markdown Monster](https://weblog.west-wind.com/posts/2021/Jul/22/Markdown-Monster-20-is-here).
+- Obsidian: [живой предпросмотр](https://obsidian.md/help/Live+preview+update); Typora: [сайт](https://typora.io/).
+- WebView2: [WPF](https://learn.microsoft.com/microsoft-edge/webview2/platforms/wpf),
+  [модель процессов](https://learn.microsoft.com/microsoft-edge/webview2/concepts/process-model).
+- WPF: [раскладка `FlowDocument` в прокрутке](https://source.dot.net/PresentationFramework/MS/Internal/Documents/FlowDocumentFormatter.cs.html),
+  [форматы копирования](https://source.dot.net/PresentationFramework/System/Windows/Documents/TextEditorCopyPaste.cs.html),
+  [выделение в `FlowDocumentScrollViewer`](https://learn.microsoft.com/dotnet/api/system.windows.controls.flowdocumentscrollviewer.isselectionenabled),
+  [его диалог поиска](https://learn.microsoft.com/dotnet/api/system.windows.controls.flowdocumentscrollviewer.find),
+  [`TextPointer.GetCharacterRect`](https://learn.microsoft.com/dotnet/api/system.windows.documents.textpointer.getcharacterrect),
+  [`FlowDocument`](https://learn.microsoft.com/dotnet/api/system.windows.documents.flowdocument),
+  [`RichTextBox`](https://learn.microsoft.com/dotnet/desktop/wpf/controls/richtextbox).
