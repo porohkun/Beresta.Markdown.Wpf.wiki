@@ -67,47 +67,106 @@ The ways to show Markdown in WPF:
 
 ## The project
 
-| | This viewer | MdXaml | Markdig.Wpf | Syncfusion SfMarkdownViewer | WpfMarkdownViewer | MarkdownViewer.Wpf | MarkdownWPF | WpfMarkdown | DotNetElements.Wpf.Markdown | WebView2 + Markdig |
-|---|---|---|---|---|---|---|---|---|---|---|
-| How it draws | WPF elements | a `FlowDocument` | a `FlowDocument` | not stated | draws the lines itself with `TextFormatter` | WPF elements | WPF elements in a `VirtualizingStackPanel` | a `FlowDocument` | a `FlowDocument` | HTML in the Edge engine |
-| Parser | Markdig | its own, from Markdown.Xaml | Markdig | the `Syncfusion.Markdown` package | Markdig | Markdig | Markdig | Markdig | Markdig | Markdig |
-| License | MIT | MIT | MIT | commercial; free community license for small companies | MIT | MIT | MIT | MIT | MIT | needs the WebView2 Runtime |
-| .NET | .NET 10 | .NET Framework 4.5+, .NET Core 3.0+, .NET 6 | .NET Framework 4.5.2+, .NET Core 3.1, .NET 5 | .NET Framework 4.6.2+, .NET 8 | .NET 10 | .NET 10 | .NET Framework 4.7.2+, .NET 8 | .NET Framework 4.6.2+, .NET 6, .NET 8, .NET 10 | .NET 9 | — |
-| State in October 2026 | 0.6.0 | 1.27.0 of February 2024, 2.0 in preview | archived in March 2024 | 35.1.40, new in 2026 | 0.1.0-preview.1 | 2.0.4368 | 1.1.4 of June 2026 | 1.0.0 of July 2026 | 0.4.0 of December 2024 | — |
+| | How it draws | Parser | License | .NET | State in October 2026 |
+|---|---|---|---|---|---|
+| This viewer | WPF elements | Markdig | MIT | .NET 10 | 0.6.0 |
+| MarkdownViewer.Wpf | WPF elements | Markdig | MIT | .NET 10 | 2.0.4368 |
+| MarkdownWPF | WPF elements in a `VirtualizingStackPanel` | Markdig | MIT | .NET Framework 4.7.2+, .NET 8 | 1.1.4 of June 2026 |
+| MdXaml | a `FlowDocument` | its own, from Markdown.Xaml | MIT | .NET Framework 4.5+, .NET Core 3.0+, .NET 6 | 1.27.0 of February 2024, 2.0 in preview |
+| Markdig.Wpf | a `FlowDocument` | Markdig | MIT | .NET Framework 4.5.2+, .NET Core 3.1, .NET 5 | archived in March 2024 |
+| WpfMarkdown | a `FlowDocument` | Markdig | MIT | .NET Framework 4.6.2+, .NET 6, .NET 8, .NET 10 | 1.0.0 of July 2026 |
+| DotNetElements.Wpf.Markdown | a `FlowDocument` | Markdig | MIT | .NET 9 | 0.4.0 of December 2024 |
+| WpfMarkdownViewer | draws the lines itself with `TextFormatter` | Markdig | MIT | .NET 10 | 0.1.0-preview.1 |
+| Syncfusion SfMarkdownViewer | not stated | the `Syncfusion.Markdown` package | commercial; free community license for small companies | .NET Framework 4.6.2+, .NET 8 | 35.1.40, new in 2026 |
+| WebView2 + Markdig | HTML in the Edge engine | Markdig | needs the WebView2 Runtime | — | — |
 
-## Working with the document
+## A long document
 
-| | This viewer | MdXaml | Markdig.Wpf | Syncfusion SfMarkdownViewer | WpfMarkdownViewer | MarkdownViewer.Wpf | MarkdownWPF | WpfMarkdown | DotNetElements.Wpf.Markdown | WebView2 + Markdig |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Blocks out of view | not created | laid out, not drawn | laid out, not drawn | not stated | not created, also across messages | not stated | created; not laid out in its own scrolling, laid out in yours | laid out, not drawn | laid out, not drawn | laid out by the browser |
-| Scrolling | yours: on a page, in a list | its own | its own | not stated | not stated | not stated | its own, or yours with `IsScrollViewerEnabled` off | its own | its own | the browser's own |
-| Selection across blocks | yes | yes | yes | not stated | yes, also across messages | not stated | no: the text is in `TextBlock`s | yes | no: its `FlowDocumentScrollViewer` is not focusable | yes |
-| Copying | plain text, Markdown, HTML | plain text, RTF, XAML | plain text, RTF, XAML | not stated | Markdown as text | not stated | no | plain text | no | plain text, HTML |
-| A new text | applied as edits; chunks of a stream come from any thread and reach the viewer in batches — [Live Preview](Live-Preview#a-streamed-answer) | the whole text again | the whole text again | not stated | streamed into the last block | not stated | the whole text again | the whole text again | the whole text again | up to your scripts |
-| Search | a search that marks the matches and steps through them, layers of marks over the text — [Marks and Search](Search-Highlighting) | the find dialog of WPF | the find dialog of WPF | not stated | not stated | not stated | not stated | the find dialog of WPF | not stated | up to your scripts |
-| Source lines: numbers, scrolling to a line, two panes | yes; two panes scroll together or stand aligned with empty places — [Source Lines and Two Panes](Source-Lines-and-Two-Panes#two-panes) | not stated | not stated | not stated | not stated | not stated | not stated | not stated | not stated | up to your scripts |
-| Where the text is on the screen | rectangles of a piece of text, the position of a source line, in the coordinates of the viewer or of your element — [Coordinates](Coordinates) | positions of characters with `TextPointer.GetCharacterRect` of WPF | positions of characters with `TextPointer.GetCharacterRect` of WPF | not stated | not stated | not stated | not stated | positions of characters with `TextPointer.GetCharacterRect` of WPF | not stated | up to your scripts |
-| Tasks users tick | no: a task is a picture of its state | not stated | not stated | not stated | not stated | not stated | no: the check box is disabled | no | no: the check box ignores clicks | up to your scripts |
-| Editing | no, the viewer only shows the document — see [Editing](#editing) | not stated | not stated | not stated | not stated | not stated; its sample puts an editor next to the preview | not stated; its sample puts an editor next to the preview | no, read-only by design | not stated; its sample puts an editor next to the preview | with a JavaScript editor |
-| Copy button of a code block | yes | not stated | not stated | not stated | yes | yes | no | yes, and a save-to-file button | no | up to your scripts |
-| The application takes link clicks | an event, a command, its own opener | a command | not stated | an event that can cancel | not stated | its own navigator | no: it opens web and mail links itself | no: it opens links itself | an event | navigation events of WebView2 |
-| Look | resource keys, styles, block templates | WPF styles | not stated | style settings | a style record, light and dark | resource dictionaries | WPF styles by resource key | light and dark themes, styles by resource key | a theme object of brushes, sizes and margins | CSS |
-| Your own syntax | extensions: parser, model, template | plugins | not stated | not stated | plugins for code, formulas, SVG, Mermaid | own renderers | Markdig extensions with renderers of their own | no | no, planned | Markdig extensions and HTML |
+| | Blocks out of view | Scrolling | A new text |
+|---|---|---|---|
+| This viewer | not created | yours: on a page, in a list | applied as edits, also in chunks from any thread — [Live Preview](Live-Preview#a-streamed-answer) |
+| MarkdownViewer.Wpf | not stated | not stated | not stated |
+| MarkdownWPF | created; not laid out in its own scrolling, laid out in yours | its own, or yours with `IsScrollViewerEnabled` off | the whole text again |
+| MdXaml | laid out, not drawn | its own | the whole text again |
+| Markdig.Wpf | laid out, not drawn | its own | the whole text again |
+| WpfMarkdown | laid out, not drawn | its own | the whole text again |
+| DotNetElements.Wpf.Markdown | laid out, not drawn | its own | the whole text again |
+| WpfMarkdownViewer | not created, also across messages | not stated | streamed into the last block |
+| Syncfusion SfMarkdownViewer | not stated | not stated | not stated |
+| WebView2 + Markdig | laid out by the browser | the browser's own | up to your scripts |
+
+## Selection and search
+
+| | Selection across blocks | Copying | Search |
+|---|---|---|---|
+| This viewer | yes | plain text, Markdown, HTML | marks the matches and steps through them — [Marks and Search](Search-Highlighting) |
+| MarkdownViewer.Wpf | not stated | not stated | not stated |
+| MarkdownWPF | no: the text is in `TextBlock`s | no | not stated |
+| MdXaml | yes | plain text, RTF, XAML | the find dialog of WPF |
+| Markdig.Wpf | yes | plain text, RTF, XAML | the find dialog of WPF |
+| WpfMarkdown | yes | plain text | the find dialog of WPF |
+| DotNetElements.Wpf.Markdown | no: its `FlowDocumentScrollViewer` is not focusable | no | not stated |
+| WpfMarkdownViewer | yes, also across messages | Markdown as text | not stated |
+| Syncfusion SfMarkdownViewer | not stated | not stated | not stated |
+| WebView2 + Markdig | yes | plain text, HTML | up to your scripts |
+
+## Working with the application
+
+| | Source lines and two panes | Where the text is on the screen | Link clicks | Ticking tasks | Editing |
+|---|---|---|---|---|---|
+| This viewer | yes; two panes scroll together or line up — [Source Lines and Two Panes](Source-Lines-and-Two-Panes#two-panes) | rectangles of text and source lines, relative to any element — [Coordinates](Coordinates) | an event, a command, its own opener | no: a task is a picture of its state | no, see [Editing](#editing) |
+| MarkdownViewer.Wpf | not stated | not stated | its own navigator | not stated | not stated; its sample has an editor beside it |
+| MarkdownWPF | not stated | not stated | no: it opens web and mail links itself | no: the check box is disabled | not stated; its sample has an editor beside it |
+| MdXaml | not stated | character positions via `GetCharacterRect` of WPF | a command | not stated | not stated |
+| Markdig.Wpf | not stated | character positions via `GetCharacterRect` of WPF | not stated | not stated | not stated |
+| WpfMarkdown | not stated | character positions via `GetCharacterRect` of WPF | no: it opens links itself | no | no, read-only by design |
+| DotNetElements.Wpf.Markdown | not stated | not stated | an event | no: the check box ignores clicks | not stated; its sample has an editor beside it |
+| WpfMarkdownViewer | not stated | not stated | not stated | not stated | not stated |
+| Syncfusion SfMarkdownViewer | not stated | not stated | an event that can cancel | not stated | not stated |
+| WebView2 + Markdig | up to your scripts | up to your scripts | navigation events of WebView2 | up to your scripts | with a JavaScript editor |
+
+## Look and extensions
+
+| | Look | Your own syntax | Copy button of a code block |
+|---|---|---|---|
+| This viewer | resource keys, styles, block templates | extensions: parser, model, template | yes |
+| MarkdownViewer.Wpf | resource dictionaries | own renderers | yes |
+| MarkdownWPF | WPF styles by resource key | Markdig extensions with renderers of their own | no |
+| MdXaml | WPF styles | plugins | not stated |
+| Markdig.Wpf | not stated | not stated | not stated |
+| WpfMarkdown | light and dark themes, styles by resource key | no | yes, and a save-to-file button |
+| DotNetElements.Wpf.Markdown | a theme object of brushes, sizes and margins | no, planned | no |
+| WpfMarkdownViewer | a style record, light and dark | plugins for code, formulas, SVG, Mermaid | yes |
+| Syncfusion SfMarkdownViewer | style settings | not stated | not stated |
+| WebView2 + Markdig | CSS | Markdig extensions and HTML | up to your scripts |
 
 ## Markdown
 
-| | This viewer | MdXaml | Markdig.Wpf | Syncfusion SfMarkdownViewer | WpfMarkdownViewer | MarkdownViewer.Wpf | MarkdownWPF | WpfMarkdown | DotNetElements.Wpf.Markdown | WebView2 + Markdig |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Tables | yes, also grid tables and CSV | yes, with cell spans | pipe and grid, partly | yes | yes | yes | yes | yes, cells span columns | pipe tables only | yes |
-| Task lists | yes | not stated | yes | not stated | yes | yes | yes | no | yes | yes |
-| Footnotes | yes | not stated | not stated | not stated | no, planned | not stated | no | yes | no, planned | yes |
-| Definition lists | yes | not stated | not stated | not stated | not stated | not stated | no | no | no | yes |
-| Callouts `> [!NOTE]` | yes | not stated | not stated | not stated | not stated | not stated | no | no | yes | yes, with your CSS |
-| HTML | the tags of READMEs: `<details>`, `<p align>`, `<img>` and more | a separate package | not stated | not stated | a few inline tags | some | a separate package: tables, lists, images, links, inline tags | a safe subset | no, not planned | all |
-| Code highlighting | no | yes | not stated | not stated | yes, a plugin | not stated | no | yes | yes | with a script |
-| Formulas | shown as source | not stated | not stated | not stated | yes, a plugin | not stated | no | yes, WpfMath | no | with a script |
-| Mermaid diagrams | shown as code | not stated | not stated | not stated | yes, a plugin | not stated | shown as code | shown as code | no | with a script |
-| Syntax of other programs: wiki links, Obsidian callouts, shortcodes | [ready-made extensions](Kit-Sets) | not stated | not stated | not stated | not stated | not stated | not stated | `:::` containers | emoji shortcodes | your Markdig extensions |
+| | Tables | Task lists | Footnotes | Definition lists | Callouts `> [!NOTE]` |
+|---|---|---|---|---|---|
+| This viewer | yes, also grid tables and CSV | yes | yes | yes | yes |
+| MarkdownViewer.Wpf | yes | yes | not stated | not stated | not stated |
+| MarkdownWPF | yes | yes | no | no | no |
+| MdXaml | yes, with cell spans | not stated | not stated | not stated | not stated |
+| Markdig.Wpf | pipe and grid, partly | yes | not stated | not stated | not stated |
+| WpfMarkdown | yes, cells span columns | no | yes | no | no |
+| DotNetElements.Wpf.Markdown | pipe tables only | yes | no, planned | no | yes |
+| WpfMarkdownViewer | yes | yes | no, planned | not stated | not stated |
+| Syncfusion SfMarkdownViewer | yes | not stated | not stated | not stated | not stated |
+| WebView2 + Markdig | yes | yes | yes | yes | yes, with your CSS |
+
+| | HTML | Code highlighting | Formulas | Mermaid diagrams | Syntax of other programs |
+|---|---|---|---|---|---|
+| This viewer | the tags of READMEs: `<details>`, `<p align>`, `<img>` and more | no | shown as source | shown as code | [ready-made extensions](Kit-Sets) |
+| MarkdownViewer.Wpf | some | not stated | not stated | not stated | not stated |
+| MarkdownWPF | a separate package: tables, lists, images, inline tags | no | no | shown as code | not stated |
+| MdXaml | a separate package | yes | not stated | not stated | not stated |
+| Markdig.Wpf | not stated | not stated | not stated | not stated | not stated |
+| WpfMarkdown | a safe subset | yes | yes, WpfMath | shown as code | `:::` containers |
+| DotNetElements.Wpf.Markdown | no, not planned | yes | no | no | emoji shortcodes |
+| WpfMarkdownViewer | a few inline tags | yes, a plugin | yes, a plugin | yes, a plugin | not stated |
+| Syncfusion SfMarkdownViewer | not stated | not stated | not stated | not stated | not stated |
+| WebView2 + Markdig | all | with a script | with a script | with a script | your Markdig extensions |
 
 ## Editing
 
