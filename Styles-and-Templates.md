@@ -178,5 +178,6 @@ the presenter to it the way the default one does (`xmlns:mdx="clr-namespace:Mark
 
 ## The template of the viewer
 
-If you replace the template of `MarkdownViewer` itself, keep an `ItemsPresenter` for the blocks and a
-`p:MdLineGutter x:Name="PART_Gutter"` for [line numbers](Line-Numbers).
+If you replace the template of `MarkdownViewer` itself, keep an `ItemsPresenter` for the blocks, a
+`p:MdLineGutter x:Name="PART_Gutter"` for [line numbers](Line-Numbers) and a
+`p:MdRowMarks x:Name="PART_RowMarks"` over the blocks for [marks across the width](Search-Highlighting#layers-of-marks).

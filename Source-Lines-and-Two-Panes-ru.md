@@ -2,9 +2,9 @@
 
 Каждый элемент документа знает строки исходника, из которых он взят, а вьюер переводит строки
 исходника в позиции на экране и обратно. Этого хватает, чтобы держать вьюер в ногу с редактором,
-подсвечивать строки или прокручивать две версии документа рядом.
+помечать строки или показывать две версии документа рядом.
 
-![Две версии документа с подсвеченными изменёнными строками](images/two-panes.png)
+![Две версии документа вровень, напротив правок — пустые места](images/two-panes.png)
 
 ## Строки из кода
 
@@ -17,7 +17,7 @@
 | какая строка в позиции | `GetSourceLineAt(offset)` |
 | какая строка видна | `GetVisibleSourceLine(fraction)` — строка в доле высоты прокрутки; событие `ViewportChanged` говорит, когда спросить снова |
 | прокрутить к строке | `ScrollToSourceLine(line, fraction)` — строка встаёт в долю высоты прокрутки |
-| кусок текстовой карты по строкам | `TextMap.RangeOfSourceLines(start, end)` — для [подсветки](Search-Highlighting-ru) или выделения |
+| кусок текстовой карты по строкам | `TextMap.RangeOfSourceLines(start, end)` — для [пометок](Search-Highlighting-ru#слои-пометок) или выделения |
 | строка позиции текстовой карты | `TextMap.SourceLineOf(position)` |
 
 Прокрутка вокруг вьюера должна быть попиксельной: `ScrollViewer` такой и есть, списку нужен
@@ -68,10 +68,21 @@ private void OnEditorScrolled(object sender, ScrollChangedEventArgs e)
 
 ## Две панели
 
-`MdScrollSync` прокручивает два вьюера вместе. Ведёт панель, с которой работает пользователь, вторая
-догоняет её так, чтобы соответствующие строки стояли на одной высоте. Какие строки соответствуют,
-говорит `MdLineMap`: опорные пары строк — например, неизменённые строки диффа, — а строки между
-опорами пересчитываются линейно. Двум копиям одного текста опоры не нужны: `MdLineMap.Identity`.
+Какие строки двух версий соответствуют друг другу, говорит `MdLineMap`: пары опорных строк — например,
+неизменённые строки диффа, — а между опорами строки пересчитываются линейно; двум копиям одного текста
+опоры не нужны, `MdLineMap.Identity`. Сам дифф считает приложение. С картой дифф рядом показывают
+тремя способами:
+
+| Способ | Что видит пользователь |
+|---|---|
+| `MdScrollSync` | у каждой панели своя высота и своя прокрутка; ведёт панель, с которой работает пользователь, вторая догоняет её так, чтобы в точке привязки соответствующие строки стояли на одной высоте |
+| `MdPaneAligner` | соответствующие строки стоят на одной высоте по всему документу, а напротив правки в другой панели — пустое место |
+| вручную | своя логика на `GetVisibleSourceLine`, `ScrollToSourceLine` и [`Gaps`](#пустые-места) |
+
+Оба помощника берут два вьюера и карту, отцепляются по `Dispose()` и принимают новую карту в `Map` —
+после нового диффа их не пересоздают. Это две разные вещи: на панели вровень `MdScrollSync` не ставят.
+
+### Синхронная прокрутка
 
 **`MainWindow.xaml`**, два вьюера в двух прокрутках; окно обрабатывает `Loaded` и `Unloaded`:
 
@@ -90,13 +101,9 @@ private void OnEditorScrolled(object sender, ScrollChangedEventArgs e)
 </Grid>
 ```
 
-**`MainWindow.xaml.cs`**, в классе окна (`using System.Windows.Media; using MarkdigWpfViewer.Scrolling;
-using MarkdigWpfViewer.Selection;`):
+**`MainWindow.xaml.cs`**, в классе окна (`using MarkdigWpfViewer.Scrolling; using MarkdigWpfViewer.Selection;`):
 
 ```csharp
-private static readonly Brush RemovedBrush = new SolidColorBrush(Color.FromArgb(0x50, 0xE5, 0x39, 0x35));
-private static readonly Brush AddedBrush = new SolidColorBrush(Color.FromArgb(0x50, 0x43, 0xA0, 0x47));
-
 private MdScrollSync? _sync;
 
 private void OnLoaded(object sender, RoutedEventArgs e)
@@ -112,8 +119,8 @@ private void OnLoaded(object sender, RoutedEventArgs e)
     });
     _sync = new MdScrollSync(LeftViewer, RightViewer, new MdLineMap(anchors));
 
-    LeftViewer.Decorations = Highlight(LeftViewer, left.Length, matches.Select(match => match.Left), RemovedBrush);
-    RightViewer.Decorations = Highlight(RightViewer, right.Length, matches.Select(match => match.Right), AddedBrush);
+    MarkChanges(LeftViewer, left.Length, matches.Select(match => match.Left), "Removed");
+    MarkChanges(RightViewer, right.Length, matches.Select(match => match.Right), "Added");
 }
 
 private void OnUnloaded(object sender, RoutedEventArgs e)
@@ -139,15 +146,75 @@ private static List<(int Left, int Right)> MatchLines(string[] left, string[] ri
     return matches;
 }
 
-private static List<MdDecoration> Highlight(MarkdownViewer viewer, int lineCount, IEnumerable<int> matched, Brush brush)
-    => Enumerable.Range(0, lineCount)
-        .Except(matched)
-        .Select(line => viewer.TextMap.RangeOfSourceLines(line, line))
-        .OfType<MdTextRange>()
-        .Select(range => new MdDecoration(range, brush))
-        .ToList();
+private static void MarkChanges(MarkdownViewer viewer, int lineCount, IEnumerable<int> matched, string style)
+    => viewer.MarkLayers.Add(new MdMarkLayer("Diff")
+    {
+        Marks = Enumerable.Range(0, lineCount)
+            .Except(matched)
+            .Select(line => new MdMark(line, line) { Style = style })
+            .ToList()
+    });
 ```
 
-Каждая совпавшая строка закреплена началом и концом, поэтому остаётся выровненной по всей своей
-высоте. `MatchLines` — наивный заместитель, который ищет равные строки по порядку; настоящее
-приложение берёт совпадения из своего диффа.
+Каждая совпавшая строка закреплена в начале и в конце, поэтому стоит вровень по всей своей высоте.
+`MatchLines` — наивная заглушка, которая находит равные строки по порядку; настоящее приложение берёт
+пары из своего диффа. Изменённые строки — [пометки](Search-Highlighting-ru#слои-пометок) во всю ширину;
+соединения между панелями рисует приложение — см.
+[Координаты](Coordinates-ru#соединения-между-двумя-панелями).
+
+### Панели вровень
+
+`MdPaneAligner` расставляет [пустые места](#пустые-места) так, чтобы каждая пара карты стояла в обеих
+панелях на одной высоте. Обычно панели стоят в одной общей прокрутке — тогда синхронизировать нечего;
+если у каждой своя, выравниватель держит их смещения равными. Места пересчитываются, когда уточняются
+высоты блоков и приходит новый текст; у блоков за пределами видимого высоты оценённые, и их места
+поправляются по ходу прокрутки, а видимое при этом не прыгает.
+
+**`MainWindow.xaml`**, одна прокрутка на обе панели:
+
+```xml
+<ScrollViewer>
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition />
+            <ColumnDefinition />
+        </Grid.ColumnDefinitions>
+        <mdv:MarkdownViewer x:Name="LeftViewer" Markdown="{Binding Old}" Margin="24,16" />
+        <mdv:MarkdownViewer x:Name="RightViewer" Grid.Column="1" Markdown="{Binding New}" Margin="24,16" />
+    </Grid>
+</ScrollViewer>
+```
+
+**`MainWindow.xaml.cs`**, то же, что выше, только с выравнивателем вместо синхронизации:
+
+```csharp
+private MdPaneAligner? _aligner;
+
+private void OnLoaded(object sender, RoutedEventArgs e)
+{
+    // карта и пометки — как в примере выше
+    _aligner = new MdPaneAligner(LeftViewer, RightViewer, new MdLineMap(anchors));
+}
+
+private void OnUnloaded(object sender, RoutedEventArgs e)
+{
+    _aligner?.Dispose();
+    _aligner = null;
+}
+```
+
+### Пустые места
+
+`Gaps` у вьюера — список `MdGap(line, height)`: пустое место такой высоты перед строкой исходника. Оно
+встаёт перед самым внешним элементом, который начинается с этой строки: между блоками, перед пунктом
+списка, перед блоком в цитате или плашке, перед строкой таблицы, между строками абзаца или кода — в коде
+и в колонке номеров. Элементы не режутся. Если с этой строки ничего не начинается — подчёркивание `===`
+заголовка, разделитель таблицы, — место встаёт на ближайшую границу блока. Пустое место — не текст: не
+выделяется, не копируется, своего номера на полях у него нет. Вид — ключ темы `Md.Gap.Brush`, по
+умолчанию штриховка. Место внутри блока, которого ещё нет на экране, входит в оценку его высоты.
+
+**`MainWindow.xaml.cs`** (`using MarkdigWpfViewer.Scrolling;`):
+
+```csharp
+Viewer.Gaps = [new MdGap(12, 40), new MdGap(30, 18.5)];
+```

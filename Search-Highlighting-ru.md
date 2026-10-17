@@ -1,63 +1,189 @@
 ﻿[English](Search-Highlighting) | **Русский**
 
-`Decorations` закрашивает куски текстовой карты кистями: найденное, изменённые строки, комментарии —
-всё, что отмечает приложение. Декорации рисуются поверх текста, поэтому их кисти делают
-полупрозрачными; выделение рисуется поверх декораций.
+Вьюер находит места в тексте и красит их: найденное, изменённые строки, комментарии приложения. Поле
+поиска, кнопки и всплывающие окна остаются за приложением; вьюер даёт готовый поиск, слои пометок и
+ответ на вопрос, что лежит под мышью.
 
-![Подсвеченные найденные слова рядом с выделением](images/selection.png)
+![Совпадения поиска и текущее своим цветом](images/search.png)
 
-## Подсветка найденного
+## Поиск
 
-[Текстовая карта](Selection-ru#позиции-текстовая-карта) — это текст, который видит пользователь,
-весь документ вместе с блоками за краем, поэтому поиск — обычный `IndexOf` по `TextMap.Text`.
+`MdSearch` ищет по тексту вьюера: помечает каждое совпадение, текущее — своим цветом, и прокручивает
+к нему. Поле поиска и кнопки — контролы приложения; `MdSearch` сообщает о смене своих свойств, так что
+их можно к нему привязать.
 
 **`MainWindow.xaml`**:
 
 ```xml
 <DockPanel>
-    <TextBox x:Name="SearchBox" DockPanel.Dock="Top" TextChanged="OnSearchChanged" />
+    <StackPanel x:Name="SearchBar" DockPanel.Dock="Top" Orientation="Horizontal">
+        <TextBox Width="200"
+                 Text="{Binding Query, UpdateSourceTrigger=PropertyChanged}"
+                 KeyDown="OnSearchKeyDown" />
+        <CheckBox Content="Регистр" IsChecked="{Binding MatchCase}" />
+        <CheckBox Content="Слово целиком" IsChecked="{Binding WholeWord}" />
+        <TextBlock Text="{Binding Count, StringFormat='Найдено: {0}'}" />
+    </StackPanel>
     <ScrollViewer>
         <mdv:MarkdownViewer x:Name="Viewer" Markdown="{Binding Text}" Margin="24,16" />
     </ScrollViewer>
 </DockPanel>
 ```
 
-**`MainWindow.xaml.cs`**, в классе окна (`using System.Windows.Media; using MarkdigWpfViewer.Selection;`):
+**`MainWindow.xaml.cs`**, в классе окна (`using System.Windows.Input; using MarkdigWpfViewer.Search;`):
 
 ```csharp
-private static readonly Brush FoundBrush = new SolidColorBrush(Color.FromArgb(0x80, 0xFF, 0xC1, 0x07));
+private readonly MdSearch _search;
 
-private void OnSearchChanged(object sender, TextChangedEventArgs e)
+public MainWindow()
 {
-    var query = SearchBox.Text;
-    var text = Viewer.TextMap.Text;
-    var found = new List<MdDecoration>();
+    InitializeComponent();
+    _search = new MdSearch(Viewer);
+    SearchBar.DataContext = _search;
+}
 
-    for (var index = query.Length == 0 ? -1 : text.IndexOf(query, StringComparison.OrdinalIgnoreCase);
-         index >= 0;
-         index = text.IndexOf(query, index + query.Length, StringComparison.OrdinalIgnoreCase))
+private void OnSearchKeyDown(object sender, KeyEventArgs e)
+{
+    if (e.Key != Key.Enter)
     {
-        found.Add(new MdDecoration(new MdTextRange(index, query.Length), FoundBrush));
+        return;
     }
 
-    Viewer.Decorations = found;
-    if (found.Count > 0)
+    if (Keyboard.Modifiers.HasFlag(ModifierKeys.Shift))
     {
-        Viewer.ScrollToRange(found[0].Range, 0.3);
+        _search.Previous();
+    }
+    else
+    {
+        _search.Next();
     }
 }
 ```
 
-Чтобы ходить по результатам, держат номер текущего, прокручивают к нему `ScrollToRange` и дают ему
-свою кисть.
+| Член | Что делает |
+|---|---|
+| `Query`, `MatchCase`, `WholeWord` | что искать; новое значение ищется сразу, текущим становится совпадение у прежнего места или после него, и вьюер прокручивает к нему, если его не видно |
+| `Next()`, `Previous()` | делают текущим следующее или предыдущее совпадение, за концом — с другого конца, и прокручивают к нему, если его не видно |
+| `Matches`, `Count`, `CurrentIndex`, `Current` | совпадения в текстовой карте, их число, текущее; `CurrentIndex` считается с нуля, `-1` — совпадений нет |
+| `Brush`, `CurrentBrush` | кисти совпадений; не заданы — оформления темы `Found` и `Current` |
+| `Dispose()` | убирает пометки поиска из вьюера |
 
-## Другие куски
+Новый текст ищется заново, и текущее совпадение остаётся возле прежнего места. Регистр поиск не
+учитывает по своим правилам, без культуры; у слова целиком по обе стороны нет буквы, цифры и `_`.
 
-Декорация — любой кусок текстовой карты с любой кистью. `TextMap.RangeOfSourceLines(start, end)`
-превращает строки исходника в кусок — так [две панели](Source-Lines-and-Two-Panes-ru) подсвечивают
-изменённые строки. Кисти делают полупрозрачными: текст рисуется поверх них.
+## Поиск в ленте
 
-## Когда текст меняется
+В чате или ленте каждое сообщение — свой вьюер. `MdFeedSearch.Query` на списке помечает совпадения в
+каждом созданном вьюере внутри — без текущего совпадения и без прокрутки: к какому сообщению
+переходить, приложение решает по своим данным. `MdFeedSearch.MatchCase` и `MdFeedSearch.WholeWord`
+ставятся так же.
 
-Новый `Markdown` сразу строит новую текстовую карту, и старые позиции могут указывать уже не туда.
-Декорации пересчитывают сразу после того, как задан новый текст.
+**`MainWindow.xaml`** (`xmlns:search="clr-namespace:MarkdigWpfViewer.Search;assembly=Markdig.Wpf.Viewer"`):
+
+```xml
+<DockPanel>
+    <TextBox x:Name="SearchBox" DockPanel.Dock="Top" />
+    <ListBox ItemsSource="{Binding Messages}"
+             search:MdFeedSearch.Query="{Binding Text, ElementName=SearchBox}"
+             VirtualizingPanel.ScrollUnit="Pixel">
+        <ListBox.ItemTemplate>
+            <DataTemplate>
+                <mdv:MarkdownViewer Markdown="{Binding Text}" />
+            </DataTemplate>
+        </ListBox.ItemTemplate>
+    </ListBox>
+</DockPanel>
+```
+
+## Слои пометок
+
+Пометка — кусок текстовой карты или строки исходника с оформлением. Пометки одного владельца — поиска,
+диффа, комментариев приложения — живут в своём слое, `MdMarkLayer`. Слои в `MarkLayers` рисуются по
+порядку, выделение — поверх всех. Контролов в пометке нет: то, что отвечает на мышь, рисует приложение —
+см. [Координаты](Coordinates-ru).
+
+![Виды пометок](images/marks.png)
+
+| Вид | Что рисуется |
+|---|---|
+| `Fill` | заливка текста |
+| `Underline` | черта под текстом |
+| `Frame` | рамка вокруг текста, у каждой экранной строки своя |
+| `Row` | строки во всю ширину документа |
+| `Bar` | полоса на [полях](Line-Numbers-ru), справа от номеров строк |
+| `Icon` | фигура (`Geometry`) на полях, слева от номера первой строки |
+
+Пометка берёт кусок текстовой карты — `new MdMark(range, kind)` — или строки исходника —
+`new MdMark(startLine, endLine, kind)`; любой подходит к любому виду: строки заливки становятся своим
+текстом, кусок строк во всю ширину — своими строками. Полосы и значки рисуются, только пока видны поля,
+`ShowSourceLineNumbers="True"`. `Tag` хранит любые данные приложения: они приходят вместе с пометкой из
+[ответа, что под мышью](#что-под-мышью).
+
+**`MainWindow.xaml.cs`**, комментарии рецензии, которые подчёркивают свой текст
+(`using MarkdigWpfViewer.Selection;`):
+
+```csharp
+private readonly MdMarkLayer _comments = new("Comments");
+
+public MainWindow()
+{
+    InitializeComponent();
+    Viewer.MarkLayers.Add(_comments);
+}
+
+private void AddComment(string comment)
+{
+    var range = new MdTextRange(Viewer.SelectionStart, Viewer.SelectionLength);
+    _comments.Marks = [.. _comments.Marks, new MdMark(range, MdMarkKind.Underline) { Style = "Comment", Tag = comment }];
+}
+```
+
+### Оформление
+
+Кисть задают прямо, `Brush`, или именем оформления темы, `Style`. Имя берёт кисть заливки и строк из
+ключа `Md.Mark.<Имя>.Brush`, а кисть черты, рамки, полос и значков — из `Md.Mark.<Имя>.LineBrush`, без
+него — ту же кисть заливки. Кисти имён следуют за сменой темы. В теме есть имена `Found`, `Current`,
+`Added`, `Removed`, `Changed` и `Comment`; своё имя — два своих ключа в ресурсах. Пометки рисуются
+поверх текста, поэтому кисти заливки делают полупрозрачными.
+
+**`App.xaml`**, в ресурсах приложения:
+
+```xml
+<SolidColorBrush x:Key="Md.Mark.Spelling.Brush" Color="#E53935" Opacity="0.15" />
+<SolidColorBrush x:Key="Md.Mark.Spelling.LineBrush" Color="#E53935" />
+```
+
+Толщина черты и рамки, ширина полосы и размер значка — ключи темы `Md.Mark.UnderlineThickness`,
+`Md.Mark.FrameThickness`, `Md.Mark.BarWidth`, `Md.Mark.IconSize`.
+
+### Когда текст меняется
+
+Новый `Markdown` строит новую текстовую карту. Слой с `FollowsText = true` переносит свои пометки в
+новый текст так же, как выделение, — см. [места, которые переживают новый текст](Selection-ru#места-которые-переживают-новый-текст), —
+и убирает пометки, чей текст пропал; об этом сообщает `Changed` слоя. Остальные слои пометки не
+трогают: их пересчитывает владелец, как это делает поиск.
+
+### Декорации
+
+`Decorations` — нижний слой: список `MdDecoration(range, brush)`, которые заливают куски текстовой
+карты; заменяется целиком. Он остаётся для простых случаев; слой умеет всё то же и больше.
+
+## Что под мышью
+
+`GetMarksAt(point)` отдаёт пометки под точкой вьюера в порядке рисования, каждую вместе с её слоем: над
+текстом — пометки текста под точкой и строки во всю ширину на её строке, на полях — полосы и значки её
+строки. `GetMarksAt(position)` делает то же для позиции текстовой карты. Так приложение дополняет своё
+контекстное меню и показывает подсказки; сам вьюер на щелчки по пометкам не отвечает.
+
+**`MainWindow.xaml.cs`**, комментарий под мышью — подсказкой; у вьюера стоит
+`MouseMove="OnViewerMouseMove"`:
+
+```csharp
+private void OnViewerMouseMove(object sender, MouseEventArgs e)
+{
+    Viewer.ToolTip = Viewer.GetMarksAt(e.GetPosition(Viewer))
+        .Where(hit => hit.Layer == _comments)
+        .Select(hit => hit.Mark.Tag)
+        .FirstOrDefault();
+}
+```

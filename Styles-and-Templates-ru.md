@@ -178,5 +178,6 @@
 
 ## Шаблон вьюера
 
-Если заменить шаблон самого `MarkdownViewer`, в нём должны остаться `ItemsPresenter` для блоков и
-`p:MdLineGutter x:Name="PART_Gutter"` для [номеров строк](Line-Numbers-ru).
+Если заменить шаблон самого `MarkdownViewer`, в нём должны остаться `ItemsPresenter` для блоков,
+`p:MdLineGutter x:Name="PART_Gutter"` для [номеров строк](Line-Numbers-ru) и
+`p:MdRowMarks x:Name="PART_RowMarks"` поверх блоков для [пометок во всю ширину](Search-Highlighting-ru#слои-пометок).

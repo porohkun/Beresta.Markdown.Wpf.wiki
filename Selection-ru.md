@@ -68,7 +68,38 @@ private void SelectFirst(string word)
 <TextBlock Text="{Binding SelectionLength, ElementName=Viewer, StringFormat='Selected: {0}'}" />
 ```
 
-Новый текст сохраняет выделение, пока живы его блоки; исчезли блоки — выделение снимается.
+Новый текст сохраняет выделение на его словах, пока живы его блоки, — см.
+[места, которые переживают новый текст](#места-которые-переживают-новый-текст); исчезли блоки — выделение
+снимается.
+
+## Места, которые переживают новый текст
+
+Позиция текстовой карты верна только в своей карте, а каждый новый `Markdown` строит новую.
+`TextMap.Track(range)` запоминает кусок так, что `TextMap.Find(tracked)` находит его в карте любого
+следующего текста — по блокам, где стоят его концы, и тексту вокруг них. Блок исчез — кусок пропал:
+`null`; удалён только его текст — на его месте остаётся пустой кусок.
+
+**`MainWindow.xaml.cs`**, в классе окна (`using MarkdigWpfViewer.Selection;`):
+
+```csharp
+private MdTrackedRange? _remembered;
+
+private void Remember()
+    => _remembered = Viewer.TextMap.Track(new MdTextRange(Viewer.SelectionStart, Viewer.SelectionLength));
+
+private void ShowNewText(string text)
+{
+    Viewer.Markdown = text;
+    if (_remembered is not null && Viewer.TextMap.Find(_remembered) is { } range)
+    {
+        Viewer.Select(range.Start, range.Length);
+    }
+}
+```
+
+Строки исходника отслеживаются так же: `TextMap.TrackSourceLines(start, end)` запоминает диапазон строк,
+а `TextMap.Find(trackedLines)` отдаёт его строки в новом тексте — по блокам, где они стоят, и тексту
+строк. Слой [пометок](Search-Highlighting-ru#слои-пометок) с `FollowsText` переносит свои пометки так сам.
 
 ## Выключить выделение
 
@@ -86,7 +117,8 @@ private void SelectFirst(string word)
 
 `GetRangeRects(range)` возвращает прямоугольники куска по строкам, `GetRangeBounds(range)` — их общую
 рамку; оба в координатах вьюера. Есть они только у созданных блоков: кусок за пределами видимого даёт
-пустой список и `Rect.Empty`. Этого хватает, чтобы поставить кнопку рядом с выделением.
+пустой список и `Rect.Empty`. Этого хватает, чтобы поставить кнопку рядом с выделением. То же в
+координатах своего элемента — см. [Координаты](Coordinates-ru).
 
 **`MainWindow.xaml`**, вьюер и холст над ним в одной ячейке сетки:
 

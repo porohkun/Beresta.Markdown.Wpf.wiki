@@ -1,4 +1,4 @@
-**English** | [Русский](Getting-Started-ru)
+﻿**English** | [Русский](Getting-Started-ru)
 
 The viewer is a library: you add it to a WPF application, connect its theme once and put
 `MarkdownViewer` where the document should be.

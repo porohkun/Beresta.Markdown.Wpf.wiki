@@ -32,6 +32,12 @@ The margin uses the keys `Md.Gutter.FontFamily`, `Md.Gutter.Foreground`, `Md.Gut
 `Md.Gutter.Padding` — see [Theming](Theming). A template of the viewer of your own keeps the margin when
 it has `p:MdLineGutter x:Name="PART_Gutter"`.
 
+## Marks in the margin
+
+Bars and icons of [marks](Search-Highlighting#layers-of-marks) stand in the margin: icons to the left of
+the numbers, bars to the right of them. The margin is wider by their columns only while there are such
+marks. The same places of lines for a column of your own give [coordinates](Coordinates#buttons-in-the-margin).
+
 ## Numbers and the source
 
 The numbers are the line numbers of the text in `Markdown`, the same an editor shows for that text.

@@ -14,6 +14,7 @@
 | `BaseUri` | нет: картинка с относительным адресом показывает alt | адрес документа — [Картинки](Images-ru#откуда-берутся-картинки) |
 | `FrontMatter` | только чтение | текст front matter без разбора — [Как рисует вьюер](How-It-Renders-ru#front-matter-не-рисуется) |
 | `TextMap` | только чтение | текст документа, его заголовки и якоря — [Выделение](Selection-ru#позиции-текстовая-карта) |
+| `Gaps` | нет | пустые места перед строками исходника — [Строки исходника и две панели](Source-Lines-and-Two-Panes-ru#пустые-места) |
 
 ## Ссылки
 
@@ -42,7 +43,15 @@
 | `DataObject.Copying` — событие перед буфером обмена | — | добавить свой формат или отменить копирование — [Копирование](Copying-ru#своё-в-копировании) |
 | `MarkdownViewer.CopyMarkdownCommand` | Ctrl+Shift+C и контекстное меню | своя кнопка — [Копирование](Copying-ru#копировать-как-markdown) |
 | `ContextMenu` | «Копировать», «Копировать как Markdown», «Выделить всё»: ресурс `Md.ContextMenu` | своё меню; `{x:Null}` — без меню — [Копирование](Copying-ru#контекстное-меню) |
-| `Decorations` | нет | подсвеченные куски: найденное, изменённые строки — [Подсветка найденного](Search-Highlighting-ru) |
+
+## Пометки и поиск
+
+| Что | По умолчанию | Как поменять |
+|---|---|---|
+| `MarkLayers` | пусто | слои пометок: заливка, черта, рамка, строки во всю ширину, полосы и значки на полях — [Пометки и поиск](Search-Highlighting-ru#слои-пометок) |
+| `Decorations` | нет | залитые куски, нижний слой пометок — [Пометки и поиск](Search-Highlighting-ru#декорации) |
+| `MdSearch` | — | поиск во вьюере: совпадения, текущее, дальше и назад — [Пометки и поиск](Search-Highlighting-ru#поиск) |
+| `MdFeedSearch.Query`, `.MatchCase`, `.WholeWord` — вложенные свойства, наследуются | нет | поиск в каждом вьюере списка — [Пометки и поиск](Search-Highlighting-ru#поиск-в-ленте) |
 
 ## Задачи, код, номера строк
 
@@ -58,9 +67,10 @@
 
 | Что | По умолчанию | Как поменять |
 |---|---|---|
-| `ViewportChanged` — событие | — | видимая часть могла сместиться: оглавление, строка состояния — [Ссылки и якоря](Links-and-Anchors-ru#оглавление) |
+| `ViewportChanged` — событие | — | раскладка видимой части могла смениться: прокрутка снаружи и внутри блоков, высоты, новый текст — оглавление, свои фигуры над текстом — [Ссылки и якоря](Links-and-Anchors-ru#оглавление), [Координаты](Coordinates-ru#когда-рисовать-заново) |
 | `NestedScroll.PassWheelToParent` — вложенное свойство | стоит на таблицах и блоках кода вьюера | `True` на `ScrollViewer` своего виджета — [Прокрутка и виртуализация](Scrolling-and-Virtualization-ru#вложенная-прокрутка) |
-| `MdScrollSync` | — | два вьюера прокручиваются вместе — [Строки исходника и две панели](Source-Lines-and-Two-Panes-ru#две-панели) |
+| `MdScrollSync` | — | два вьюера прокручиваются вместе — [Строки исходника и две панели](Source-Lines-and-Two-Panes-ru#синхронная-прокрутка) |
+| `MdPaneAligner` | — | два вьюера вровень, с пустыми местами — [Строки исходника и две панели](Source-Lines-and-Two-Panes-ru#панели-вровень) |
 
 ## Вид
 
@@ -71,6 +81,8 @@
 | стили `Md.<Блок>.Style` | тема вьюера | свой шаблон контрола блока — [Стили и шаблоны](Styles-and-Templates-ru#стили-блоков) |
 | `StyleProvider` | `Md.DefaultStyleProvider` | `MdStyleProvider` с `BasedOn` и своими шаблонами блоков — [Стили и шаблоны](Styles-and-Templates-ru#шаблоны-блоков) |
 | `AutomationProperties.Name` | нет | имя документа для экранных дикторов — [Доступность](Accessibility-ru) |
+| оформления пометок `Md.Mark.<Имя>.Brush`, `.LineBrush` | `Found`, `Current`, `Added`, `Removed`, `Changed`, `Comment` | свои имена и цвета — [Пометки и поиск](Search-Highlighting-ru#оформление) |
+| `Md.Gap.Brush` | штриховка | вид пустых мест — [Строки исходника и две панели](Source-Lines-and-Two-Panes-ru#пустые-места) |
 
 ## Свой синтаксис
 
@@ -102,4 +114,7 @@
 | `ScrollToAnchor`, `ScrollToRange`, `ScrollToSourceLine` | прокрутить к месту — [Ссылки и якоря](Links-and-Anchors-ru#прокрутка-к-месту) |
 | `GetRangeRects`, `GetRangeBounds`, `GetPositionFromPoint` | где кусок текста на экране — [Выделение](Selection-ru#где-текст-на-экране) |
 | `GetSourceLineOffset`, `GetSourceLineAt`, `GetVisibleSourceLine` | строки исходника и позиции — [Строки исходника и две панели](Source-Lines-and-Two-Panes-ru#строки-из-кода) |
+| `GetCoordinates(element)` | геометрия документа в координатах своего элемента — [Координаты](Coordinates-ru) |
+| `GetMarksAt(point)`, `GetMarksAt(position)` | пометки под мышью: контекстное меню, подсказки — [Пометки и поиск](Search-Highlighting-ru#что-под-мышью) |
+| `TextMap.Track`, `TextMap.TrackSourceLines`, `TextMap.Find` | места, которые переживают новый текст — [Выделение](Selection-ru#места-которые-переживают-новый-текст) |
 | `TextMap.RangeOfSourceLines`, `TextMap.SourceLineOf`, `TextMap.Headings`, `MdTextMap.AnchorOf` | текстовая карта, строки исходника, заголовки — [Выделение](Selection-ru#позиции-текстовая-карта), [Ссылки и якоря](Links-and-Anchors-ru#оглавление) |

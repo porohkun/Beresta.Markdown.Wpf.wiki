@@ -68,7 +68,39 @@ private void SelectFirst(string word)
 <TextBlock Text="{Binding SelectionLength, ElementName=Viewer, StringFormat='Selected: {0}'}" />
 ```
 
-A new text keeps the selection while its blocks exist; when they disappear, the selection is cleared.
+A new text keeps the selection on its words while its blocks exist — see
+[places that survive a new text](#places-that-survive-a-new-text); when they disappear, the selection is
+cleared.
+
+## Places that survive a new text
+
+A position of the text map is valid only in its own map, and every new `Markdown` builds a new one.
+`TextMap.Track(range)` remembers a piece so that `TextMap.Find(tracked)` finds it in the map of any later
+text — by the blocks its ends stand in and by the text around them. If the block is gone, the piece is
+lost: `null`; if only its text is deleted, an empty piece stays in its place.
+
+**`MainWindow.xaml.cs`**, in the window class (`using MarkdigWpfViewer.Selection;`):
+
+```csharp
+private MdTrackedRange? _remembered;
+
+private void Remember()
+    => _remembered = Viewer.TextMap.Track(new MdTextRange(Viewer.SelectionStart, Viewer.SelectionLength));
+
+private void ShowNewText(string text)
+{
+    Viewer.Markdown = text;
+    if (_remembered is not null && Viewer.TextMap.Find(_remembered) is { } range)
+    {
+        Viewer.Select(range.Start, range.Length);
+    }
+}
+```
+
+Source lines are tracked the same way: `TextMap.TrackSourceLines(start, end)` remembers a range of lines,
+and `TextMap.Find(trackedLines)` gives its lines in a new text — by the blocks they stand in and the text
+of the lines. A layer of [marks](Search-Highlighting#layers-of-marks) with `FollowsText` moves its marks
+this way by itself.
 
 ## Turning selection off
 
@@ -86,7 +118,8 @@ viewer. The brush is drawn over the text, so keep it semi-transparent.
 
 `GetRangeRects(range)` returns the rectangles of a range line by line, `GetRangeBounds(range)` their
 common frame; both are in the viewer's coordinates. They exist only for created blocks: a range out of
-view gives an empty list and `Rect.Empty`. That is enough to put a button next to the selection.
+view gives an empty list and `Rect.Empty`. That is enough to put a button next to the selection. The
+same in the coordinates of an element of yours — see [Coordinates](Coordinates).
 
 **`MainWindow.xaml`**, the viewer and a canvas over it in one grid cell:
 

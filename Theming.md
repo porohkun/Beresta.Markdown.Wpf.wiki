@@ -145,6 +145,8 @@ Now `> [!QUESTION]` is drawn in its own color, with its own icon and title.
 | Rule, blank line | `Md.HorizontalRule.Margin`, `Md.BlankLine.Height` |
 | Line numbers | `Md.Gutter.FontFamily`\*, `Md.Gutter.Foreground`, `.FontSize`, `.Padding` |
 | Selection | `Md.Selection.Brush` |
+| Marks | `Md.Mark.<Name>.Brush`, `Md.Mark.<Name>.LineBrush` for the names `Found`, `Current`, `Added`, `Removed`, `Changed`, `Comment` — see [Marks and Search](Search-Highlighting#the-look); `Md.Mark.UnderlineThickness`, `.FrameThickness`, `.BarWidth`, `.IconSize` |
+| Empty places | `Md.Gap.Brush` — see [two panes](Source-Lines-and-Two-Panes#empty-places) |
 | Context menu | `Md.ContextMenu` (the menu itself), `Md.ContextMenu.Copy`, `.CopyMarkdown`, `.SelectAll` |
 
 \* Not set by default: the value comes from the application.

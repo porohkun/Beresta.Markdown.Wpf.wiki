@@ -1,63 +1,190 @@
 ﻿**English** | [Русский](Search-Highlighting-ru)
 
-`Decorations` paints ranges of the text map with brushes: found text, changed lines, comments,
-anything your application marks. Decorations are drawn over the text, so keep their brushes
-semi-transparent; the selection is drawn over the decorations.
+The viewer finds places in the text and paints them: found text, changed lines, comments of your
+application. The search field, buttons and pop-ups stay yours; the viewer gives a ready search, layers
+of marks and the answer to what lies under the mouse.
 
-![Found words highlighted next to a selection](images/selection.png)
+![Matches of a search with the current one in its own color](images/search.png)
 
-## Highlighting found text
+## Search
 
-The [text map](Selection#positions-the-text-map) is the text the user sees, the whole document with
-the blocks out of view, so a search is a plain `IndexOf` over `TextMap.Text`.
+`MdSearch` searches the text of a viewer: it marks every match, marks the current one in its own color
+and scrolls to it. The search field and the buttons are your controls; `MdSearch` reports the changes
+of its properties, so you can bind them to it.
 
 **`MainWindow.xaml`**:
 
 ```xml
 <DockPanel>
-    <TextBox x:Name="SearchBox" DockPanel.Dock="Top" TextChanged="OnSearchChanged" />
+    <StackPanel x:Name="SearchBar" DockPanel.Dock="Top" Orientation="Horizontal">
+        <TextBox Width="200"
+                 Text="{Binding Query, UpdateSourceTrigger=PropertyChanged}"
+                 KeyDown="OnSearchKeyDown" />
+        <CheckBox Content="Match case" IsChecked="{Binding MatchCase}" />
+        <CheckBox Content="Whole word" IsChecked="{Binding WholeWord}" />
+        <TextBlock Text="{Binding Count, StringFormat='{}{0} found'}" />
+    </StackPanel>
     <ScrollViewer>
         <mdv:MarkdownViewer x:Name="Viewer" Markdown="{Binding Text}" Margin="24,16" />
     </ScrollViewer>
 </DockPanel>
 ```
 
-**`MainWindow.xaml.cs`**, in the window class (`using System.Windows.Media; using MarkdigWpfViewer.Selection;`):
+**`MainWindow.xaml.cs`**, in the window class (`using System.Windows.Input; using MarkdigWpfViewer.Search;`):
 
 ```csharp
-private static readonly Brush FoundBrush = new SolidColorBrush(Color.FromArgb(0x80, 0xFF, 0xC1, 0x07));
+private readonly MdSearch _search;
 
-private void OnSearchChanged(object sender, TextChangedEventArgs e)
+public MainWindow()
 {
-    var query = SearchBox.Text;
-    var text = Viewer.TextMap.Text;
-    var found = new List<MdDecoration>();
+    InitializeComponent();
+    _search = new MdSearch(Viewer);
+    SearchBar.DataContext = _search;
+}
 
-    for (var index = query.Length == 0 ? -1 : text.IndexOf(query, StringComparison.OrdinalIgnoreCase);
-         index >= 0;
-         index = text.IndexOf(query, index + query.Length, StringComparison.OrdinalIgnoreCase))
+private void OnSearchKeyDown(object sender, KeyEventArgs e)
+{
+    if (e.Key != Key.Enter)
     {
-        found.Add(new MdDecoration(new MdTextRange(index, query.Length), FoundBrush));
+        return;
     }
 
-    Viewer.Decorations = found;
-    if (found.Count > 0)
+    if (Keyboard.Modifiers.HasFlag(ModifierKeys.Shift))
     {
-        Viewer.ScrollToRange(found[0].Range, 0.3);
+        _search.Previous();
+    }
+    else
+    {
+        _search.Next();
     }
 }
 ```
 
-To step through the results, keep the index of the current one, scroll to it with `ScrollToRange` and
-give it a brush of its own.
+| Member | What it does |
+|---|---|
+| `Query`, `MatchCase`, `WholeWord` | what to find; a new value searches at once, the match at the old place or after it becomes the current one, and the viewer scrolls to it if it is out of view |
+| `Next()`, `Previous()` | make the next or the previous match current, past the end — from the other end, and scroll to it if it is out of view |
+| `Matches`, `Count`, `CurrentIndex`, `Current` | the matches in the text map, their number, the current one; `CurrentIndex` counts from 0, `-1` — no matches |
+| `Brush`, `CurrentBrush` | brushes of the matches; not set — the theme styles `Found` and `Current` |
+| `Dispose()` | removes the marks of the search from the viewer |
 
-## Other ranges
+A new text is searched again, and the current match stays near its old place. The search ignores case
+by its own rules, without a culture; a whole word has no letter, digit or `_` on either side.
 
-A decoration is any range of the text map with any brush. `TextMap.RangeOfSourceLines(start, end)`
-turns source lines into a range — that is how [two panes](Source-Lines-and-Two-Panes) highlight
-changed lines. Keep the brushes semi-transparent: the text is drawn over them.
+## Search in a feed
 
-## When the text changes
+In a chat or a feed every message is a viewer of its own. `MdFeedSearch.Query` set on the list marks the
+matches in every created viewer inside — without a current match and without scrolling: which message to
+go to, your application decides by its own data. `MdFeedSearch.MatchCase` and `MdFeedSearch.WholeWord`
+are set the same way.
 
-A new `Markdown` builds a new text map at once, and the old positions may point elsewhere. Compute the
-decorations again right after setting a new text.
+**`MainWindow.xaml`** (`xmlns:search="clr-namespace:MarkdigWpfViewer.Search;assembly=Markdig.Wpf.Viewer"`):
+
+```xml
+<DockPanel>
+    <TextBox x:Name="SearchBox" DockPanel.Dock="Top" />
+    <ListBox ItemsSource="{Binding Messages}"
+             search:MdFeedSearch.Query="{Binding Text, ElementName=SearchBox}"
+             VirtualizingPanel.ScrollUnit="Pixel">
+        <ListBox.ItemTemplate>
+            <DataTemplate>
+                <mdv:MarkdownViewer Markdown="{Binding Text}" />
+            </DataTemplate>
+        </ListBox.ItemTemplate>
+    </ListBox>
+</DockPanel>
+```
+
+## Layers of marks
+
+A mark is a piece of the text map or a range of source lines with a look. The marks of one owner — the
+search, a diff, the comments of your application — live in their own layer, `MdMarkLayer`. The layers in
+`MarkLayers` are drawn in their order, and the selection is drawn over all of them. A mark has no
+controls in it: what reacts to the mouse is yours — see [Coordinates](Coordinates).
+
+![The kinds of marks](images/marks.png)
+
+| Kind | What is drawn |
+|---|---|
+| `Fill` | the text is filled |
+| `Underline` | a line under the text |
+| `Frame` | a frame around the text, its own for every screen line |
+| `Row` | the lines across the whole width of the document |
+| `Bar` | a bar in the [margin](Line-Numbers), to the right of the line numbers |
+| `Icon` | a figure (`Geometry`) in the margin, to the left of the number of the first line |
+
+A mark takes a piece of the text map — `new MdMark(range, kind)` — or source lines —
+`new MdMark(startLine, endLine, kind)`; either fits any kind: lines of a fill become their text, a piece
+of a row becomes its lines. Bars and icons are drawn only while the margin is shown,
+`ShowSourceLineNumbers="True"`. `Tag` keeps any data of yours: it comes back with the mark from
+[what is under the mouse](#what-is-under-the-mouse).
+
+**`MainWindow.xaml.cs`**, review comments that underline their text (`using MarkdigWpfViewer.Selection;`):
+
+```csharp
+private readonly MdMarkLayer _comments = new("Comments");
+
+public MainWindow()
+{
+    InitializeComponent();
+    Viewer.MarkLayers.Add(_comments);
+}
+
+private void AddComment(string comment)
+{
+    var range = new MdTextRange(Viewer.SelectionStart, Viewer.SelectionLength);
+    _comments.Marks = [.. _comments.Marks, new MdMark(range, MdMarkKind.Underline) { Style = "Comment", Tag = comment }];
+}
+```
+
+### The look
+
+A brush is set directly, `Brush`, or by the name of a theme style, `Style`. A name takes the brush of a
+fill and of rows from the key `Md.Mark.<Name>.Brush`, and the brush of underlines, frames, bars and
+icons from `Md.Mark.<Name>.LineBrush` — without it, the same fill brush. Brushes of names follow a switch
+of the theme. The theme has the names `Found`, `Current`, `Added`, `Removed`, `Changed` and `Comment`;
+a name of your own is two keys in your resources. Marks are drawn over the text, so keep fill brushes
+semi-transparent.
+
+**`App.xaml`**, in the resources of the application:
+
+```xml
+<SolidColorBrush x:Key="Md.Mark.Spelling.Brush" Color="#E53935" Opacity="0.15" />
+<SolidColorBrush x:Key="Md.Mark.Spelling.LineBrush" Color="#E53935" />
+```
+
+The thickness of underlines and frames, the width of bars and the size of icons are the theme keys
+`Md.Mark.UnderlineThickness`, `Md.Mark.FrameThickness`, `Md.Mark.BarWidth`, `Md.Mark.IconSize`.
+
+### When the text changes
+
+A new `Markdown` builds a new text map. A layer with `FollowsText = true` moves its marks to the new text
+the way the selection moves — see [places that survive a new text](Selection#places-that-survive-a-new-text) —
+and drops the marks whose text is gone; `Changed` of the layer tells about it. Other layers keep their
+marks as they are: their owner computes them again, as the search does.
+
+### Decorations
+
+`Decorations` is the lowest layer: a list of `MdDecoration(range, brush)` that fill pieces of the text
+map; it is replaced as a whole. It stays for simple cases; a layer does all it does and more.
+
+## What is under the mouse
+
+`GetMarksAt(point)` returns the marks under a point of the viewer in the order they are drawn, each with
+its layer: over the text — the marks of the text under the point and the rows of its line; in the margin —
+the bars and icons of its line. `GetMarksAt(position)` does the same for a position of the text map. That
+is how your application adds items to its context menu and shows tooltips; the viewer itself does not
+react to clicks on marks.
+
+**`MainWindow.xaml.cs`**, the comment under the mouse in a tooltip; the viewer has
+`MouseMove="OnViewerMouseMove"`:
+
+```csharp
+private void OnViewerMouseMove(object sender, MouseEventArgs e)
+{
+    Viewer.ToolTip = Viewer.GetMarksAt(e.GetPosition(Viewer))
+        .Where(hit => hit.Layer == _comments)
+        .Select(hit => hit.Mark.Tag)
+        .FirstOrDefault();
+}
+```

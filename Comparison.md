@@ -26,11 +26,15 @@ The ways to show Markdown in WPF:
   live preview and streamed answers.
 - **Copying gives Markdown.** The clipboard gets plain text, Markdown and HTML at once; from a
   `FlowDocument` WPF copies plain text, RTF and XAML.
-- **It knows the source.** Source line numbers, scrolling to a line, an editor and two panes kept in
-  step.
+- **It knows the source.** Source line numbers, scrolling to a line, an editor kept in step; two panes
+  of a diff scrolled together or aligned, with empty places opposite the changes.
+- **It marks the text.** Layers of marks — fills, lines, frames, rows across the width, bars and icons in
+  the margin — that can follow a new text, and a search that marks the matches and steps through them
+  while the search field stays yours.
 - **It tells where the text is on the screen.** The rectangles of any piece of text and the position of
-  any source line, in the coordinates of the viewer: draw your own marks next to the text, or bands
-  between two panes that join the matching parts, as diff tools do.
+  any source line, in the coordinates of the viewer or of any element of yours, and an event when the
+  layout changes: draw your own buttons next to the text, or bands between two panes that join the
+  changed parts, as diff tools do.
 - **Syntax of other programs is ready.** GitHub, GitLab, Obsidian, MkDocs, Docusaurus, HackMD and chats
   are connected as [sets](Kit-Sets) in one line, and your own syntax is an [extension](Extensions).
 
@@ -68,9 +72,9 @@ The ways to show Markdown in WPF:
 | Selection across blocks | yes | yes | yes | not stated | yes, also across messages | not stated | yes |
 | Copying | plain text, Markdown, HTML | plain text, RTF, XAML | plain text, RTF, XAML | not stated | Markdown as text | not stated | plain text, HTML |
 | A new text | applied as edits | the whole text again | the whole text again | not stated | streamed into the last block | not stated | up to your scripts |
-| Search | any ranges highlighted over the text | the find dialog of WPF | the find dialog of WPF | not stated | not stated | not stated | up to your scripts |
-| Source lines: numbers, scrolling to a line, two panes | yes | not stated | not stated | not stated | not stated | not stated | up to your scripts |
-| Where the text is on the screen | rectangles of a piece of text, the position of a source line — [`GetRangeRects`](Selection#where-the-text-is-on-the-screen), [`GetSourceLineOffset`](Source-Lines-and-Two-Panes#lines-from-code) | positions of characters with `TextPointer.GetCharacterRect` of WPF | positions of characters with `TextPointer.GetCharacterRect` of WPF | not stated | not stated | not stated | up to your scripts |
+| Search | a search that marks the matches and steps through them, layers of marks over the text — [Marks and Search](Search-Highlighting) | the find dialog of WPF | the find dialog of WPF | not stated | not stated | not stated | up to your scripts |
+| Source lines: numbers, scrolling to a line, two panes | yes; two panes scroll together or stand aligned with empty places — [Source Lines and Two Panes](Source-Lines-and-Two-Panes#two-panes) | not stated | not stated | not stated | not stated | not stated | up to your scripts |
+| Where the text is on the screen | rectangles of a piece of text, the position of a source line, in the coordinates of the viewer or of your element — [Coordinates](Coordinates) | positions of characters with `TextPointer.GetCharacterRect` of WPF | positions of characters with `TextPointer.GetCharacterRect` of WPF | not stated | not stated | not stated | up to your scripts |
 | Tasks users tick | yes, the application rewrites the text | not stated | not stated | not stated | not stated | not stated | up to your scripts |
 | Editing | point edits by the application: a ticked task, an accepted change — see [Editing](#editing) | not stated | not stated | not stated | not stated | not stated; its sample puts an editor next to the preview | with a JavaScript editor |
 | Copy button of a code block | yes | not stated | not stated | not stated | yes | yes | up to your scripts |

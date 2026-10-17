@@ -14,6 +14,7 @@ default and how to change it; the details and examples are on the linked pages. 
 | `BaseUri` | none: relative image addresses are not resolved | the address of the document — [Images](Images#where-images-come-from) |
 | `FrontMatter` | read only | the text of front matter, unparsed — [How It Renders](How-It-Renders#front-matter-is-not-drawn) |
 | `TextMap` | read only | the text of the document, its headings and anchors — [Selection](Selection#positions-the-text-map) |
+| `Gaps` | none | empty places before source lines — [Source Lines and Two Panes](Source-Lines-and-Two-Panes#empty-places) |
 
 ## Links
 
@@ -42,7 +43,15 @@ default and how to change it; the details and examples are on the linked pages. 
 | `DataObject.Copying` — event raised before the clipboard | — | add your own format or cancel copying — [Copying](Copying#changing-what-is-copied) |
 | `MarkdownViewer.CopyMarkdownCommand` | Ctrl+Shift+C and the context menu | your button — [Copying](Copying#copy-as-markdown) |
 | `ContextMenu` | «Copy», «Copy as Markdown», «Select All»: the resource `Md.ContextMenu` | your menu; `{x:Null}` — no menu — [Copying](Copying#context-menu) |
-| `Decorations` | none | highlighted ranges: found text, changed lines — [Search Highlighting](Search-Highlighting) |
+
+## Marks and search
+
+| What | By default | How to change it |
+|---|---|---|
+| `MarkLayers` | empty | layers of marks: a fill, a line, a frame, rows, bars and icons in the margin — [Marks and Search](Search-Highlighting#layers-of-marks) |
+| `Decorations` | none | filled ranges, the lowest layer of marks — [Marks and Search](Search-Highlighting#decorations) |
+| `MdSearch` | — | a search in a viewer: matches, the current one, next and previous — [Marks and Search](Search-Highlighting#search) |
+| `MdFeedSearch.Query`, `.MatchCase`, `.WholeWord` — attached properties, inherited | none | a search in every viewer of a list — [Marks and Search](Search-Highlighting#search-in-a-feed) |
 
 ## Tasks, code, line numbers
 
@@ -58,9 +67,10 @@ default and how to change it; the details and examples are on the linked pages. 
 
 | What | By default | How to change it |
 |---|---|---|
-| `ViewportChanged` — event | — | the visible part may have moved: a table of contents, a status line — [Links and Anchors](Links-and-Anchors#table-of-contents) |
+| `ViewportChanged` — event | — | the layout of the visible part may have changed: scrolling outside and inside blocks, heights, a new text — a table of contents, your shapes over the text — [Links and Anchors](Links-and-Anchors#table-of-contents), [Coordinates](Coordinates#when-to-draw-again) |
 | `NestedScroll.PassWheelToParent` — attached property | set on the tables and code blocks of the viewer | `True` on the `ScrollViewer` of your widget — [Scrolling and Virtualization](Scrolling-and-Virtualization#nested-scrolling) |
-| `MdScrollSync` | — | two viewers scroll together — [Source Lines and Two Panes](Source-Lines-and-Two-Panes#two-panes) |
+| `MdScrollSync` | — | two viewers scroll together — [Source Lines and Two Panes](Source-Lines-and-Two-Panes#scrolling-together) |
+| `MdPaneAligner` | — | two viewers aligned with empty places — [Source Lines and Two Panes](Source-Lines-and-Two-Panes#panes-aligned) |
 
 ## Look
 
@@ -71,6 +81,8 @@ default and how to change it; the details and examples are on the linked pages. 
 | styles `Md.<Block>.Style` | the theme of the viewer | your control template of a block — [Styles and Templates](Styles-and-Templates#block-styles) |
 | `StyleProvider` | `Md.DefaultStyleProvider` | `MdStyleProvider` with `BasedOn` and your templates of blocks — [Styles and Templates](Styles-and-Templates#block-templates) |
 | `AutomationProperties.Name` | none | the name of the document for screen readers — [Accessibility](Accessibility) |
+| mark styles `Md.Mark.<Name>.Brush`, `.LineBrush` | `Found`, `Current`, `Added`, `Removed`, `Changed`, `Comment` | your names and colors — [Marks and Search](Search-Highlighting#the-look) |
+| `Md.Gap.Brush` | a hatching | the look of empty places — [Source Lines and Two Panes](Source-Lines-and-Two-Panes#empty-places) |
 
 ## Your own syntax
 
@@ -102,4 +114,7 @@ default and how to change it; the details and examples are on the linked pages. 
 | `ScrollToAnchor`, `ScrollToRange`, `ScrollToSourceLine` | scroll to a place — [Links and Anchors](Links-and-Anchors#scrolling-to-a-place) |
 | `GetRangeRects`, `GetRangeBounds`, `GetPositionFromPoint` | where a piece of text is on the screen — [Selection](Selection#where-the-text-is-on-the-screen) |
 | `GetSourceLineOffset`, `GetSourceLineAt`, `GetVisibleSourceLine` | source lines and positions — [Source Lines and Two Panes](Source-Lines-and-Two-Panes#lines-from-code) |
+| `GetCoordinates(element)` | the geometry of the document in the coordinates of your element — [Coordinates](Coordinates) |
+| `GetMarksAt(point)`, `GetMarksAt(position)` | the marks under the mouse: a context menu, tooltips — [Marks and Search](Search-Highlighting#what-is-under-the-mouse) |
+| `TextMap.Track`, `TextMap.TrackSourceLines`, `TextMap.Find` | places that survive a new text — [Selection](Selection#places-that-survive-a-new-text) |
 | `TextMap.RangeOfSourceLines`, `TextMap.SourceLineOf`, `TextMap.Headings`, `MdTextMap.AnchorOf` | text map, source lines, headings — [Selection](Selection#positions-the-text-map), [Links and Anchors](Links-and-Anchors#table-of-contents) |

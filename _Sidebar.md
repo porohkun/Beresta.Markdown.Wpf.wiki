@@ -14,7 +14,7 @@
 - [Selection](Selection)
 - [Copying](Copying)
 - [Links and Anchors](Links-and-Anchors)
-- [Search Highlighting](Search-Highlighting)
+- [Marks and Search](Search-Highlighting)
 - [Accessibility](Accessibility)
 
 **Appearance**
@@ -30,6 +30,7 @@
 - [Images](Images)
 - [Task Lists](Task-Lists)
 - [Source Lines and Two Panes](Source-Lines-and-Two-Panes)
+- [Coordinates](Coordinates)
 - [Live Preview](Live-Preview)
 
 **Your Own Syntax**
@@ -69,7 +70,7 @@
 - [Выделение](Selection-ru)
 - [Копирование](Copying-ru)
 - [Ссылки и якоря](Links-and-Anchors-ru)
-- [Подсветка найденного](Search-Highlighting-ru)
+- [Пометки и поиск](Search-Highlighting-ru)
 - [Доступность](Accessibility-ru)
 
 **Оформление**
@@ -85,6 +86,7 @@
 - [Картинки](Images-ru)
 - [Списки задач](Task-Lists-ru)
 - [Строки исходника и две панели](Source-Lines-and-Two-Panes-ru)
+- [Координаты](Coordinates-ru)
 - [Живой предпросмотр](Live-Preview-ru)
 
 **Свой синтаксис**

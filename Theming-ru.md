@@ -143,6 +143,8 @@
 | Черта, пустая строка | `Md.HorizontalRule.Margin`, `Md.BlankLine.Height` |
 | Номера строк | `Md.Gutter.FontFamily`\*, `Md.Gutter.Foreground`, `.FontSize`, `.Padding` |
 | Выделение | `Md.Selection.Brush` |
+| Пометки | `Md.Mark.<Имя>.Brush`, `Md.Mark.<Имя>.LineBrush` для имён `Found`, `Current`, `Added`, `Removed`, `Changed`, `Comment` — см. [Пометки и поиск](Search-Highlighting-ru#оформление); `Md.Mark.UnderlineThickness`, `.FrameThickness`, `.BarWidth`, `.IconSize` |
+| Пустые места | `Md.Gap.Brush` — см. [две панели](Source-Lines-and-Two-Panes-ru#пустые-места) |
 | Контекстное меню | `Md.ContextMenu` (само меню), `Md.ContextMenu.Copy`, `.CopyMarkdown`, `.SelectAll` |
 
 \* По умолчанию не заданы: значение даёт приложение.
