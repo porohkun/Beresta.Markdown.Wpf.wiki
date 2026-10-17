@@ -109,7 +109,7 @@ controls in it: what reacts to the mouse is yours — see [Coordinates](Coordina
 | `Fill` | the text is filled |
 | `Underline` | a line under the text |
 | `Frame` | a frame around the text, its own for every screen line |
-| `Row` | the lines across the whole width of the document |
+| `Row` | the lines across the whole width of the document; a row of a table — from its border to its border |
 | `Bar` | a bar in the [margin](Line-Numbers), to the right of the line numbers |
 | `Icon` | a figure (`Geometry`) in the margin, to the left of the number of the first line |
 
