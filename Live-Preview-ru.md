@@ -35,25 +35,46 @@
 
 ## Ответ по кускам
 
-Ответ, который приходит кусками, показывают, присваивая после каждого куска весь текст, пришедший к
-этому моменту. Меняется только последний блок, остальное стоит как было.
+Ответ модели или сети, который приходит кусками, отдают вьюеру через `MdMarkdownStream`. `Append`
+принимает кусок из любого потока выполнения, а вьюер получает весь накопленный текст пачкой не чаще раза в
+`Interval`, сколько бы кусков ни пришло за это время. По умолчанию интервал — 100 мс; ноль — отдавать как
+можно скорее. Первый кусок после паузы уходит сразу. Текст ложится правками, поэтому меняется только
+хвост. `Complete` завершает поток: остаток уходит во вьюер сразу, а новый кусок до `Reset` — ошибка.
+`Reset` очищает вьюер и начинает заново.
 
-**`MainWindow.xaml.cs`**, обработчик кнопки; куски здесь берутся из строки (`using System.Text;`):
+**`MainWindow.xaml`** (`xmlns:b="clr-namespace:MarkdigWpfViewer.Behaviors;assembly=Markdig.Wpf.Viewer"` на
+корневом элементе):
+
+```xml
+<ScrollViewer b:StickyScroll.Edge="Bottom">
+    <mdv:MarkdownViewer x:Name="Viewer" Margin="24,16" />
+</ScrollViewer>
+```
+
+**`MainWindow.xaml.cs`**, обработчик кнопки (`using MarkdigWpfViewer.Streaming;`); куски здесь — слова
+строки, которые приходят из фонового потока:
 
 ```csharp
 private async void OnAnswer(object sender, RoutedEventArgs e)
 {
-    const string answer = "## Answer\n\nThe viewer applies **every new text** as edits, so a streamed answer does not flicker.";
+    const string answer = "## Answer\n\nThe viewer gets **the text so far** in batches, so a streamed answer does not flicker.";
+    var stream = new MdMarkdownStream(Viewer);
 
-    var shown = new StringBuilder();
-    foreach (var word in answer.Split(' '))
+    await Task.Run(async () =>
     {
-        shown.Append(word).Append(' ');
-        Viewer.Markdown = shown.ToString();
-        await Task.Delay(40);
-    }
+        foreach (var word in answer.Split(' '))
+        {
+            stream.Append(word + " ");
+            await Task.Delay(40);
+        }
+
+        stream.Complete();
+    });
 }
 ```
+
+Прокрутка с `StickyScroll.Edge="Bottom"` держится у конца ответа, пока её не уведут вверх, — см.
+[Прилипание к краю](Scrolling-and-Virtualization-ru#прилипание-к-краю).
 
 ## Устойчивые идентификаторы
 

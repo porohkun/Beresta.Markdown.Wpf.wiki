@@ -50,29 +50,10 @@ The accent is `#0969DA`, the hover is `rgba(9, 105, 218, 0.8)`.
 `CriticMarkup` draws review marks as styled text: `{++inserted++}`, `{--deleted--}`,
 `{~~old~>new~~}`, `{==highlighted==}`; `{>>comment<<}` is an icon with the comment in a tooltip.
 
-With `AllowDecisions="True"` every insertion, deletion and replacement gets «accept» and «reject»
-buttons. The viewer never changes the text by itself: a click raises the bubbling event
-`CriticMarkup.Decided` with the place of the change in the source, `Change`, and the text that
-replaces it, `Replacement`. The application rewrites its text, as with [task lists](Task-Lists).
+**Any `.md` file**:
 
-**`MainWindow.xaml`**:
-
-```xml
-<mdv:MarkdownViewer x:Name="Viewer" kit:CriticMarkup.Decided="OnDecided">
-    <mdv:MarkdownViewer.Extensions>
-        <kit:CriticMarkup AllowDecisions="True" />
-    </mdv:MarkdownViewer.Extensions>
-</mdv:MarkdownViewer>
-```
-
-**`MainWindow.xaml.cs`**, in the window class (`using MarkdigWpfViewer.Kit;`):
-
-```csharp
-private void OnDecided(object sender, MdCriticDecidedEventArgs e)
-{
-    var text = Viewer.Markdown;
-    Viewer.Markdown = text[..e.Change.Start] + e.Replacement + text[e.Change.End..];
-}
+```markdown
+The draft was {~~rough~>polished~~}{>>ask the editor<<} and {++checked++}.
 ```
 
 ## Comments
@@ -99,8 +80,7 @@ no spoiler there.
 ## Task statuses
 
 `TaskStatuses`: `- [/]` in progress, `- [-]` cancelled, `- [>]` moved, `- [?]` in question, `- [!]`
-important — an icon instead of the box. A click raises the same `TaskToggled` as a
-[task](Task-Lists#toggling-tasks), with `IsChecked = true`; `Task.Status` is the status character.
+important — an icon instead of the box of a [task](Task-Lists); `Task.Status` is the status character.
 
 ## Footnotes as tooltips
 
@@ -114,10 +94,9 @@ where it is written.
 | `Md.Chip.Style`, `Md.Chip.Info.Style`, `Md.Chip.Success.Style`, `Md.Chip.Warning.Style`, `Md.Chip.Danger.Style` | `Span` styles of chips |
 | `Md.ColorCode.Template` | the template of a color code; `Md.ColorCode.SwatchSize`, `.SwatchMargin`, `.SwatchBorder` |
 | `Md.Critic.Insertion.Style`, `Md.Critic.Deletion.Style`, `Md.Critic.Highlight.Style` | `Span` styles of review marks |
-| `Md.Critic.Comment.Template`, `Md.Critic.Decision.Template` | the comment icon and the decision buttons; `Md.Critic.CommentIcon`, `.CommentForeground`, `.AcceptIcon`, `.RejectIcon`, `.AcceptForeground`, `.RejectForeground` |
-| `Md.Critic.AcceptToolTip`, `Md.Critic.RejectToolTip` | interface strings of the buttons |
+| `Md.Critic.Comment.Template` | the comment icon; `Md.Critic.CommentIcon`, `.CommentForeground` |
 | `Md.Spoiler.Style` | `Span` style of a spoiler; `Md.Spoiler.Cover`, `Md.Spoiler.RevealedBackground` |
-| `Md.TaskStatus.Template`, `Md.TaskStatus.Style` | a task with a status; `Md.TaskStatus.Foreground`, `Md.TaskStatus.InProgress.Icon`, `.Cancelled.Icon`, `.Forwarded.Icon`, `.Question.Icon`, `.Important.Icon` |
+| `Md.TaskStatus.Template` | a task with a status; `Md.TaskStatus.Foreground`, `Md.TaskStatus.InProgress.Icon`, `.Cancelled.Icon`, `.Forwarded.Icon`, `.Question.Icon`, `.Important.Icon` |
 | `Md.FootnoteTip.Template` | a footnote reference with a tooltip; `Md.FootnoteTip.MaxWidth` |
 
 «Copy as Markdown» writes chips, review marks, spoilers and task statuses back in their own syntax.

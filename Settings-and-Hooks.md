@@ -9,6 +9,8 @@ default and how to change it; the details and examples are on the linked pages. 
 | What | By default | How to change it |
 |---|---|---|
 | `Markdown` | empty | the text of the document; a new value is applied as edits — [Live Preview](Live-Preview) |
+| `MdMarkdownStream` | — | a text that comes in chunks: from any thread, to the viewer in batches — [Live Preview](Live-Preview#a-streamed-answer) |
+| `MdMarkdownStream.Interval` | 100 ms | the shortest time between batches; zero — as soon as possible — [Live Preview](Live-Preview#a-streamed-answer) |
 | `MarkdownPipeline` | `UseAdvancedExtensions()` + `UseYamlFrontMatter()` | your Markdig pipeline turns elements on and off — [Supported Markdown](Supported-Markdown#turning-elements-on-and-off) |
 | `Extensions` | empty | your extensions, ready-made ones and sets; one collection for many viewers through a style — [Extensions](Extensions#shared-extensions-for-many-viewers), [Sets](Kit-Sets) |
 | `BaseUri` | none: relative image addresses are not resolved | the address of the document — [Images](Images#where-images-come-from) |
@@ -53,12 +55,10 @@ default and how to change it; the details and examples are on the linked pages. 
 | `MdSearch` | — | a search in a viewer: matches, the current one, next and previous — [Marks and Search](Search-Highlighting#search) |
 | `MdFeedSearch.Query`, `.MatchCase`, `.WholeWord` — attached properties, inherited | none | a search in every viewer of a list — [Marks and Search](Search-Highlighting#search-in-a-feed) |
 
-## Tasks, code, line numbers
+## Code, line numbers
 
 | What | By default | How to change it |
 |---|---|---|
-| `CanToggleTasks` — inherited | `False`: check boxes only show the state | `True` and a `TaskToggled` handler that rewrites the text — [Task Lists](Task-Lists#toggling-tasks) |
-| `TaskToggled` — bubbling routed event | — | the place of `[ ]` in the source and the wanted state — [Task Lists](Task-Lists#toggling-tasks) |
 | `ShowCodeCopyButton` — inherited | `True` | `False` hides the copy button of code blocks — [Code Blocks](Code-Blocks#the-copy-button) |
 | `ShowCodeLineNumbers` — inherited | `False` | `True` numbers the lines inside code blocks — [Code Blocks](Code-Blocks#line-numbers-inside-code) |
 | `ShowSourceLineNumbers` | `False` | `True` shows source line numbers in a margin — [Line Numbers](Line-Numbers) |
@@ -69,6 +69,9 @@ default and how to change it; the details and examples are on the linked pages. 
 |---|---|---|
 | `ViewportChanged` — event | — | the layout of the visible part may have changed: scrolling outside and inside blocks, heights, a new text — a table of contents, your shapes over the text — [Links and Anchors](Links-and-Anchors#table-of-contents), [Coordinates](Coordinates#when-to-draw-again) |
 | `NestedScroll.PassWheelToParent` — attached property | set on the tables and code blocks of the viewer | `True` on the `ScrollViewer` of your widget — [Scrolling and Virtualization](Scrolling-and-Virtualization#nested-scrolling) |
+| `StickyScroll.Edge` — attached property | `None` | `Bottom` or `Top`: the scrolling sticks to the edge where new content comes — [Scrolling and Virtualization](Scrolling-and-Virtualization#sticking-to-the-edge) |
+| `StickyScroll.CanUnstick` — attached property | `True`: comes unstuck when moved away from the edge | `False` — stays at the edge always — [Scrolling and Virtualization](Scrolling-and-Virtualization#sticking-to-the-edge) |
+| `StickyScroll.IsStuck` — attached property, read-only | — | whether the scrolling is stuck now — [Scrolling and Virtualization](Scrolling-and-Virtualization#sticking-to-the-edge) |
 | `MdScrollSync` | — | two viewers scroll together — [Source Lines and Two Panes](Source-Lines-and-Two-Panes#scrolling-together) |
 | `MdPaneAligner` | — | two viewers aligned with empty places — [Source Lines and Two Panes](Source-Lines-and-Two-Panes#panes-aligned) |
 
@@ -102,7 +105,6 @@ default and how to change it; the details and examples are on the linked pages. 
 | `Templates`, `IssueTemplates` | `IssueLinks`; `GitHubSet`, `GitLabSet` | no templates: `#123` stays text | a prefix and an address with `{0}` — [Links and References](Kit-Links#issue-links) |
 | `LoadThumbnails` | `VideoCards`, `Shortcodes`, `HackMDSet` | `True` | `False` — no previews from the network — [Media and Data](Kit-Media#video-cards) |
 | `Handlers`, `ShortcodeHandlers` | `Shortcodes`; `HackMDSet` | `youtube`, `vimeo`, `gist`, `pdf`, `toc` | your names with your widgets — [Media and Data](Kit-Media#shortcodes) |
-| `AllowDecisions`, the event `CriticMarkup.Decided` | `CriticMarkup` | `False`: no buttons | «accept» and «reject» at every change — [Chips and Text Review](Kit-Text#criticmarkup) |
 
 ## What you can call
 

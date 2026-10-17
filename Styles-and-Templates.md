@@ -43,6 +43,7 @@ rest of the theme.
 | `Md.Paragraph.InlineCodeStyle`, `Md.Heading1.InlineCodeStyle` … `Md.Heading6.InlineCodeStyle` | `p:InlineCodePresenter` | inline code in paragraphs and headings |
 | `Md.Kbd.Style` | `p:InlineCodePresenter` | keys, `<kbd>` |
 | `Md.Image.Style` | `p:MdImage` | images |
+| `Md.Task.Style` | `p:MdTaskMark` | task boxes |
 | `Md.FootnoteLink.Style` | `p:MdFootnoteLink` | footnote references and `↩` |
 | `Md.Footnote.MarkerStyle` | `TextBlock` | the number of a footnote definition |
 | `Md.Figure.CaptionStyle` | `p:MdTextBlock` | figure captions |

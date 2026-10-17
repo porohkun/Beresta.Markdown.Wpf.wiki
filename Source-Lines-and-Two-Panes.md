@@ -209,7 +209,8 @@ private void OnUnloaded(object sender, RoutedEventArgs e)
 `Gaps` of a viewer is a list of `MdGap(line, height)`: an empty place of that height before a source
 line. It stands before the outermost element that starts at the line: between blocks, before a list
 item, before a block in a quote or a callout, before a table row, between lines of a paragraph or code —
-in code also in the column of line numbers. Elements are not cut. If nothing starts at the line — the
+in code also in the column of line numbers. At the closing fence of code the place stands inside the
+code, under its last line. Elements are not cut. If nothing starts at the line — the
 underline `===` of a heading, a delimiter of a table — the place stands at the nearest boundary of the
 block. A place is not text: it is not selected or copied and has no number in the margin. Its look is the
 theme key `Md.Gap.Brush`, a hatching by default. A place inside a block that is not created yet counts in

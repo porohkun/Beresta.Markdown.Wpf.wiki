@@ -138,7 +138,7 @@
 | Фигура | `Md.Figure.Margin`, `.CaptionForeground`, `.CaptionFontSize` |
 | Подвал | `Md.Footer.Margin`, `.Foreground`, `.FontSize` |
 | Картинка | `Md.Image.AltForeground` |
-| Задача | `Md.Task.Margin` |
+| Задача | `Md.Task.Size`, `.Margin`, `.BoxBrush`, `.CheckedBrush`, `.MarkBrush` |
 | Сноска | `Md.Footnote.MarkerWidth`, `Md.Footnote.MarkerForeground`, `Md.Footnote.LinkFontSize` |
 | Черта, пустая строка | `Md.HorizontalRule.Margin`, `Md.BlankLine.Height` |
 | Номера строк | `Md.Gutter.FontFamily`\*, `Md.Gutter.Foreground`, `.FontSize`, `.Padding` |

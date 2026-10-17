@@ -35,25 +35,46 @@ update `Markdown` after a short pause in typing instead.
 
 ## A streamed answer
 
-An answer that comes in chunks is shown by setting the whole text so far after each chunk. Only the
-last block changes; the rest stays as it is.
+An answer of a model or of the network that comes in chunks goes to the viewer through
+`MdMarkdownStream`. `Append` takes a chunk from any thread, and the viewer gets the whole text so far in
+one batch at most once per `Interval`, however many chunks came meanwhile. The interval is 100 ms by
+default; zero hands the text over as soon as possible. The first chunk after a pause goes at once. The
+text is applied as edits, so only the tail changes. `Complete` finishes the stream: the rest goes to the
+viewer at once, and a new chunk before `Reset` is an error. `Reset` clears the viewer and starts again.
 
-**`MainWindow.xaml.cs`**, a button handler; the chunks here come from a string (`using System.Text;`):
+**`MainWindow.xaml`** (`xmlns:b="clr-namespace:MarkdigWpfViewer.Behaviors;assembly=Markdig.Wpf.Viewer"` on
+the root element):
+
+```xml
+<ScrollViewer b:StickyScroll.Edge="Bottom">
+    <mdv:MarkdownViewer x:Name="Viewer" Margin="24,16" />
+</ScrollViewer>
+```
+
+**`MainWindow.xaml.cs`**, a button handler (`using MarkdigWpfViewer.Streaming;`); the chunks here are the
+words of a string that come from a background thread:
 
 ```csharp
 private async void OnAnswer(object sender, RoutedEventArgs e)
 {
-    const string answer = "## Answer\n\nThe viewer applies **every new text** as edits, so a streamed answer does not flicker.";
+    const string answer = "## Answer\n\nThe viewer gets **the text so far** in batches, so a streamed answer does not flicker.";
+    var stream = new MdMarkdownStream(Viewer);
 
-    var shown = new StringBuilder();
-    foreach (var word in answer.Split(' '))
+    await Task.Run(async () =>
     {
-        shown.Append(word).Append(' ');
-        Viewer.Markdown = shown.ToString();
-        await Task.Delay(40);
-    }
+        foreach (var word in answer.Split(' '))
+        {
+            stream.Append(word + " ");
+            await Task.Delay(40);
+        }
+
+        stream.Complete();
+    });
 }
 ```
+
+A scrolling with `StickyScroll.Edge="Bottom"` stays at the end of the answer until it is moved up — see
+[Sticking to the edge](Scrolling-and-Virtualization#sticking-to-the-edge).
 
 ## Identity of elements
 

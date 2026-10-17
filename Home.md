@@ -42,10 +42,11 @@ Also: a [live preview](Live-Preview) that does not flicker, [source line numbers
 | add my own syntax | [Extensions](Extensions) |
 | show a chat or a feed of messages | [Scrolling and Virtualization](Scrolling-and-Virtualization#in-a-virtualized-list) |
 | show a preview next to an editor | [Live Preview](Live-Preview) |
+| show an answer of a model as it streams | [Live Preview](Live-Preview#a-streamed-answer) |
 | find text, mark changes and comments | [Marks and Search](Search-Highlighting) |
 | put my own buttons and shapes next to the text | [Coordinates](Coordinates) |
 | show two versions of a document side by side | [Source Lines and Two Panes](Source-Lines-and-Two-Panes#two-panes) |
-| let users tick tasks | [Task Lists](Task-Lists) |
+| change the look of task boxes | [Task Lists](Task-Lists#copying-and-the-look) |
 | load images from my own storage | [Images](Images#your-own-loader) |
 | decide what is copied | [Copying](Copying) |
 
@@ -53,8 +54,8 @@ Also: a [live preview](Live-Preview) that does not flicker, [source line numbers
 
 The repository has a showcase application with the scenarios from this wiki: a full document with a
 table of contents, a custom look, extensions, ready-made extensions and sets with a document in the
-syntax of every program, search, buttons in the margin, copying, live preview, two panes and a large
-document. Run it from the repository root:
+syntax of every program, search, buttons in the margin, copying, live preview, two panes, a large
+document, a chat of ten thousand messages and a streamed answer. Run it from the repository root:
 
 ```bash
 dotnet run --project Markdig.Wpf.Viewer.Showcase

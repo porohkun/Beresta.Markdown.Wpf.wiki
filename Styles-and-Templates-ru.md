@@ -43,6 +43,7 @@
 | `Md.Paragraph.InlineCodeStyle`, `Md.Heading1.InlineCodeStyle` … `Md.Heading6.InlineCodeStyle` | `p:InlineCodePresenter` | код в строке абзацев и заголовков |
 | `Md.Kbd.Style` | `p:InlineCodePresenter` | клавиши, `<kbd>` |
 | `Md.Image.Style` | `p:MdImage` | картинки |
+| `Md.Task.Style` | `p:MdTaskMark` | флажки задач |
 | `Md.FootnoteLink.Style` | `p:MdFootnoteLink` | ссылки на сноски и `↩` |
 | `Md.Footnote.MarkerStyle` | `TextBlock` | номер в определении сноски |
 | `Md.Figure.CaptionStyle` | `p:MdTextBlock` | подписи фигур |

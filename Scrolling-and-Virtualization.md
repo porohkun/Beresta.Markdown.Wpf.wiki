@@ -69,6 +69,29 @@ messages, and a long message creates only its visible blocks.
 Keep `VirtualizingPanel.ScrollUnit="Pixel"`: scrolling to a source line, a range or an anchor moves the
 scroll position by pixels.
 
+## Sticking to the edge
+
+When new content comes at the end — an answer of a model, a feed of messages, a log — it is handy to keep
+the scrolling at the edge. `StickyScroll.Edge` on a `ScrollViewer` of your application sticks it to an
+edge: `Bottom` to the bottom, `Top` to the top when new content comes at the start. While the scrolling
+is stuck, it returns to the edge however the content changes.
+
+The scrolling comes unstuck when it is moved away from the edge — you can read older content, and new
+chunks do not pull you down — and sticks again when it is brought back to the edge. With
+`StickyScroll.CanUnstick="False"` it stays at the edge always. `StickyScroll.IsStuck` — read-only — tells
+whether it is stuck now: for example, to show a «to the latest» button.
+
+**A window or a user control**
+(`xmlns:b="clr-namespace:MarkdigWpfViewer.Behaviors;assembly=Markdig.Wpf.Viewer"` on the root element):
+
+```xml
+<ScrollViewer b:StickyScroll.Edge="Bottom" b:StickyScroll.CanUnstick="True">
+    <mdv:MarkdownViewer Markdown="{Binding Text}" Margin="24,16" />
+</ScrollViewer>
+```
+
+In a virtualized list the same properties go on the `ScrollViewer` from the template of the list.
+
 ## Without scrolling
 
 Without a scrolling container around it, the viewer creates all blocks and takes the height of the
