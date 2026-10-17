@@ -25,9 +25,11 @@
 
 ## Вслед за редактором
 
-Вьюер прокручивается к первой видимой строке `TextBox` каждый раз, когда прокручивается редактор.
+Вьюер и редактор `TextBox` прокручиваются вместе: `MdTextBoxLines` находит строки исходника редактора по
+позициям знаков, так что перенос строк не мешает, а `MdScrollSync` держит в точке привязки обоих одну и
+ту же строку исходника. Ведёт тот, с которым работает пользователь.
 
-**`MainWindow.xaml`**:
+**`MainWindow.xaml`**, окно обрабатывает `Loaded` и `Unloaded`:
 
 ```xml
 <Grid>
@@ -38,11 +40,10 @@
 
     <TextBox x:Name="Editor"
              AcceptsReturn="True"
+             TextWrapping="Wrap"
              FontFamily="Consolas"
              VerticalScrollBarVisibility="Auto"
-             HorizontalScrollBarVisibility="Auto"
-             TextChanged="OnEditorChanged"
-             ScrollViewer.ScrollChanged="OnEditorScrolled" />
+             TextChanged="OnEditorChanged" />
 
     <ScrollViewer Grid.Column="1">
         <mdv:MarkdownViewer x:Name="Viewer" Margin="24,16" />
@@ -50,21 +51,28 @@
 </Grid>
 ```
 
-**`MainWindow.xaml.cs`**, в классе окна:
+**`MainWindow.xaml.cs`**, в классе окна (`using MarkdigWpfViewer.Scrolling;`):
 
 ```csharp
-private void OnEditorChanged(object sender, TextChangedEventArgs e) => Viewer.Markdown = Editor.Text;
+private MdScrollSync? _sync;
 
-private void OnEditorScrolled(object sender, ScrollChangedEventArgs e)
+private void OnLoaded(object sender, RoutedEventArgs e)
+    => _sync = new MdScrollSync(new MdTextBoxLines(Editor), Viewer, MdLineMap.Identity);
+
+private void OnUnloaded(object sender, RoutedEventArgs e)
 {
-    if (e.VerticalChange != 0)
-    {
-        Viewer.ScrollToSourceLine(Editor.GetFirstVisibleLineIndex());
-    }
+    _sync?.Dispose();
+    _sync = null;
 }
+
+private void OnEditorChanged(object sender, TextChangedEventArgs e) => Viewer.Markdown = Editor.Text;
 ```
 
-Редактор здесь не переносит строки: тогда его видимые строки — это строки исходника.
+`MdTextBoxLines` ещё отвечает, где стоят видимые строки исходника редактора: `VisibleRows(element)`
+отдаёт каждую строку с верхом и высотой экранной строки, с которой она начинается, в координатах вашего
+элемента, — этого хватает для номеров строк в колонке рядом с редактором. Всё, у чего есть строки
+исходника в своей прокрутке, прокручивается вместе с вьюером, если реализует `IMdScrollSide`; вьюер — тоже
+сторона.
 
 ## Две панели
 

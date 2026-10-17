@@ -72,7 +72,9 @@ default and how to change it; the details and examples are on the linked pages. 
 | `StickyScroll.Edge` — attached property | `None` | `Bottom` or `Top`: the scrolling sticks to the edge where new content comes — [Scrolling and Virtualization](Scrolling-and-Virtualization#sticking-to-the-edge) |
 | `StickyScroll.CanUnstick` — attached property | `True`: comes unstuck when moved away from the edge | `False` — stays at the edge always — [Scrolling and Virtualization](Scrolling-and-Virtualization#sticking-to-the-edge) |
 | `StickyScroll.IsStuck` — attached property, read-only | — | whether the scrolling is stuck now — [Scrolling and Virtualization](Scrolling-and-Virtualization#sticking-to-the-edge) |
-| `MdScrollSync` | — | two viewers scroll together — [Source Lines and Two Panes](Source-Lines-and-Two-Panes#scrolling-together) |
+| `MdScrollSync` | — | two viewers, or a viewer and an editor, scroll together — [Source Lines and Two Panes](Source-Lines-and-Two-Panes#scrolling-together), [Following an editor](Source-Lines-and-Two-Panes#following-an-editor) |
+| `MdTextBoxLines` | — | the source lines of a `TextBox`: its side of scrolling together and the places of its line numbers — [Following an editor](Source-Lines-and-Two-Panes#following-an-editor) |
+| `IMdScrollSide` | — | your own side of scrolling together — [Following an editor](Source-Lines-and-Two-Panes#following-an-editor) |
 | `MdPaneAligner` | — | two viewers aligned with empty places — [Source Lines and Two Panes](Source-Lines-and-Two-Panes#panes-aligned) |
 
 ## Look

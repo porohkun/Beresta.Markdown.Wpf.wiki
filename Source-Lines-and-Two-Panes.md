@@ -25,9 +25,11 @@ The scrolling around the viewer must scroll by pixels: a `ScrollViewer` does; a 
 
 ## Following an editor
 
-The viewer scrolls to the first visible line of a `TextBox` whenever the editor scrolls.
+A viewer and a `TextBox` editor scroll together: `MdTextBoxLines` finds the source lines of the editor by
+the positions of characters, so wrapped lines do not get in the way, and `MdScrollSync` keeps the same
+source line at the anchor of both. The one the user works with leads.
 
-**`MainWindow.xaml`**:
+**`MainWindow.xaml`**, the window handles `Loaded` and `Unloaded`:
 
 ```xml
 <Grid>
@@ -38,11 +40,10 @@ The viewer scrolls to the first visible line of a `TextBox` whenever the editor 
 
     <TextBox x:Name="Editor"
              AcceptsReturn="True"
+             TextWrapping="Wrap"
              FontFamily="Consolas"
              VerticalScrollBarVisibility="Auto"
-             HorizontalScrollBarVisibility="Auto"
-             TextChanged="OnEditorChanged"
-             ScrollViewer.ScrollChanged="OnEditorScrolled" />
+             TextChanged="OnEditorChanged" />
 
     <ScrollViewer Grid.Column="1">
         <mdv:MarkdownViewer x:Name="Viewer" Margin="24,16" />
@@ -50,21 +51,27 @@ The viewer scrolls to the first visible line of a `TextBox` whenever the editor 
 </Grid>
 ```
 
-**`MainWindow.xaml.cs`**, in the window class:
+**`MainWindow.xaml.cs`**, in the window class (`using MarkdigWpfViewer.Scrolling;`):
 
 ```csharp
-private void OnEditorChanged(object sender, TextChangedEventArgs e) => Viewer.Markdown = Editor.Text;
+private MdScrollSync? _sync;
 
-private void OnEditorScrolled(object sender, ScrollChangedEventArgs e)
+private void OnLoaded(object sender, RoutedEventArgs e)
+    => _sync = new MdScrollSync(new MdTextBoxLines(Editor), Viewer, MdLineMap.Identity);
+
+private void OnUnloaded(object sender, RoutedEventArgs e)
 {
-    if (e.VerticalChange != 0)
-    {
-        Viewer.ScrollToSourceLine(Editor.GetFirstVisibleLineIndex());
-    }
+    _sync?.Dispose();
+    _sync = null;
 }
+
+private void OnEditorChanged(object sender, TextChangedEventArgs e) => Viewer.Markdown = Editor.Text;
 ```
 
-The editor does not wrap lines here: its visible lines are then the source lines.
+`MdTextBoxLines` also tells where the visible source lines of the editor stand: `VisibleRows(element)`
+gives each line with the top and the height of the screen line it starts at, in the coordinates of your
+element — enough for line numbers in a column next to the editor. Anything else with source lines in its
+own scrolling scrolls together with a viewer once it implements `IMdScrollSide`; the viewer is a side too.
 
 ## Two panes
 

@@ -31,7 +31,8 @@ answers that arrive piece by piece.
 ```
 
 The viewer gets every keystroke. Every change parses the whole text, so for very long documents
-update `Markdown` after a short pause in typing instead.
+update `Markdown` after a short pause in typing instead. To keep the preview at the place being edited,
+scroll the editor and the viewer together — see [Following an editor](Source-Lines-and-Two-Panes#following-an-editor).
 
 ## A streamed answer
 
