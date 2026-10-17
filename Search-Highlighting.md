@@ -112,10 +112,12 @@ controls in it: what reacts to the mouse is yours — see [Coordinates](Coordina
 | `Row` | the lines across the whole width of the document; a row of a table — from its border to its border |
 | `Bar` | a bar in the [margin](Line-Numbers), to the right of the line numbers |
 | `Icon` | a figure (`Geometry`) in the margin, to the left of the number of the first line |
+| `Caret` | a vertical line at the start of the piece; for an empty piece — at its place |
 
 A mark takes a piece of the text map — `new MdMark(range, kind)` — or source lines —
 `new MdMark(startLine, endLine, kind)`; either fits any kind: lines of a fill become their text, a piece
-of a row becomes its lines. Bars and icons are drawn only while the margin is shown,
+of a row becomes its lines. An empty piece is drawn only by a caret: it shows the place where the other
+version has text. Bars and icons are drawn only while the margin is shown,
 `ShowSourceLineNumbers="True"`. `Tag` keeps any data of yours: it comes back with the mark from
 [what is under the mouse](#what-is-under-the-mouse).
 
@@ -140,8 +142,8 @@ private void AddComment(string comment)
 ### The look
 
 A brush is set directly, `Brush`, or by the name of a theme style, `Style`. A name takes the brush of a
-fill and of rows from the key `Md.Mark.<Name>.Brush`, and the brush of underlines, frames, bars and
-icons from `Md.Mark.<Name>.LineBrush` — without it, the same fill brush. Brushes of names follow a switch
+fill and of rows from the key `Md.Mark.<Name>.Brush`, and the brush of underlines, frames, carets, bars
+and icons from `Md.Mark.<Name>.LineBrush` — without it, the same fill brush. Brushes of names follow a switch
 of the theme. The theme has the names `Found`, `Current`, `Added`, `Removed`, `Changed` and `Comment`;
 a name of your own is two keys in your resources. Marks are drawn over the text, so keep fill brushes
 semi-transparent.
@@ -153,8 +155,9 @@ semi-transparent.
 <SolidColorBrush x:Key="Md.Mark.Spelling.LineBrush" Color="#E53935" />
 ```
 
-The thickness of underlines and frames, the width of bars and the size of icons are the theme keys
-`Md.Mark.UnderlineThickness`, `Md.Mark.FrameThickness`, `Md.Mark.BarWidth`, `Md.Mark.IconSize`.
+The thickness of underlines, frames and carets, the width of bars and the size of icons are the theme keys
+`Md.Mark.UnderlineThickness`, `Md.Mark.FrameThickness`, `Md.Mark.CaretThickness`, `Md.Mark.BarWidth`,
+`Md.Mark.IconSize`.
 
 ### When the text changes
 
