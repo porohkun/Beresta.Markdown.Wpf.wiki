@@ -35,6 +35,7 @@
 | Что | По умолчанию | Как поменять |
 |---|---|---|
 | `ImageLoader` | `MdImageLoader`: `http`, `https`, файлы, `pack://`, `data:` | свой `IMdImageLoader`; `{x:Null}` — alt вместо картинок — [Картинки](Images-ru#свой-загрузчик) |
+| `ImagePolicy` — наследуется | `MdImagePolicy.Default`: всё, кроме файлов на других компьютерах | `Offline`, `Untrusted` или своя: какие схемы и хосты грузятся — [Чужой текст](Untrusted-Text-ru) |
 
 ## Выделение и копирование
 

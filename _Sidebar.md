@@ -28,6 +28,7 @@
 
 - [Application Links](Application-Links)
 - [Images](Images)
+- [Untrusted Text](Untrusted-Text)
 - [Task Lists](Task-Lists)
 - [Source Lines and Two Panes](Source-Lines-and-Two-Panes)
 - [Coordinates](Coordinates)
@@ -84,6 +85,7 @@
 
 - [Ссылки приложения](Application-Links-ru)
 - [Картинки](Images-ru)
+- [Чужой текст](Untrusted-Text-ru)
 - [Списки задач](Task-Lists-ru)
 - [Строки исходника и две панели](Source-Lines-and-Two-Panes-ru)
 - [Координаты](Coordinates-ru)

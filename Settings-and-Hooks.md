@@ -35,6 +35,7 @@ default and how to change it; the details and examples are on the linked pages. 
 | What | By default | How to change it |
 |---|---|---|
 | `ImageLoader` | `MdImageLoader`: `http`, `https`, files, `pack://`, `data:` | your `IMdImageLoader`; `{x:Null}` — alt texts instead of images — [Images](Images#your-own-loader) |
+| `ImagePolicy` — inherited | `MdImagePolicy.Default`: everything but files on other computers | `Offline`, `Untrusted` or your own: which schemes and hosts load — [Untrusted Text](Untrusted-Text) |
 
 ## Selection and copying
 

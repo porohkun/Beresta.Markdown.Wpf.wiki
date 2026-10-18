@@ -48,6 +48,9 @@ private void Open(string path)
 }
 ```
 
+Which images load at all is decided by `ImagePolicy`: by default everything but files on other
+computers — see [Untrusted Text](Untrusted-Text).
+
 Images are decoded by WPF: PNG, JPEG, BMP, GIF (without animation), TIFF, ICO. A format WPF cannot
 decode, such as SVG, shows the alt text — or plug in a loader that can. A large image is decoded no
 wider than the screen, or than its width from the Markdown.

@@ -48,6 +48,7 @@ Also: a [live preview](Live-Preview) that does not flicker, [source line numbers
 | show two versions of a document side by side | [Source Lines and Two Panes](Source-Lines-and-Two-Panes#two-panes) |
 | change the look of task boxes | [Task Lists](Task-Lists#copying-and-the-look) |
 | load images from my own storage | [Images](Images#your-own-loader) |
+| show text from a chat or a model safely | [Untrusted Text](Untrusted-Text) |
 | decide what is copied | [Copying](Copying) |
 
 ## Showcase
