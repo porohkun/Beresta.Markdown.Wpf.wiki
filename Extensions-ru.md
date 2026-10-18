@@ -518,7 +518,9 @@ Viewer.Extensions.Add(new ReviewSet());
 
 ## Общие расширения на много вьюеров
 
-`Extensions` можно задать стилем: тогда все вьюеры окна или приложения пользуются одной коллекцией.
+`SharedExtensions` даёт многим вьюерам одну коллекцию. Свойство наследуется: заданное на окне или
+панели, оно доходит до всех вьюеров внутри; задать его можно и стилем. Вьюер опрашивает сначала свои
+`Extensions`, потом общие.
 
 **`App.xaml`**, ресурсы приложения, после шаблонов `NoteTemplate` и `MentionTemplate`:
 
@@ -527,14 +529,25 @@ Viewer.Extensions.Add(new ReviewSet());
     <local:NoteExtension Template="{StaticResource NoteTemplate}" />
     <local:MentionExtension Template="{StaticResource MentionTemplate}" />
 </mdx:MdExtensionCollection>
+```
 
+**`MainWindow.xaml`**, на окне:
+
+```xml
+<Window ...
+        mdv:MarkdownViewer.SharedExtensions="{StaticResource AppExtensions}">
+```
+
+Или для всех вьюеров приложения — **`App.xaml`**, после коллекции:
+
+```xml
 <Style TargetType="mdv:MarkdownViewer" BasedOn="{StaticResource {x:Type mdv:MarkdownViewer}}">
-    <Setter Property="Extensions" Value="{StaticResource AppExtensions}" />
+    <Setter Property="SharedExtensions" Value="{StaticResource AppExtensions}" />
 </Style>
 ```
 
-Под таким стилем вьюер пользуется общей коллекцией: расширения, объявленные внутри его собственного
-`<mdv:MarkdownViewer.Extensions>`, ею заменяются.
+Расширение, добавленное в общую коллекцию или убранное из неё, доходит до всех вьюеров с ней.
+Вьюеры коллекция в памяти не держит.
 
 ## Что полезно знать
 

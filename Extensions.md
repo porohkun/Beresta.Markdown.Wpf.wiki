@@ -522,8 +522,9 @@ Ready-made sets for the syntax of GitHub, Obsidian and other programs are in [Se
 
 ## Shared extensions for many viewers
 
-`Extensions` can be set by a style: all viewers of a window or an application then share one
-collection.
+`SharedExtensions` gives many viewers one collection. It is inherited: set on a window or a panel, it
+reaches every viewer inside; a style can set it too. A viewer asks its own `Extensions` first, then the
+shared ones.
 
 **`App.xaml`**, the application resources, after the templates `NoteTemplate` and `MentionTemplate`:
 
@@ -532,14 +533,25 @@ collection.
     <local:NoteExtension Template="{StaticResource NoteTemplate}" />
     <local:MentionExtension Template="{StaticResource MentionTemplate}" />
 </mdx:MdExtensionCollection>
+```
 
+**`MainWindow.xaml`**, on the window:
+
+```xml
+<Window ...
+        mdv:MarkdownViewer.SharedExtensions="{StaticResource AppExtensions}">
+```
+
+Or for every viewer of the application — **`App.xaml`**, after the collection:
+
+```xml
 <Style TargetType="mdv:MarkdownViewer" BasedOn="{StaticResource {x:Type mdv:MarkdownViewer}}">
-    <Setter Property="Extensions" Value="{StaticResource AppExtensions}" />
+    <Setter Property="SharedExtensions" Value="{StaticResource AppExtensions}" />
 </Style>
 ```
 
-Under such a style a viewer uses the shared collection: extensions declared inside its own
-`<mdv:MarkdownViewer.Extensions>` are replaced by it.
+An extension added to the shared collection or removed from it reaches every viewer that uses it. The
+collection does not keep viewers in memory.
 
 ## Good to know
 

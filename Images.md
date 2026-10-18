@@ -56,7 +56,8 @@ kept, so a block that scrolls back into view or survives a new text shows its im
 
 `IMdImageLoader` has one method: by the address from the Markdown (`url`) and the same address
 resolved against `BaseUri` (`uri`), it returns a frozen `ImageSource`, or `null` to show the alt text.
-A loader of your own serves images from a database, an archive, an authorized server, or adds formats.
+A loader that throws shows the alt text too. A loader of your own serves images from a database, an
+archive, an authorized server, or adds formats.
 
 Pictures by name from the `attachments` folder of the application: `![Chart](attachment:chart.png)`.
 
