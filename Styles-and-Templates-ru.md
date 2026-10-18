@@ -136,7 +136,7 @@
 | `CodeBlockTemplate` | `vm:CodeBlockVm` | `InfoString`, `Syntax`, `Code`, `Runs`, `IsFenced` |
 | `QuoteTemplate` | `vm:QuoteVm` | `Blocks` |
 | `ListTemplate` | `vm:ListVm` | `Ordered`, `Start`, `Depth`, `Items` из `vm:ListItemVm` (`MarkerText`, `Blocks`) |
-| `TableTemplate` | `vm:TableVm` | `ColumnCount`, `Rows`, `Alignments`; у ячейки `Inlines` или, в сетке-таблице, `Blocks` |
+| `TableTemplate` | `vm:TableVm` | `ColumnCount`, `Rows`, `Alignments`; у строки `IsHeader`, у ячейки `Inlines` или, в сетке-таблице, `Blocks` и `ColumnSpan` |
 | `HorizontalRuleTemplate` | `vm:ThematicBreakVm` | — |
 | `BlankLineTemplate` | `vm:BlankLineVm` | — |
 | `FootnoteTemplate` | `vm:FootnoteVm` | `Order`, `Label`, `Blocks` |

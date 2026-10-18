@@ -110,5 +110,7 @@ and if it fails, its alt text stands in its place — see [Images](Images).
 
 ## Wide content scrolls sideways
 
-Code is not wrapped. A wide table or code block scrolls sideways on its own, and the mouse wheel over it
-still scrolls the page — see [Scrolling and Virtualization](Scrolling-and-Virtualization#nested-scrolling).
+Code is not wrapped, and a wide code block scrolls sideways on its own. A table fits the width of the
+viewer like in a browser: its columns share the width by their content, and the text of cells wraps; it
+scrolls sideways only when even its longest words do not fit. The mouse wheel over such a block still
+scrolls the page — see [Scrolling and Virtualization](Scrolling-and-Virtualization#nested-scrolling).

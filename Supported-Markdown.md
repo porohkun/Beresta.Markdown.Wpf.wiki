@@ -82,7 +82,7 @@ picture, so its alt text is shown.
 | [Task status](Kit-Text#task-statuses) | `- [/]`, `- [-]`, `- [>]`, `- [?]`, `- [!]` | `kit:TaskStatuses` | [Obsidian](Kit-Set-Obsidian) |
 | Definition list | a term on its own line, `:   definition` on the next one | `UseDefinitionLists()` | |
 | Table | `\| a \| b \|` with `\|---\|---\|`; alignment `:---`, `:---:`, `---:` | `UsePipeTables()` | |
-| Grid table — a cell can hold several paragraphs, a list or code | drawn with `+---+` and `\|` | `UseGridTables()` | |
+| Grid table — a cell can hold several paragraphs, a list or code and span several columns | drawn with `+---+` and `\|`; the header is the rows above `+===+` | `UseGridTables()` | |
 | [Table from CSV](Kit-Media#tables-from-csv) | ```` ```csv ````, ```` ```tsv ```` | `kit:CsvTables` | |
 
 ## Notes and service blocks

@@ -137,7 +137,7 @@ The data context of a template is the model of its block — an immutable record
 | `CodeBlockTemplate` | `vm:CodeBlockVm` | `InfoString`, `Syntax`, `Code`, `Runs`, `IsFenced` |
 | `QuoteTemplate` | `vm:QuoteVm` | `Blocks` |
 | `ListTemplate` | `vm:ListVm` | `Ordered`, `Start`, `Depth`, `Items` of `vm:ListItemVm` (`MarkerText`, `Blocks`) |
-| `TableTemplate` | `vm:TableVm` | `ColumnCount`, `Rows`, `Alignments`; a cell has `Inlines` or, in a grid table, `Blocks` |
+| `TableTemplate` | `vm:TableVm` | `ColumnCount`, `Rows`, `Alignments`; a row has `IsHeader`, a cell has `Inlines` or, in a grid table, `Blocks` and `ColumnSpan` |
 | `HorizontalRuleTemplate` | `vm:ThematicBreakVm` | — |
 | `BlankLineTemplate` | `vm:BlankLineVm` | — |
 | `FootnoteTemplate` | `vm:FootnoteVm` | `Order`, `Label`, `Blocks` |
