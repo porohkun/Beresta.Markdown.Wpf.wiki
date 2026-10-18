@@ -10,9 +10,9 @@ the application you paste into takes the one it understands.
 | `DataFormats.Html` | the selection as HTML | Word, mail, rich text editors |
 
 The Markdown is written anew from the document model. A piece of one line keeps its inline formatting
-and links; several blocks also keep headings, lists, quotes, code blocks and tables. Reference links
-become inline ones, and `_italic_` becomes `*italic*`. A widget selected as a whole is written as its
-source text.
+and links with their titles; several blocks also keep headings, lists, quotes, code blocks and
+tables. Reference links become inline ones, and `_italic_` becomes `*italic*`. A widget selected as a
+whole is written as its source text.
 
 **Your code that pastes** (`using System.IO; using System.Text; using MarkdigWpfViewer.Selection;`):
 
