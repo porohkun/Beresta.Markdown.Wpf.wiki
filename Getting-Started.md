@@ -15,6 +15,9 @@ As a NuGet package.
 dotnet add package Beresta.Markdown.Wpf
 ```
 
+IntelliSense documentation comes in English and Russian: Visual Studio with a Russian interface shows
+the Russian one.
+
 ## Connect the theme
 
 The viewer draws blocks with the templates of its theme, `Themes/Generic.xaml`. WPF does not pick the

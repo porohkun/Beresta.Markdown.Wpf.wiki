@@ -15,6 +15,9 @@
 dotnet add package Beresta.Markdown.Wpf
 ```
 
+Документация IntelliSense — на английском и русском: Visual Studio с русским интерфейсом показывает
+русскую.
+
 ## Подключение темы
 
 Вьюер рисует блоки шаблонами своей темы, `Themes/Generic.xaml`. Сам WPF её не подхватывает: тему
