@@ -3,7 +3,7 @@
 The viewer is a library: you add it to a WPF application, connect its theme once and put
 `MarkdownViewer` where the document should be.
 
-Requirements: .NET 8 or later (`net8.0-windows`) with WPF.
+Requirements: .NET 7 or later (`net7.0-windows`) with WPF.
 
 ## Install
 
