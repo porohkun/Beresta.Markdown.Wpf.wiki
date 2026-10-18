@@ -84,7 +84,7 @@ private void OnBookmarkClick(object sender, RoutedEventArgs e)
 }
 ```
 
-The showcase scenario «Кнопки на полях» shows the bookmarks as [marks](Search-Highlighting#layers-of-marks)
+The showcase scenario «Margin buttons» shows the bookmarks as [marks](Search-Highlighting#layers-of-marks)
 of its own layer.
 
 ## Lines between two panes
@@ -119,4 +119,4 @@ private void DrawConnections()
 ```
 
 A piece that is empty on one side is a point there: `LineTop` of the line it stands before. The full
-example is the showcase scenario «Две панели»; see also [two panes](Source-Lines-and-Two-Panes#two-panes).
+example is the showcase scenario «Two panes»; see also [two panes](Source-Lines-and-Two-Panes#two-panes).
