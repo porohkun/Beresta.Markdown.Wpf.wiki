@@ -30,9 +30,10 @@ answers that arrive piece by piece.
 </Grid>
 ```
 
-The viewer gets every keystroke. Every change parses the whole text, so for very long documents
-update `Markdown` after a short pause in typing instead. To keep the preview at the place being edited,
-scroll the editor and the viewer together — see [Following an editor](Source-Lines-and-Two-Panes#following-an-editor).
+The viewer gets every keystroke. Every change parses the whole text; for long documents parse it in the
+background — see [Long text in the background](#long-text-in-the-background). To keep the preview at the
+place being edited, scroll the editor and the viewer together — see
+[Following an editor](Source-Lines-and-Two-Panes#following-an-editor).
 
 ## A streamed answer
 
@@ -76,6 +77,24 @@ private async void OnAnswer(object sender, RoutedEventArgs e)
 
 A scrolling with `StickyScroll.Edge="Bottom"` stays at the end of the answer until it is moved up — see
 [Sticking to the edge](Scrolling-and-Virtualization#sticking-to-the-edge).
+
+## Long text in the background
+
+A text at least `BackgroundParseThreshold` characters long is parsed outside the interface thread, and
+the result lies on the document as edits in it. Changes that come while a text is being parsed collapse
+into one: the next parse takes the latest text. A shorter text is parsed at once; by default — `0` —
+every text is.
+
+**`MainWindow.xaml`**:
+
+```xml
+<mdv:MarkdownViewer Markdown="{Binding Text, ElementName=Editor}" BackgroundParseThreshold="50000" />
+```
+
+While a long text is being parsed, the viewer shows the previous one: `TextMap`, the selection and
+`SelectedMarkdown` belong to it, and the new text shows up when `TextMap` changes. Extensions, their
+resolvers and handlers are then called from a background thread; if one of them throws there — say, it
+touches a control — the text is parsed on the interface thread again.
 
 ## Identity of elements
 
