@@ -94,8 +94,8 @@ where it is written.
 |---|---|
 | `Md.Chip.Style`, `Md.Chip.Info.Style`, `Md.Chip.Success.Style`, `Md.Chip.Warning.Style`, `Md.Chip.Danger.Style` | `Span` styles of chips |
 | `Md.ColorCode.Template` | the template of a color code; `Md.ColorCode.SwatchSize`, `.SwatchMargin`, `.SwatchBorder` |
-| `Md.Critic.Insertion.Style`, `Md.Critic.Deletion.Style`, `Md.Critic.Highlight.Style` | `Span` styles of review marks |
-| `Md.Critic.Comment.Template` | the comment icon; `Md.Critic.CommentIcon`, `.CommentForeground` |
+| `Md.Critic.Insertion.Style`, `Md.Critic.Deletion.Style`, `Md.Critic.Highlight.Style` | `Span` styles of review marks: an insertion and a deletion in the colors of added and removed [marks](Search-Highlighting#layers-of-marks) `Md.Mark.Added.LineBrush` and `Md.Mark.Removed.LineBrush`, a highlight with the background of a marker `Md.Marked.Background` |
+| `Md.Critic.Comment.Template` | the comment icon `Md.Critic.CommentIcon` in the color of comment marks `Md.Mark.Comment.LineBrush` |
 | `Md.Spoiler.Style` | `Span` style of a spoiler; `Md.Spoiler.Cover`, `Md.Spoiler.RevealedBackground` |
 | `Md.TaskStatus.Template` | a task with a status; the signs `Md.TaskStatus.InProgress.Icon`, `.Cancelled.Icon`, `.Forwarded.Icon`, `.Question.Icon`, `.Important.Icon` in a 16 by 16 box |
 | `Md.FootnoteTip.Template` | a footnote reference with a tooltip; `Md.FootnoteTip.MaxWidth` |

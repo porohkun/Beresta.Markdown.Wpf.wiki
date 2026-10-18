@@ -92,8 +92,9 @@ See [[Roadmap]], [[Roadmap#Stage 2|the next stage]] and [[#Links]].
 ## Упоминания
 
 `Mentions`: `@имя` — чип с целью `mention:имя` и именем от резолвера. Не упоминание: `@` сразу после
-буквы или цифры, как в адресе почты, и `@` внутри ссылки. Чип — шаблон темы `Md.Mention.Template`; с
-прозрачным `Md.Mention.Background` он выглядит ссылкой.
+буквы или цифры, как в адресе почты, и `@` внутри ссылки. Чип — шаблон темы `Md.Mention.Template`:
+фон `Md.Mention.Background`, текст цветом ссылки; с прозрачным фоном он выглядит ссылкой. Тот же фон
+у тегов.
 
 ## Ссылки на задачи
 
@@ -121,8 +122,8 @@ Viewer.Extensions.Add(issues);
 | Ключ | Что это |
 |---|---|
 | `Md.WikiLink.Style`, `Md.WikiLink.Missing.Style` | стили `Span` вики-ссылки и ссылки на страницу, которой нет |
-| `Md.Tag.Style` | стиль `Span` тега |
-| `Md.Mention.Template` | шаблон чипа упоминания; `Md.Mention.Background`, `.Foreground`, `.Padding`, `.CornerRadius` |
+| `Md.Tag.Style` | стиль `Span` тега; фон — `Md.Mention.Background`, текст — цветом ссылки |
+| `Md.Mention.Template` | шаблон чипа упоминания; `Md.Mention.Background`, `.Padding`, `.CornerRadius`; текст — цветом ссылки `Md.Paragraph.LinkForeground` |
 | `Md.Toc.Template` | шаблон оглавления; `Md.Toc.Margin`, `Md.Toc.Level1.Margin` … `Md.Toc.Level6.Margin` |
 
 «Копировать как Markdown» пишет вики-ссылки, встраивания, теги и задачи обратно их синтаксисом,

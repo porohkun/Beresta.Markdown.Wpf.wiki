@@ -93,8 +93,9 @@ is an issue, — `#` right after a letter or a digit, as in `C#`, and `#` inside
 
 `Mentions`: `@name` is a chip with the target `mention:name` and the name from the resolver. Not a
 mention: `@` right after a letter or a digit, as in an e-mail address, and `@` inside a link. The chip
-is the template `Md.Mention.Template` of the theme; with a transparent `Md.Mention.Background` it looks
-like a link.
+is the template `Md.Mention.Template` of the theme: the background `Md.Mention.Background` and the text
+in the color of a link; with a transparent background it looks like a link. Tags have the same
+background.
 
 ## Issue links
 
@@ -123,8 +124,8 @@ text as it changes.
 | Key | What it is |
 |---|---|
 | `Md.WikiLink.Style`, `Md.WikiLink.Missing.Style` | `Span` styles of a wiki link and of a link to a page that does not exist |
-| `Md.Tag.Style` | `Span` style of a tag |
-| `Md.Mention.Template` | the template of a mention chip; `Md.Mention.Background`, `.Foreground`, `.Padding`, `.CornerRadius` |
+| `Md.Tag.Style` | `Span` style of a tag; the background is `Md.Mention.Background`, the text has the color of a link |
+| `Md.Mention.Template` | the template of a mention chip; `Md.Mention.Background`, `.Padding`, `.CornerRadius`; the text has the color of a link `Md.Paragraph.LinkForeground` |
 | `Md.Toc.Template` | the template of the table of contents; `Md.Toc.Margin`, `Md.Toc.Level1.Margin` … `Md.Toc.Level6.Margin` |
 
 «Copy as Markdown» writes wiki links, embeds, tags and issues back in their own syntax, a mention as

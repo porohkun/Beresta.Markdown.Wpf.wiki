@@ -137,9 +137,11 @@ author:
 
 | Ключ | Что это |
 |---|---|
-| `Md.VideoCard.Template` | шаблон карточки видео; `Md.VideoCard.Width`, `.PreviewHeight`, `.CornerRadius`, `.TitlePadding`, `.PreviewBackground`, `.PlayBackground`, `.PlayForeground`, `.PlayIcon` |
+| `Md.VideoCard.Template` | шаблон карточки видео; `Md.VideoCard.Width`, `.PreviewHeight`, `.TitlePadding`, `.PreviewBackground`, `.PlayBackground`, `.PlayForeground`, `.PlayIcon` |
 | `Md.VideoCard.PreviewStyle` | стиль `MdImage` для превью |
-| `Md.LinkCard.Template` | шаблон карточки-ссылки; `Md.LinkCard.Padding`, `.CornerRadius`, `.AddressForeground`, `.AddressFontSize`, `.Icon` |
+| `Md.LinkCard.Template` | шаблон карточки-ссылки; `Md.LinkCard.Padding`, `.Icon`; адрес — видом подписи фигуры: `Md.Figure.CaptionForeground`, `Md.Figure.CaptionFontSize` |
+| `Md.Card.CornerRadius` | скругление карточки видео и карточки-ссылки |
 | `Md.Properties.Template` | шаблон карточки свойств; `Md.Properties.KeyStyle` — стиль `MdTextBlock` для ключа |
 
-Рамки карточек — `Md.Table.BorderBrush`, столбец ключей карточки свойств — `Md.Table.HeaderBackground`.
+Рамки карточек — как у таблицы, `Md.Table.BorderBrush` и `Md.Table.BorderThickness`; столбец ключей
+карточки свойств — `Md.Table.HeaderBackground`.

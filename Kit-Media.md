@@ -140,10 +140,11 @@ Copied as Markdown whole, the card gives back the front matter as it is written.
 
 | Key | What it is |
 |---|---|
-| `Md.VideoCard.Template` | the template of a video card; `Md.VideoCard.Width`, `.PreviewHeight`, `.CornerRadius`, `.TitlePadding`, `.PreviewBackground`, `.PlayBackground`, `.PlayForeground`, `.PlayIcon` |
+| `Md.VideoCard.Template` | the template of a video card; `Md.VideoCard.Width`, `.PreviewHeight`, `.TitlePadding`, `.PreviewBackground`, `.PlayBackground`, `.PlayForeground`, `.PlayIcon` |
 | `Md.VideoCard.PreviewStyle` | `MdImage` style of the preview |
-| `Md.LinkCard.Template` | the template of a link card; `Md.LinkCard.Padding`, `.CornerRadius`, `.AddressForeground`, `.AddressFontSize`, `.Icon` |
+| `Md.LinkCard.Template` | the template of a link card; `Md.LinkCard.Padding`, `.Icon`; the address looks like a figure caption: `Md.Figure.CaptionForeground`, `Md.Figure.CaptionFontSize` |
+| `Md.Card.CornerRadius` | the rounding of the video card and the link card |
 | `Md.Properties.Template` | the template of the properties card; `Md.Properties.KeyStyle` is the `MdTextBlock` style of a key |
 
-The borders of the cards are `Md.Table.BorderBrush`, the key column of the properties card is
-`Md.Table.HeaderBackground`.
+The borders of the cards are the ones of a table, `Md.Table.BorderBrush` and `Md.Table.BorderThickness`; the
+key column of the properties card is `Md.Table.HeaderBackground`.
