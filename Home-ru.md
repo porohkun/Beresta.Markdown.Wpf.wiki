@@ -3,7 +3,7 @@
 Markdig.Wpf.Viewer — контрол WPF, который показывает Markdown. Текст разбирает
 [Markdig](https://github.com/xoofx/markdig), а рисует вьюер — контролами и шаблонами WPF.
 
-![Вьюер в теме витрины](images/overview.png)
+![Вьюер в теме витрины](images/overview-ru.png)
 
 ## Чем он хорош
 

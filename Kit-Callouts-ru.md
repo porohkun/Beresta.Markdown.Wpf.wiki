@@ -4,7 +4,7 @@
 VuePress и HackMD. Они поставляются с пакетом, по умолчанию выключены и подключаются каждое одной
 строкой.
 
-![Плашки Obsidian, MkDocs и Docusaurus](images/kit-callouts.png)
+![Плашки Obsidian, MkDocs и Docusaurus](images/kit-callouts-ru.png)
 
 ## Подключение
 

@@ -3,7 +3,7 @@
 `DocusaurusSet` рисует контейнеры `:::вид` из Docusaurus и VuePress: плашки и сворачиваемые блоки.
 Компоненты MDX и JSX не рисуются: они показываются текстом.
 
-![Контейнеры в синтаксисе Docusaurus](images/kit-docusaurus.png)
+![Контейнеры в синтаксисе Docusaurus](images/kit-docusaurus-ru.png)
 
 ## Подключение
 

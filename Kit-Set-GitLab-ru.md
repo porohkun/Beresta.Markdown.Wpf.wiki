@@ -4,7 +4,7 @@
 цветов и эмодзи. Merge request `!123` остаётся текстом: ссылки на задачи знают только префиксы `#`,
 `group/project#` и `PROJ-`.
 
-![Документ в синтаксисе GitLab](images/kit-gitlab.png)
+![Документ в синтаксисе GitLab](images/kit-gitlab-ru.png)
 
 ## Подключение
 

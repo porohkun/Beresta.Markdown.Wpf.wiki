@@ -3,7 +3,7 @@
 `HackMDSet` рисует заметки HackMD и CodiMD: контейнеры `:::вид`, оглавление и встраивания
 `{%youtube id %}`, `{%vimeo id %}`, `{%gist user/id %}`, `{%pdf адрес %}`.
 
-![Заметка в синтаксисе HackMD](images/kit-hackmd.png)
+![Заметка в синтаксисе HackMD](images/kit-hackmd-ru.png)
 
 ## Подключение
 
