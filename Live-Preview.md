@@ -82,3 +82,16 @@ A scrolling with `StickyScroll.Edge="Bottom"` stays at the end of the answer unt
 Every element of the model has a `NodeId` that survives a new text while the element is unchanged or
 changed in place. The viewer keeps controls and [widget state](Extensions#widget-state) by it. For a
 widget to keep its control, its extension must return the same `DataTemplate` instance every time.
+
+## Another document
+
+A new text lies on the old one as edits: an element paired with an old one keeps its control, its widget
+state and the selection. When the viewer shows another document — the next page, another file — give
+it a new `DocumentKey`: then nothing moves over from the previous document. The key and the text may
+change in any order.
+
+**`MainWindow.xaml`**:
+
+```xml
+<mdv:MarkdownViewer DocumentKey="{Binding Page.Id}" Markdown="{Binding Page.Text}" />
+```

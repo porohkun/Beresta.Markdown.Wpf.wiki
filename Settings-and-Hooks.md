@@ -9,6 +9,7 @@ default and how to change it; the details and examples are on the linked pages. 
 | What | By default | How to change it |
 |---|---|---|
 | `Markdown` | empty | the text of the document; a new value is applied as edits — [Live Preview](Live-Preview) |
+| `DocumentKey` | none | a new key — the text is another document: the selection and widget states do not move into it — [Live Preview](Live-Preview#another-document) |
 | `MdMarkdownStream` | — | a text that comes in chunks: from any thread, to the viewer in batches — [Live Preview](Live-Preview#a-streamed-answer) |
 | `MdMarkdownStream.Interval` | 100 ms | the shortest time between batches; zero — as soon as possible — [Live Preview](Live-Preview#a-streamed-answer) |
 | `MarkdownPipeline` | `UseAdvancedExtensions()` + `UseYamlFrontMatter()` | your Markdig pipeline turns elements on and off — [Supported Markdown](Supported-Markdown#turning-elements-on-and-off) |
@@ -114,6 +115,7 @@ default and how to change it; the details and examples are on the linked pages. 
 
 | Members | What for |
 |---|---|
+| `Refresh()` | build the same text anew, so that extensions ask your application again — [Links and References](Kit-Links#connecting) |
 | `Select(start, length)`, `SelectAll()`, `ClearSelection()` | change the selection — [Selection](Selection#selecting-from-code) |
 | `SelectionStart`, `SelectionLength`, `SelectedText`, `SelectedMarkdown` | read the selection — [Selection](Selection#reading-the-selection) |
 | `Copy()`, `CopyMarkdown()` | copy the selection — [Copying](Copying) |

@@ -53,6 +53,10 @@ public sealed class NotesResolver : IMdLinkResolver
 Both members have defaults — every page exists, a name stays as written — so implement only what
 you need.
 
+The extensions ask the resolver while they parse. When its answers change — a page appears, a person
+gets a name — call `Refresh()` on the viewer: it builds the same text anew and keeps the selection and
+the widget states.
+
 **`MainWindow.xaml.cs`**, in the window class:
 
 ```csharp
