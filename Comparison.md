@@ -62,14 +62,14 @@ The ways to show Markdown in WPF:
 - **A browser** shows any HTML and CSS and draws formulas and diagrams with JavaScript libraries. The
   price is the WebView2 Runtime with its own processes; WPF elements cannot be drawn over the ordinary
   WebView2 control, only over `WebView2CompositionControl`.
-- **This viewer** needs .NET 10 and has no code highlighting, formulas, diagrams or printing out of the
-  box: they are left to [extensions](Extensions).
+- **This viewer** needs .NET 8 or later and has no code highlighting, formulas, diagrams or printing out
+  of the box: they are left to [extensions](Extensions).
 
 ## The project
 
 | | How it draws | Parser | License | .NET | State in October 2026 |
 |---|---|---|---|---|---|
-| This viewer | WPF elements | Markdig | MIT | .NET 10 | 0.7.0 |
+| This viewer | WPF elements | Markdig | MIT | .NET 8+ | 0.7.0 |
 | MarkdownViewer.Wpf | WPF elements | Markdig | MIT | .NET 10 | 2.0.4368 |
 | MarkdownWPF | WPF elements in a `VirtualizingStackPanel` | Markdig | MIT | .NET Framework 4.7.2+, .NET 8 | 1.1.4 of June 2026 |
 | MdXaml | a `FlowDocument` | its own, from Markdown.Xaml | MIT | .NET Framework 4.5+, .NET Core 3.0+, .NET 6 | 1.27.0 of February 2024, 2.0 in preview |
