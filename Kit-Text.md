@@ -80,7 +80,8 @@ no spoiler there.
 ## Task statuses
 
 `TaskStatuses`: `- [/]` in progress, `- [-]` cancelled, `- [>]` moved, `- [?]` in question, `- [!]`
-important — an icon instead of the box of a [task](Task-Lists); `Task.Status` is the status character.
+important — a sign in the same box as a [task](Task-Lists) has, in its color `Md.Task.Brush`;
+`Task.Status` is the status character.
 
 ## Footnotes as tooltips
 
@@ -96,7 +97,7 @@ where it is written.
 | `Md.Critic.Insertion.Style`, `Md.Critic.Deletion.Style`, `Md.Critic.Highlight.Style` | `Span` styles of review marks |
 | `Md.Critic.Comment.Template` | the comment icon; `Md.Critic.CommentIcon`, `.CommentForeground` |
 | `Md.Spoiler.Style` | `Span` style of a spoiler; `Md.Spoiler.Cover`, `Md.Spoiler.RevealedBackground` |
-| `Md.TaskStatus.Template` | a task with a status; `Md.TaskStatus.Foreground`, `Md.TaskStatus.InProgress.Icon`, `.Cancelled.Icon`, `.Forwarded.Icon`, `.Question.Icon`, `.Important.Icon` |
+| `Md.TaskStatus.Template` | a task with a status; the signs `Md.TaskStatus.InProgress.Icon`, `.Cancelled.Icon`, `.Forwarded.Icon`, `.Question.Icon`, `.Important.Icon` in a 16 by 16 box |
 | `Md.FootnoteTip.Template` | a footnote reference with a tooltip; `Md.FootnoteTip.MaxWidth` |
 
 «Copy as Markdown» writes chips, review marks, spoilers and task statuses back in their own syntax.

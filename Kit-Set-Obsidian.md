@@ -33,7 +33,7 @@ or a tag goes to your application as `wiki:Page#Section` or `tag:name` — see
 | `![[picture.png]]`, `![[picture.png\|200]]` | an image; an embed of anything else is a wiki link | [embedded images](Kit-Links#embedded-images) |
 | `[[Page]]`, `[[Page#Section]]`, `[[Page\|label]]`, `[[#Heading]]` | a link | [wiki links](Kit-Links#wiki-links) |
 | `#tag`, `#nested/tag` | a tag | [tags](Kit-Links#tags) |
-| `- [/]`, `- [-]`, `- [>]`, `- [?]`, `- [!]` | an icon of the status | [task statuses](Kit-Text#task-statuses) |
+| `- [/]`, `- [-]`, `- [>]`, `- [?]`, `- [!]` | the sign of the status in the box of a task | [task statuses](Kit-Text#task-statuses) |
 
 **Any `.md` file**:
 

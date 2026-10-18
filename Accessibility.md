@@ -15,7 +15,7 @@ structure you see.
 | a link | a `Hyperlink` that can be invoked |
 | a footnote reference and `↩` | a `Hyperlink` named by the footnote number or `↩`; invoking it scrolls like a click |
 | an image | an `Image` named by its alt text |
-| a task | an unavailable `CheckBox` with the state of the task: checked or not |
+| a task | an unavailable `CheckBox` with the state of the task: checked or not; a task with a [status](Kit-Text#task-statuses) — indeterminate |
 | the copy button of a code block | a `Button` named by the theme key `Md.CodeBlock.CopyToolTip` |
 
 The name of the viewer itself is yours to give: it is what a reader says when focus comes to the

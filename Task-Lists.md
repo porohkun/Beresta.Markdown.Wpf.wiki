@@ -14,15 +14,15 @@ viewer never changes the text.
 ## Copying and the look
 
 A task is copied as `[x]` or `[ ]` in plain text and as `- [x]` in Markdown. The picture is drawn by
-`p:MdTaskMark` with the style `Md.Task.Style`; its keys are the size `Md.Task.Size`, the frame of an
-empty box `Md.Task.BoxBrush`, the fill of a done one `Md.Task.CheckedBrush`, the check mark
-`Md.Task.MarkBrush` and the margin `Md.Task.Margin`. The `TaskTemplate` of a style provider replaces the
+`p:MdTaskMark` with the style `Md.Task.Style`; its keys are the size `Md.Task.Size`, the color
+`Md.Task.Brush` — the frame of an empty box, the fill of a done one and the sign of a status — the check
+mark `Md.Task.MarkBrush` and the margin `Md.Task.Margin`. The `TaskTemplate` of a style provider replaces the
 picture — see [Styles and Templates](Styles-and-Templates).
 
 **`App.xaml`**, the application resources after the theme of the viewer:
 
 ```xml
-<SolidColorBrush x:Key="Md.Task.CheckedBrush" Color="#1A7F37" />
+<SolidColorBrush x:Key="Md.Task.Brush" Color="#1A7F37" />
 ```
 
 For screen readers a task is an unavailable check box with the state of the task — see
@@ -31,5 +31,5 @@ For screen readers a task is an unavailable check box with the state of the task
 ## Task statuses
 
 Obsidian statuses `[/]`, `[-]`, `[>]`, `[?]` and `[!]` come with the
-[ready-made extension](Kit-Text#task-statuses) `TaskStatuses`: an icon instead of the box, and
+[ready-made extension](Kit-Text#task-statuses) `TaskStatuses`: a sign in the same box, and
 `Task.Status` of the task model is the status character.

@@ -14,15 +14,15 @@
 ## Копирование и вид
 
 Задача копируется как `[x]` или `[ ]` в обычном тексте и как `- [x]` в Markdown. Картинку рисует
-`p:MdTaskMark` со стилем `Md.Task.Style`; её ключи — размер `Md.Task.Size`, рамка пустого квадрата
-`Md.Task.BoxBrush`, заливка выполненной задачи `Md.Task.CheckedBrush`, галочка `Md.Task.MarkBrush` и
-отступ `Md.Task.Margin`. `TaskTemplate` провайдера стилей заменяет картинку — см.
+`p:MdTaskMark` со стилем `Md.Task.Style`; её ключи — размер `Md.Task.Size`, цвет `Md.Task.Brush` —
+рамка пустого квадрата, заливка выполненной задачи и знак статуса, — галочка `Md.Task.MarkBrush` и отступ
+`Md.Task.Margin`. `TaskTemplate` провайдера стилей заменяет картинку — см.
 [Стили и шаблоны](Styles-and-Templates-ru).
 
 **`App.xaml`**, ресурсы приложения после темы вьюера:
 
 ```xml
-<SolidColorBrush x:Key="Md.Task.CheckedBrush" Color="#1A7F37" />
+<SolidColorBrush x:Key="Md.Task.Brush" Color="#1A7F37" />
 ```
 
 Для экранного диктора задача — недоступный флажок с её состоянием — см.
@@ -31,4 +31,4 @@
 ## Статусы задач
 
 Статусы Obsidian `[/]`, `[-]`, `[>]`, `[?]` и `[!]` даёт [готовое расширение](Kit-Text-ru#статусы-задач)
-`TaskStatuses`: значок вместо флажка, а `Task.Status` модели задачи — знак статуса.
+`TaskStatuses`: знак в том же квадрате, а `Task.Status` модели задачи — знак статуса.

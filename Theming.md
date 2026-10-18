@@ -140,7 +140,7 @@ Now `> [!QUESTION]` is drawn in its own color, with its own icon and title.
 | Figure | `Md.Figure.Margin`, `.CaptionForeground`, `.CaptionFontSize` |
 | Footer | `Md.Footer.Margin`, `.Foreground`, `.FontSize` |
 | Image | `Md.Image.AltForeground` |
-| Task | `Md.Task.Size`, `.Margin`, `.BoxBrush`, `.CheckedBrush`, `.MarkBrush` |
+| Task | `Md.Task.Size`, `.Margin`, `.Brush`, `.MarkBrush` |
 | Footnote | `Md.Footnote.MarkerWidth`, `Md.Footnote.MarkerForeground`, `Md.Footnote.LinkFontSize` |
 | Rule, blank line | `Md.HorizontalRule.Margin`, `Md.BlankLine.Height` |
 | Line numbers | `Md.Gutter.FontFamily`\*, `Md.Gutter.Foreground`, `.FontSize`, `.Padding` |

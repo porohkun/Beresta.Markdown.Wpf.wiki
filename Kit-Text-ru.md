@@ -80,7 +80,8 @@ of several lines.
 ## Статусы задач
 
 `TaskStatuses`: `- [/]` в работе, `- [-]` отменена, `- [>]` перенесена, `- [?]` под вопросом, `- [!]`
-важная — значок вместо флажка [задачи](Task-Lists-ru); `Task.Status` — знак статуса.
+важная — знак в том же квадрате, что у [задачи](Task-Lists-ru), её цветом `Md.Task.Brush`;
+`Task.Status` — знак статуса.
 
 ## Сноски подсказкой
 
@@ -96,7 +97,7 @@ of several lines.
 | `Md.Critic.Insertion.Style`, `Md.Critic.Deletion.Style`, `Md.Critic.Highlight.Style` | стили `Span` правок |
 | `Md.Critic.Comment.Template` | значок комментария; `Md.Critic.CommentIcon`, `.CommentForeground` |
 | `Md.Spoiler.Style` | стиль `Span` спойлера; `Md.Spoiler.Cover`, `Md.Spoiler.RevealedBackground` |
-| `Md.TaskStatus.Template` | задача со статусом; `Md.TaskStatus.Foreground`, `Md.TaskStatus.InProgress.Icon`, `.Cancelled.Icon`, `.Forwarded.Icon`, `.Question.Icon`, `.Important.Icon` |
+| `Md.TaskStatus.Template` | задача со статусом; знаки `Md.TaskStatus.InProgress.Icon`, `.Cancelled.Icon`, `.Forwarded.Icon`, `.Question.Icon`, `.Important.Icon` в квадрате 16 на 16 |
 | `Md.FootnoteTip.Template` | ссылка на сноску с подсказкой; `Md.FootnoteTip.MaxWidth` |
 
 «Копировать как Markdown» пишет чипы, правки, спойлеры и статусы задач обратно их синтаксисом.
