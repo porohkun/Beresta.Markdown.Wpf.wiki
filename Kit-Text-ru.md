@@ -2,7 +2,7 @@
 
 Готовые расширения для вида и вычитки текста: чипы, коды цветов, CriticMarkup, скрытые комментарии,
 спойлеры, статусы задач и сноски подсказкой. По умолчанию выключены и подключаются каждое одной строкой
-(`xmlns:kit="clr-namespace:MarkdigWpfViewer.Kit;assembly=Markdig.Wpf.Viewer"`), как
+(`xmlns:kit="clr-namespace:Beresta.Markdown.Wpf.Kit;assembly=Beresta.Markdown.Wpf"`), как
 [плашки](Kit-Callouts-ru#подключение).
 
 ![Чипы, код цвета, правки, спойлер и статусы задач](images/kit-text-ru.png)

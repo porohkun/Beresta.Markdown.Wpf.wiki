@@ -51,7 +51,7 @@ source line at the anchor of both. The one the user works with leads.
 </Grid>
 ```
 
-**`MainWindow.xaml.cs`**, in the window class (`using MarkdigWpfViewer.Scrolling;`):
+**`MainWindow.xaml.cs`**, in the window class (`using Beresta.Markdown.Wpf.Scrolling;`):
 
 ```csharp
 private MdScrollSync? _sync;
@@ -109,7 +109,7 @@ panes.
 </Grid>
 ```
 
-**`MainWindow.xaml.cs`**, in the window class (`using MarkdigWpfViewer.Scrolling; using MarkdigWpfViewer.Selection;`):
+**`MainWindow.xaml.cs`**, in the window class (`using Beresta.Markdown.Wpf.Scrolling; using Beresta.Markdown.Wpf.Selection;`):
 
 ```csharp
 private MdScrollSync? _sync;
@@ -223,7 +223,7 @@ block. A place is not text: it is not selected or copied and has no number in th
 theme key `Md.Gap.Brush`, a hatching by default. A place inside a block that is not created yet counts in
 the estimate of its height.
 
-**`MainWindow.xaml.cs`** (`using MarkdigWpfViewer.Scrolling;`):
+**`MainWindow.xaml.cs`** (`using Beresta.Markdown.Wpf.Scrolling;`):
 
 ```csharp
 Viewer.Gaps = [new MdGap(12, 40), new MdGap(30, 18.5)];

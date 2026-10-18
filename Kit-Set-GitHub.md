@@ -8,7 +8,7 @@ set — the viewer draws them by itself, see [Supported Markdown](Supported-Mark
 
 ## Connecting
 
-**`MainWindow.xaml`** (`xmlns:kit="clr-namespace:MarkdigWpfViewer.Kit;assembly=Markdig.Wpf.Viewer"` on
+**`MainWindow.xaml`** (`xmlns:kit="clr-namespace:Beresta.Markdown.Wpf.Kit;assembly=Beresta.Markdown.Wpf"` on
 the root element):
 
 ```xml

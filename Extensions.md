@@ -44,8 +44,8 @@ A container with **markdown inside**.
 **`NoteVm.cs`**:
 
 ```csharp
-using MarkdigWpfViewer.Selection;
-using MarkdigWpfViewer.ViewModels;
+using Beresta.Markdown.Wpf.Selection;
+using Beresta.Markdown.Wpf.ViewModels;
 
 public sealed record NoteVm(string Title, IReadOnlyList<BlockVm> Blocks) : BlockVm, IMdTextSource
 {
@@ -64,8 +64,8 @@ public sealed record NoteVm(string Title, IReadOnlyList<BlockVm> Blocks) : Block
 using System.Windows;
 using Markdig.Extensions.CustomContainers;
 using Markdig.Syntax;
-using MarkdigWpfViewer.Extensions;
-using MarkdigWpfViewer.ViewModels;
+using Beresta.Markdown.Wpf.Extensions;
+using Beresta.Markdown.Wpf.ViewModels;
 
 public sealed class NoteExtension : MdExtension
 {
@@ -121,9 +121,9 @@ using Markdig.Helpers;
 using Markdig.Parsers;
 using Markdig.Renderers;
 using Markdig.Syntax.Inlines;
-using MarkdigWpfViewer.Extensions;
-using MarkdigWpfViewer.Selection;
-using MarkdigWpfViewer.ViewModels;
+using Beresta.Markdown.Wpf.Extensions;
+using Beresta.Markdown.Wpf.Selection;
+using Beresta.Markdown.Wpf.ViewModels;
 
 public sealed class MentionInline : LeafInline
 {
@@ -294,8 +294,8 @@ whether it is folded by itself.
 ```csharp
 using Markdig.Extensions.CustomContainers;
 using Markdig.Syntax;
-using MarkdigWpfViewer.Extensions;
-using MarkdigWpfViewer.ViewModels;
+using Beresta.Markdown.Wpf.Extensions;
+using Beresta.Markdown.Wpf.ViewModels;
 
 public sealed class SpoilerExtension : MdExtension
 {
@@ -333,9 +333,9 @@ using System.Windows;
 using Markdig.Extensions.Footnotes;
 using Markdig.Syntax;
 using Markdig.Syntax.Inlines;
-using MarkdigWpfViewer.Extensions;
-using MarkdigWpfViewer.Selection;
-using MarkdigWpfViewer.ViewModels;
+using Beresta.Markdown.Wpf.Extensions;
+using Beresta.Markdown.Wpf.Selection;
+using Beresta.Markdown.Wpf.ViewModels;
 
 public sealed record FootnoteTipVm(int Order, string Markdown) : InlineVm, IMdCopyText
 {
@@ -451,8 +451,8 @@ gets a click on the piece that selected nothing — that is how a spoiler opens.
 ```csharp
 using Markdig.Extensions.CustomContainers;
 using Markdig.Syntax.Inlines;
-using MarkdigWpfViewer.Extensions;
-using MarkdigWpfViewer.ViewModels;
+using Beresta.Markdown.Wpf.Extensions;
+using Beresta.Markdown.Wpf.ViewModels;
 
 public sealed class ChipExtension : MdExtension
 {
@@ -500,7 +500,7 @@ connected in one line.
 **`ReviewSet.cs`**:
 
 ```csharp
-using MarkdigWpfViewer.Extensions;
+using Beresta.Markdown.Wpf.Extensions;
 
 public sealed class ReviewSet : MdExtensionSet
 {

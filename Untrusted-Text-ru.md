@@ -35,7 +35,7 @@
 
 Своя политика перечисляет схемы и хосты веба, которые она пропускает.
 
-**`MainWindow.xaml.cs`**, в конструкторе после `InitializeComponent()` (`using MarkdigWpfViewer;`):
+**`MainWindow.xaml.cs`**, в конструкторе после `InitializeComponent()` (`using Beresta.Markdown.Wpf;`):
 
 ```csharp
 Viewer.ImagePolicy = new MdImagePolicy

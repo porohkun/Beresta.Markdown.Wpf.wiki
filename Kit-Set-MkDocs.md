@@ -7,7 +7,7 @@ collapsible one. Tables, footnotes, abbreviations, definition lists and task lis
 
 ## Connecting
 
-**`MainWindow.xaml`** (`xmlns:kit="clr-namespace:MarkdigWpfViewer.Kit;assembly=Markdig.Wpf.Viewer"` on
+**`MainWindow.xaml`** (`xmlns:kit="clr-namespace:Beresta.Markdown.Wpf.Kit;assembly=Beresta.Markdown.Wpf"` on
 the root element):
 
 ```xml
@@ -32,7 +32,7 @@ The kinds and their other names are in [Callouts and Collapsibles](Kit-Callouts#
 
 ```markdown
 !!! note "Install"
-    Run `dotnet add package Markdig.Wpf.Viewer`.
+    Run `dotnet add package Beresta.Markdown.Wpf`.
 
 ??? warning "Collapsed at first"
     Click the title to read.

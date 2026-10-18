@@ -8,9 +8,9 @@ with one line each.
 
 ## Connecting
 
-The ready-made extensions live in the namespace `MarkdigWpfViewer.Kit`.
+The ready-made extensions live in the namespace `Beresta.Markdown.Wpf.Kit`.
 
-**`MainWindow.xaml`** (`xmlns:kit="clr-namespace:MarkdigWpfViewer.Kit;assembly=Markdig.Wpf.Viewer"` on
+**`MainWindow.xaml`** (`xmlns:kit="clr-namespace:Beresta.Markdown.Wpf.Kit;assembly=Beresta.Markdown.Wpf"` on
 the root element):
 
 ```xml
@@ -23,7 +23,7 @@ the root element):
 </mdv:MarkdownViewer>
 ```
 
-**`MainWindow.xaml.cs`**, in the constructor (`using MarkdigWpfViewer.Kit;`):
+**`MainWindow.xaml.cs`**, in the constructor (`using Beresta.Markdown.Wpf.Kit;`):
 
 ```csharp
 Viewer.Extensions.Add(new ObsidianCallouts());

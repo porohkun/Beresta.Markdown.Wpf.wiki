@@ -4,7 +4,7 @@ A set connects the ready-made extensions of one program in one line: the syntax 
 Obsidian, MkDocs, Docusaurus, HackMD or a chat. The order of the parts inside a set is fixed by the
 library. A set goes into `Extensions` like a single extension.
 
-**`MainWindow.xaml`** (`xmlns:kit="clr-namespace:MarkdigWpfViewer.Kit;assembly=Markdig.Wpf.Viewer"` on
+**`MainWindow.xaml`** (`xmlns:kit="clr-namespace:Beresta.Markdown.Wpf.Kit;assembly=Beresta.Markdown.Wpf"` on
 the root element):
 
 ```xml
@@ -56,7 +56,7 @@ mentions or of wiki links and embeds, `IssueTemplates` are the templates of issu
 <kit:ObsidianSet Without="Comments, TaskStatuses" />
 ```
 
-In code it is the `KitParts` flags (`using MarkdigWpfViewer.Kit;`):
+In code it is the `KitParts` flags (`using Beresta.Markdown.Wpf.Kit;`):
 
 ```csharp
 Viewer.Extensions.Add(new ObsidianSet { Without = KitParts.Comments | KitParts.TaskStatuses });
@@ -68,7 +68,7 @@ A set is an [`MdExtensionSet`](Extensions#extension-sets): an extension added to
 asked after the parts of the set.
 
 **`MainWindow.xaml.cs`**, in the window constructor after `InitializeComponent()`
-(`using MarkdigWpfViewer.Kit;`; `DiagramExtension` is your extension):
+(`using Beresta.Markdown.Wpf.Kit;`; `DiagramExtension` is your extension):
 
 ```csharp
 var set = new GitHubSet();

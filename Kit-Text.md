@@ -2,7 +2,7 @@
 
 Ready-made extensions for the look and the review of text: chips, color codes, CriticMarkup, hidden
 comments, spoilers, task statuses and footnotes as tooltips. Off by default, connected one line each
-(`xmlns:kit="clr-namespace:MarkdigWpfViewer.Kit;assembly=Markdig.Wpf.Viewer"`), like the
+(`xmlns:kit="clr-namespace:Beresta.Markdown.Wpf.Kit;assembly=Beresta.Markdown.Wpf"`), like the
 [callouts](Kit-Callouts#connecting).
 
 ![Chips, a color code, review marks, a spoiler and task statuses](images/kit-text.png)

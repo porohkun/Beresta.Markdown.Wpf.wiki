@@ -34,7 +34,7 @@ The property is inherited: set it on a window or a list of messages.
 
 A policy of your own lists the schemes and the hosts of the web it lets through.
 
-**`MainWindow.xaml.cs`**, in the constructor after `InitializeComponent()` (`using MarkdigWpfViewer;`):
+**`MainWindow.xaml.cs`**, in the constructor after `InitializeComponent()` (`using Beresta.Markdown.Wpf;`):
 
 ```csharp
 Viewer.ImagePolicy = new MdImagePolicy

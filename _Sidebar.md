@@ -1,4 +1,4 @@
-﻿**[Markdig.Wpf.Viewer](Home)**
+﻿**[Beresta.Markdown.Wpf](Home)**
 
 **Basics**
 

@@ -80,7 +80,7 @@ contents right in the document, from `[TOC]`, is a [ready-made extension](Kit-Li
 </DockPanel>
 ```
 
-**`MainWindow.xaml.cs`**, in the window class (`using MarkdigWpfViewer.Selection;`):
+**`MainWindow.xaml.cs`**, in the window class (`using Beresta.Markdown.Wpf.Selection;`):
 
 ```csharp
 private bool _followingScroll;

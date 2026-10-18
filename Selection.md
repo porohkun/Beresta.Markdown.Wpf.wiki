@@ -39,7 +39,7 @@ map covers the blocks that are not created too, so you search it with plain stri
 `Select(start, length)`, `SelectAll()` and `ClearSelection()` change the selection;
 `ScrollToRange` brings it into view.
 
-**`MainWindow.xaml.cs`**, in the window class (`using MarkdigWpfViewer.Selection;`):
+**`MainWindow.xaml.cs`**, in the window class (`using Beresta.Markdown.Wpf.Selection;`):
 
 ```csharp
 private void SelectFirst(string word)
@@ -79,7 +79,7 @@ A position of the text map is valid only in its own map, and every new `Markdown
 text — by the blocks its ends stand in and by the text around them. If the block is gone, the piece is
 lost: `null`; if only its text is deleted, an empty piece stays in its place.
 
-**`MainWindow.xaml.cs`**, in the window class (`using MarkdigWpfViewer.Selection;`):
+**`MainWindow.xaml.cs`**, in the window class (`using Beresta.Markdown.Wpf.Selection;`):
 
 ```csharp
 private MdTrackedRange? _remembered;
@@ -137,7 +137,7 @@ same in the coordinates of an element of yours — see [Coordinates](Coordinates
 </ScrollViewer>
 ```
 
-**`MainWindow.xaml.cs`**, in the window class (`using MarkdigWpfViewer.Selection;`):
+**`MainWindow.xaml.cs`**, in the window class (`using Beresta.Markdown.Wpf.Selection;`):
 
 ```csharp
 private void OnSelectionMoved(object? sender, EventArgs e)

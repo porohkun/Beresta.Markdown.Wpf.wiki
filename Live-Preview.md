@@ -44,7 +44,7 @@ default; zero hands the text over as soon as possible. The first chunk after a p
 text is applied as edits, so only the tail changes. `Complete` finishes the stream: the rest goes to the
 viewer at once, and a new chunk before `Reset` is an error. `Reset` clears the viewer and starts again.
 
-**`MainWindow.xaml`** (`xmlns:b="clr-namespace:MarkdigWpfViewer.Behaviors;assembly=Markdig.Wpf.Viewer"` on
+**`MainWindow.xaml`** (`xmlns:b="clr-namespace:Beresta.Markdown.Wpf.Behaviors;assembly=Beresta.Markdown.Wpf"` on
 the root element):
 
 ```xml
@@ -53,7 +53,7 @@ the root element):
 </ScrollViewer>
 ```
 
-**`MainWindow.xaml.cs`**, a button handler (`using MarkdigWpfViewer.Streaming;`); the chunks here are the
+**`MainWindow.xaml.cs`**, a button handler (`using Beresta.Markdown.Wpf.Streaming;`); the chunks here are the
 words of a string that come from a background thread:
 
 ```csharp

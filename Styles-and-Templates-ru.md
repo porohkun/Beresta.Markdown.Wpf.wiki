@@ -152,13 +152,13 @@
 | `FootnoteLinkTemplate` | `vm:FootnoteLinkVm`, строчный | `Order`, `Index`, `IsBack`, `Target` |
 
 Стандартные шаблоны лежат в
-[`Themes/Generic.xaml`](https://github.com/porohkun/Markdig.Wpf.Viewer/blob/main/Markdig.Wpf.Viewer/Themes/Generic.xaml)
+[`Themes/Generic.xaml`](https://github.com/porohkun/Beresta.Markdown.Wpf/blob/main/Beresta.Markdown.Wpf/Themes/Generic.xaml)
 под ключом `Md.DefaultStyleProvider` — их удобно брать за основу.
 
 Свёрнута ли плашка или сворачиваемый блок — в его [состоянии виджета](Extensions-ru#состояние-виджета),
 `MdFoldState` со свойством `IsExpanded`: оно переживает прокрутку и новый текст. Свой шаблон
 привязывает к нему презентер так же, как стандартный
-(`xmlns:mdx="clr-namespace:MarkdigWpfViewer.Extensions;assembly=Markdig.Wpf.Viewer"`):
+(`xmlns:mdx="clr-namespace:Beresta.Markdown.Wpf.Extensions;assembly=Beresta.Markdown.Wpf"`):
 
 ```xml
 <p:MdDetailsPresenter Summary="{Binding Summary}"

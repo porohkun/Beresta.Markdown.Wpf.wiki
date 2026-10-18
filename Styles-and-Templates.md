@@ -153,12 +153,12 @@ The data context of a template is the model of its block — an immutable record
 | `FootnoteLinkTemplate` | `vm:FootnoteLinkVm`, inline | `Order`, `Index`, `IsBack`, `Target` |
 
 The default templates are in
-[`Themes/Generic.xaml`](https://github.com/porohkun/Markdig.Wpf.Viewer/blob/main/Markdig.Wpf.Viewer/Themes/Generic.xaml)
+[`Themes/Generic.xaml`](https://github.com/porohkun/Beresta.Markdown.Wpf/blob/main/Beresta.Markdown.Wpf/Themes/Generic.xaml)
 under the key `Md.DefaultStyleProvider` — copy one as a starting point.
 
 Whether a callout or a collapsible block is folded lives in its [widget state](Extensions#widget-state),
 an `MdFoldState` with `IsExpanded`: it survives scrolling and a new text. A template of your own binds
-the presenter to it the way the default one does (`xmlns:mdx="clr-namespace:MarkdigWpfViewer.Extensions;assembly=Markdig.Wpf.Viewer"`):
+the presenter to it the way the default one does (`xmlns:mdx="clr-namespace:Beresta.Markdown.Wpf.Extensions;assembly=Beresta.Markdown.Wpf"`):
 
 ```xml
 <p:MdDetailsPresenter Summary="{Binding Summary}"

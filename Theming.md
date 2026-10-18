@@ -17,7 +17,7 @@ on the root element):
 <Application.Resources>
     <ResourceDictionary>
         <ResourceDictionary.MergedDictionaries>
-            <ResourceDictionary Source="pack://application:,,,/Markdig.Wpf.Viewer;component/Themes/Generic.xaml" />
+            <ResourceDictionary Source="pack://application:,,,/Beresta.Markdown.Wpf;component/Themes/Generic.xaml" />
         </ResourceDictionary.MergedDictionaries>
 
         <SolidColorBrush x:Key="Md.Paragraph.LinkForeground" Color="#0969DA" />
@@ -39,7 +39,7 @@ One viewer with smaller text:
 
 A key keeps the type of its default value: sizes are `sys:Double`, margins and paddings `Thickness`,
 colors `Brush`, `Md.List.MarkerWidth` and `Md.Footnote.MarkerWidth` are `GridLength`. The defaults are
-in [`Themes/Generic.xaml`](https://github.com/porohkun/Markdig.Wpf.Viewer/blob/main/Markdig.Wpf.Viewer/Themes/Generic.xaml).
+in [`Themes/Generic.xaml`](https://github.com/porohkun/Beresta.Markdown.Wpf/blob/main/Beresta.Markdown.Wpf/Themes/Generic.xaml).
 
 ## Font and text color
 

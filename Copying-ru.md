@@ -17,7 +17,7 @@ Ctrl+C, контекстное меню и `Copy()` кладут выделен�
 HTML делается из этой разметки тем же конвейером Markdig, что и документ, вместе с расширениями:
 синтаксис расширения получает HTML своего расширения Markdig, а без него остаётся исходным текстом.
 
-**Свой код, который вставляет** (`using System.IO; using System.Text; using MarkdigWpfViewer.Selection;`):
+**Свой код, который вставляет** (`using System.IO; using System.Text; using Beresta.Markdown.Wpf.Selection;`):
 
 ```csharp
 if (Clipboard.GetData(MdDataFormats.Markdown) is MemoryStream stream)

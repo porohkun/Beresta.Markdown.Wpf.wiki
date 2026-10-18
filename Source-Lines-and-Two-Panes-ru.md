@@ -51,7 +51,7 @@
 </Grid>
 ```
 
-**`MainWindow.xaml.cs`**, в классе окна (`using MarkdigWpfViewer.Scrolling;`):
+**`MainWindow.xaml.cs`**, в классе окна (`using Beresta.Markdown.Wpf.Scrolling;`):
 
 ```csharp
 private MdScrollSync? _sync;
@@ -109,7 +109,7 @@ private void OnEditorChanged(object sender, TextChangedEventArgs e) => Viewer.Ma
 </Grid>
 ```
 
-**`MainWindow.xaml.cs`**, в классе окна (`using MarkdigWpfViewer.Scrolling; using MarkdigWpfViewer.Selection;`):
+**`MainWindow.xaml.cs`**, в классе окна (`using Beresta.Markdown.Wpf.Scrolling; using Beresta.Markdown.Wpf.Selection;`):
 
 ```csharp
 private MdScrollSync? _sync;
@@ -222,7 +222,7 @@ private void OnUnloaded(object sender, RoutedEventArgs e)
 выделяется, не копируется, своего номера на полях у него нет. Вид — ключ темы `Md.Gap.Brush`, по
 умолчанию штриховка. Место внутри блока, которого ещё нет на экране, входит в оценку его высоты.
 
-**`MainWindow.xaml.cs`** (`using MarkdigWpfViewer.Scrolling;`):
+**`MainWindow.xaml.cs`** (`using Beresta.Markdown.Wpf.Scrolling;`):
 
 ```csharp
 Viewer.Gaps = [new MdGap(12, 40), new MdGap(30, 18.5)];

@@ -8,7 +8,7 @@
 
 ## Подключение
 
-**`MainWindow.xaml`** (`xmlns:kit="clr-namespace:MarkdigWpfViewer.Kit;assembly=Markdig.Wpf.Viewer"` и
+**`MainWindow.xaml`** (`xmlns:kit="clr-namespace:Beresta.Markdown.Wpf.Kit;assembly=Beresta.Markdown.Wpf"` и
 `xmlns:sys="clr-namespace:System;assembly=System.Runtime"` на корневом элементе):
 
 ```xml

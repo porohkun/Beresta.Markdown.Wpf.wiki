@@ -14,7 +14,7 @@ its alt text is shown in its place.
 
 The logo in a line of text: <img src="images/logo.png" alt="Logo" width="120" height="40">
 
-[![A logo that is a link](images/logo.png)](https://github.com/porohkun/Markdig.Wpf.Viewer)
+[![A logo that is a link](images/logo.png)](https://github.com/porohkun/Beresta.Markdown.Wpf)
 ```
 
 Without a size an image takes its size in pixels, like in a browser, and shrinks to the width of the
@@ -76,7 +76,7 @@ Pictures by name from the `attachments` folder of the application: `![Chart](att
 using System.IO;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
-using MarkdigWpfViewer;
+using Beresta.Markdown.Wpf;
 
 public sealed class AttachmentImageLoader : IMdImageLoader
 {

@@ -80,7 +80,7 @@ public ICommand OpenLinkCommand { get; }
 
 ```csharp
 using System.Windows;
-using MarkdigWpfViewer;
+using Beresta.Markdown.Wpf;
 
 public sealed class ConfirmingLinkOpener : IMdLinkOpener
 {

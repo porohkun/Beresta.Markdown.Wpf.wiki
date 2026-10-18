@@ -8,7 +8,7 @@ and `PROJ-`.
 
 ## Connecting
 
-**`MainWindow.xaml`** (`xmlns:kit="clr-namespace:MarkdigWpfViewer.Kit;assembly=Markdig.Wpf.Viewer"` and
+**`MainWindow.xaml`** (`xmlns:kit="clr-namespace:Beresta.Markdown.Wpf.Kit;assembly=Beresta.Markdown.Wpf"` and
 `xmlns:sys="clr-namespace:System;assembly=System.Runtime"` on the root element):
 
 ```xml

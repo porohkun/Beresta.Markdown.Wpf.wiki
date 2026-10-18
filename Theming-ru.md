@@ -17,7 +17,7 @@
 <Application.Resources>
     <ResourceDictionary>
         <ResourceDictionary.MergedDictionaries>
-            <ResourceDictionary Source="pack://application:,,,/Markdig.Wpf.Viewer;component/Themes/Generic.xaml" />
+            <ResourceDictionary Source="pack://application:,,,/Beresta.Markdown.Wpf;component/Themes/Generic.xaml" />
         </ResourceDictionary.MergedDictionaries>
 
         <SolidColorBrush x:Key="Md.Paragraph.LinkForeground" Color="#0969DA" />
@@ -39,7 +39,7 @@
 
 Ключ сохраняет тип своего значения по умолчанию: размеры — `sys:Double`, отступы — `Thickness`,
 цвета — `Brush`, `Md.List.MarkerWidth` и `Md.Footnote.MarkerWidth` — `GridLength`. Значения по
-умолчанию — в [`Themes/Generic.xaml`](https://github.com/porohkun/Markdig.Wpf.Viewer/blob/main/Markdig.Wpf.Viewer/Themes/Generic.xaml).
+умолчанию — в [`Themes/Generic.xaml`](https://github.com/porohkun/Beresta.Markdown.Wpf/blob/main/Beresta.Markdown.Wpf/Themes/Generic.xaml).
 
 ## Шрифт и цвет текста
 

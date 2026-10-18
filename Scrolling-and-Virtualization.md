@@ -82,7 +82,7 @@ chunks do not pull you down — and sticks again when it is brought back to the 
 whether it is stuck now: for example, to show a «to the latest» button.
 
 **A window or a user control**
-(`xmlns:b="clr-namespace:MarkdigWpfViewer.Behaviors;assembly=Markdig.Wpf.Viewer"` on the root element):
+(`xmlns:b="clr-namespace:Beresta.Markdown.Wpf.Behaviors;assembly=Beresta.Markdown.Wpf"` on the root element):
 
 ```xml
 <ScrollViewer b:StickyScroll.Edge="Bottom" b:StickyScroll.CanUnstick="True">

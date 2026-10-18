@@ -1,1 +1,1 @@
-﻿[Markdig.Wpf.Viewer](https://github.com/porohkun/Markdig.Wpf.Viewer) · [Issues](https://github.com/porohkun/Markdig.Wpf.Viewer/issues) · MIT License
+﻿[Beresta.Markdown.Wpf](https://github.com/porohkun/Beresta.Markdown.Wpf) · [Issues](https://github.com/porohkun/Beresta.Markdown.Wpf/issues) · MIT License

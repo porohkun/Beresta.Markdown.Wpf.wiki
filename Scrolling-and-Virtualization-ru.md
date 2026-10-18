@@ -82,7 +82,7 @@
 показать кнопку «к новым».
 
 **Окно или пользовательский контрол**
-(`xmlns:b="clr-namespace:MarkdigWpfViewer.Behaviors;assembly=Markdig.Wpf.Viewer"` на корневом элементе):
+(`xmlns:b="clr-namespace:Beresta.Markdown.Wpf.Behaviors;assembly=Beresta.Markdown.Wpf"` на корневом элементе):
 
 ```xml
 <ScrollViewer b:StickyScroll.Edge="Bottom" b:StickyScroll.CanUnstick="True">

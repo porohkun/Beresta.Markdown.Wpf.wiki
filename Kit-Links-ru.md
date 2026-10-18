@@ -14,7 +14,7 @@
 
 ## Подключение
 
-**`MainWindow.xaml`** (`xmlns:kit="clr-namespace:MarkdigWpfViewer.Kit;assembly=Markdig.Wpf.Viewer"` и
+**`MainWindow.xaml`** (`xmlns:kit="clr-namespace:Beresta.Markdown.Wpf.Kit;assembly=Beresta.Markdown.Wpf"` и
 `xmlns:sys="clr-namespace:System;assembly=System.Runtime"` на корневом элементе; `local:NotesResolver` —
 свой резолвер):
 
@@ -38,7 +38,7 @@
 **`NotesResolver.cs`**:
 
 ```csharp
-using MarkdigWpfViewer.Kit;
+using Beresta.Markdown.Wpf.Kit;
 
 public sealed class NotesResolver : IMdLinkResolver
 {
@@ -106,7 +106,7 @@ See [[Roadmap]], [[Roadmap#Stage 2|the next stage]] and [[#Links]].
 префикс ровно как он написан перед номером — `#`, `org/repo#`, `PROJ-` — и адрес с `{0}` на месте
 номера. По умолчанию шаблонов нет, и ничто не становится ссылкой, пока шаблон не добавлен.
 
-**`MainWindow.xaml.cs`**, в конструкторе (`using MarkdigWpfViewer.Kit;`):
+**`MainWindow.xaml.cs`**, в конструкторе (`using Beresta.Markdown.Wpf.Kit;`):
 
 ```csharp
 var issues = new IssueLinks();

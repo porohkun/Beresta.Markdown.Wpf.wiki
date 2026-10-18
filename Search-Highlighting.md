@@ -30,7 +30,7 @@ of its properties, so you can bind them to it.
 </DockPanel>
 ```
 
-**`MainWindow.xaml.cs`**, in the window class (`using System.Windows.Input; using MarkdigWpfViewer.Search;`):
+**`MainWindow.xaml.cs`**, in the window class (`using System.Windows.Input; using Beresta.Markdown.Wpf.Search;`):
 
 ```csharp
 private readonly MdSearch _search;
@@ -78,7 +78,7 @@ matches in every created viewer inside — without a current match and without s
 go to, your application decides by its own data. `MdFeedSearch.MatchCase` and `MdFeedSearch.WholeWord`
 are set the same way.
 
-**`MainWindow.xaml`** (`xmlns:search="clr-namespace:MarkdigWpfViewer.Search;assembly=Markdig.Wpf.Viewer"`):
+**`MainWindow.xaml`** (`xmlns:search="clr-namespace:Beresta.Markdown.Wpf.Search;assembly=Beresta.Markdown.Wpf"`):
 
 ```xml
 <DockPanel>
@@ -121,7 +121,7 @@ version has text. Bars and icons are drawn only while the margin is shown,
 `ShowSourceLineNumbers="True"`. `Tag` keeps any data of yours: it comes back with the mark from
 [what is under the mouse](#what-is-under-the-mouse).
 
-**`MainWindow.xaml.cs`**, review comments that underline their text (`using MarkdigWpfViewer.Selection;`):
+**`MainWindow.xaml.cs`**, review comments that underline their text (`using Beresta.Markdown.Wpf.Selection;`):
 
 ```csharp
 private readonly MdMarkLayer _comments = new("Comments");

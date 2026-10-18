@@ -7,7 +7,7 @@ blocks. MDX components and JSX are not drawn: they are shown as text.
 
 ## Connecting
 
-**`MainWindow.xaml`** (`xmlns:kit="clr-namespace:MarkdigWpfViewer.Kit;assembly=Markdig.Wpf.Viewer"` on
+**`MainWindow.xaml`** (`xmlns:kit="clr-namespace:Beresta.Markdown.Wpf.Kit;assembly=Beresta.Markdown.Wpf"` on
 the root element):
 
 ```xml

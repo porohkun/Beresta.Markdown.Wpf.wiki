@@ -2,7 +2,7 @@
 
 Готовые расширения для медиа и данных: карточки видео, эмодзи-шорткоды, шорткоды Hugo и Jekyll,
 таблицы из CSV и карточка свойств для front matter. По умолчанию выключены и подключаются каждое одной
-строкой (`xmlns:kit="clr-namespace:MarkdigWpfViewer.Kit;assembly=Markdig.Wpf.Viewer"`), как
+строкой (`xmlns:kit="clr-namespace:Beresta.Markdown.Wpf.Kit;assembly=Beresta.Markdown.Wpf"`), как
 [плашки](Kit-Callouts-ru#подключение).
 
 ![Карточка свойств, карточка видео, карточка-ссылка и таблица из CSV](images/kit-media-ru.png)
@@ -82,7 +82,7 @@ Jekyll — виджеты по имени. Аргументы делятся п�
 вместо абзаца, в котором только этот шорткод. `null` оставляет шорткод текстом.
 
 **`MainWindow.xaml.cs`**, в конструкторе окна после `InitializeComponent()`
-(`using MarkdigWpfViewer.Kit;`, `using MarkdigWpfViewer.ViewModels;`):
+(`using Beresta.Markdown.Wpf.Kit;`, `using Beresta.Markdown.Wpf.ViewModels;`):
 
 ```csharp
 var shortcodes = new Shortcodes();

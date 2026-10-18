@@ -77,7 +77,7 @@ attached property `MarkdownLink.Opener`: set it on a viewer, a window or in a st
 
 ```csharp
 using System.Windows;
-using MarkdigWpfViewer;
+using Beresta.Markdown.Wpf;
 
 public sealed class ConfirmingLinkOpener : IMdLinkOpener
 {

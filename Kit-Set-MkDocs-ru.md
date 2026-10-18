@@ -7,7 +7,7 @@
 
 ## Подключение
 
-**`MainWindow.xaml`** (`xmlns:kit="clr-namespace:MarkdigWpfViewer.Kit;assembly=Markdig.Wpf.Viewer"` на
+**`MainWindow.xaml`** (`xmlns:kit="clr-namespace:Beresta.Markdown.Wpf.Kit;assembly=Beresta.Markdown.Wpf"` на
 корневом элементе):
 
 ```xml
@@ -32,7 +32,7 @@
 
 ```markdown
 !!! note "Install"
-    Run `dotnet add package Markdig.Wpf.Viewer`.
+    Run `dotnet add package Beresta.Markdown.Wpf`.
 
 ??? warning "Collapsed at first"
     Click the title to read.

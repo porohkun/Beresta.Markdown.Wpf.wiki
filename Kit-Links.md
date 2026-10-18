@@ -14,7 +14,7 @@ application.
 
 ## Connecting
 
-**`MainWindow.xaml`** (`xmlns:kit="clr-namespace:MarkdigWpfViewer.Kit;assembly=Markdig.Wpf.Viewer"` and
+**`MainWindow.xaml`** (`xmlns:kit="clr-namespace:Beresta.Markdown.Wpf.Kit;assembly=Beresta.Markdown.Wpf"` and
 `xmlns:sys="clr-namespace:System;assembly=System.Runtime"` on the root element; `local:NotesResolver`
 is your resolver):
 
@@ -38,7 +38,7 @@ is your resolver):
 **`NotesResolver.cs`**:
 
 ```csharp
-using MarkdigWpfViewer.Kit;
+using Beresta.Markdown.Wpf.Kit;
 
 public sealed class NotesResolver : IMdLinkResolver
 {
@@ -108,7 +108,7 @@ the prefix exactly as it is written before the number — `#`, `org/repo#`, `PRO
 with `{0}` in place of the number. There are no templates by default, so nothing becomes a link until
 you add one.
 
-**`MainWindow.xaml.cs`**, in the constructor (`using MarkdigWpfViewer.Kit;`):
+**`MainWindow.xaml.cs`**, in the constructor (`using Beresta.Markdown.Wpf.Kit;`):
 
 ```csharp
 var issues = new IssueLinks();

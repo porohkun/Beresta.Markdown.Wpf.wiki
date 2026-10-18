@@ -8,9 +8,9 @@ VuePress и HackMD. Они поставляются с пакетом, по ум
 
 ## Подключение
 
-Готовые расширения лежат в пространстве имён `MarkdigWpfViewer.Kit`.
+Готовые расширения лежат в пространстве имён `Beresta.Markdown.Wpf.Kit`.
 
-**`MainWindow.xaml`** (`xmlns:kit="clr-namespace:MarkdigWpfViewer.Kit;assembly=Markdig.Wpf.Viewer"` на
+**`MainWindow.xaml`** (`xmlns:kit="clr-namespace:Beresta.Markdown.Wpf.Kit;assembly=Beresta.Markdown.Wpf"` на
 корневом элементе):
 
 ```xml
@@ -23,7 +23,7 @@ VuePress и HackMD. Они поставляются с пакетом, по ум
 </mdv:MarkdownViewer>
 ```
 
-**`MainWindow.xaml.cs`**, в конструкторе (`using MarkdigWpfViewer.Kit;`):
+**`MainWindow.xaml.cs`**, в конструкторе (`using Beresta.Markdown.Wpf.Kit;`):
 
 ```csharp
 Viewer.Extensions.Add(new ObsidianCallouts());

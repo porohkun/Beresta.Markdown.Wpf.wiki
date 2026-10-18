@@ -30,7 +30,7 @@
 </DockPanel>
 ```
 
-**`MainWindow.xaml.cs`**, в классе окна (`using System.Windows.Input; using MarkdigWpfViewer.Search;`):
+**`MainWindow.xaml.cs`**, в классе окна (`using System.Windows.Input; using Beresta.Markdown.Wpf.Search;`):
 
 ```csharp
 private readonly MdSearch _search;
@@ -78,7 +78,7 @@ private void OnSearchKeyDown(object sender, KeyEventArgs e)
 переходить, приложение решает по своим данным. `MdFeedSearch.MatchCase` и `MdFeedSearch.WholeWord`
 ставятся так же.
 
-**`MainWindow.xaml`** (`xmlns:search="clr-namespace:MarkdigWpfViewer.Search;assembly=Markdig.Wpf.Viewer"`):
+**`MainWindow.xaml`** (`xmlns:search="clr-namespace:Beresta.Markdown.Wpf.Search;assembly=Beresta.Markdown.Wpf"`):
 
 ```xml
 <DockPanel>
@@ -122,7 +122,7 @@ private void OnSearchKeyDown(object sender, KeyEventArgs e)
 [ответа, что под мышью](#что-под-мышью).
 
 **`MainWindow.xaml.cs`**, комментарии рецензии, которые подчёркивают свой текст
-(`using MarkdigWpfViewer.Selection;`):
+(`using Beresta.Markdown.Wpf.Selection;`):
 
 ```csharp
 private readonly MdMarkLayer _comments = new("Comments");

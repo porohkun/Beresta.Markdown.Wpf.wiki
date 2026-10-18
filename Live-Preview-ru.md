@@ -44,7 +44,7 @@
 хвост. `Complete` завершает поток: остаток уходит во вьюер сразу, а новый кусок до `Reset` — ошибка.
 `Reset` очищает вьюер и начинает заново.
 
-**`MainWindow.xaml`** (`xmlns:b="clr-namespace:MarkdigWpfViewer.Behaviors;assembly=Markdig.Wpf.Viewer"` на
+**`MainWindow.xaml`** (`xmlns:b="clr-namespace:Beresta.Markdown.Wpf.Behaviors;assembly=Beresta.Markdown.Wpf"` на
 корневом элементе):
 
 ```xml
@@ -53,7 +53,7 @@
 </ScrollViewer>
 ```
 
-**`MainWindow.xaml.cs`**, обработчик кнопки (`using MarkdigWpfViewer.Streaming;`); куски здесь — слова
+**`MainWindow.xaml.cs`**, обработчик кнопки (`using Beresta.Markdown.Wpf.Streaming;`); куски здесь — слова
 строки, которые приходят из фонового потока:
 
 ```csharp

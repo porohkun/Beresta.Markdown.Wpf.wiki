@@ -4,7 +4,7 @@
 Obsidian, MkDocs, Docusaurus, HackMD или чата. Порядок частей внутри набора задаёт библиотека. Набор
 ставится в `Extensions`, как одиночное расширение.
 
-**`MainWindow.xaml`** (`xmlns:kit="clr-namespace:MarkdigWpfViewer.Kit;assembly=Markdig.Wpf.Viewer"` на
+**`MainWindow.xaml`** (`xmlns:kit="clr-namespace:Beresta.Markdown.Wpf.Kit;assembly=Beresta.Markdown.Wpf"` на
 корневом элементе):
 
 ```xml
@@ -56,7 +56,7 @@ Obsidian, MkDocs, Docusaurus, HackMD или чата. Порядок часте�
 <kit:ObsidianSet Without="Comments, TaskStatuses" />
 ```
 
-В коде это флаги `KitParts` (`using MarkdigWpfViewer.Kit;`):
+В коде это флаги `KitParts` (`using Beresta.Markdown.Wpf.Kit;`):
 
 ```csharp
 Viewer.Extensions.Add(new ObsidianSet { Without = KitParts.Comments | KitParts.TaskStatuses });
@@ -68,7 +68,7 @@ Viewer.Extensions.Add(new ObsidianSet { Without = KitParts.Comments | KitParts.T
 `Extensions`, опрашивается после частей набора.
 
 **`MainWindow.xaml.cs`**, в конструкторе окна после `InitializeComponent()`
-(`using MarkdigWpfViewer.Kit;`; `DiagramExtension` — твоё расширение):
+(`using Beresta.Markdown.Wpf.Kit;`; `DiagramExtension` — твоё расширение):
 
 ```csharp
 var set = new GitHubSet();

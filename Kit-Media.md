@@ -2,7 +2,7 @@
 
 Ready-made extensions for media and data: video cards, emoji shortcodes, Hugo and Jekyll shortcodes,
 tables from CSV and a properties card for front matter. Off by default, connected one line each
-(`xmlns:kit="clr-namespace:MarkdigWpfViewer.Kit;assembly=Markdig.Wpf.Viewer"`), like the
+(`xmlns:kit="clr-namespace:Beresta.Markdown.Wpf.Kit;assembly=Beresta.Markdown.Wpf"`), like the
 [callouts](Kit-Callouts#connecting).
 
 ![A properties card, a video card, a link card and a table from CSV](images/kit-media.png)
@@ -85,7 +85,7 @@ line, a block widget replaces a paragraph that is this shortcode alone. `null` l
 text.
 
 **`MainWindow.xaml.cs`**, in the window constructor after `InitializeComponent()`
-(`using MarkdigWpfViewer.Kit;`, `using MarkdigWpfViewer.ViewModels;`):
+(`using Beresta.Markdown.Wpf.Kit;`, `using Beresta.Markdown.Wpf.ViewModels;`):
 
 ```csharp
 var shortcodes = new Shortcodes();

@@ -12,7 +12,7 @@ As a NuGet package.
 **Terminal**, in the folder of your application project:
 
 ```bash
-dotnet add package Markdig.Wpf.Viewer
+dotnet add package Beresta.Markdown.Wpf
 ```
 
 ## Connect the theme
@@ -26,7 +26,7 @@ theme up by itself: merge it into the application resources once. Without it the
 <Application.Resources>
     <ResourceDictionary>
         <ResourceDictionary.MergedDictionaries>
-            <ResourceDictionary Source="pack://application:,,,/Markdig.Wpf.Viewer;component/Themes/Generic.xaml" />
+            <ResourceDictionary Source="pack://application:,,,/Beresta.Markdown.Wpf;component/Themes/Generic.xaml" />
         </ResourceDictionary.MergedDictionaries>
     </ResourceDictionary>
 </Application.Resources>
@@ -45,7 +45,7 @@ The viewer has no scroll bars of its own: put it into a `ScrollViewer`. Other pl
 <Window x:Class="YourApp.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:mdv="clr-namespace:MarkdigWpfViewer;assembly=Markdig.Wpf.Viewer"
+        xmlns:mdv="clr-namespace:Beresta.Markdown.Wpf;assembly=Beresta.Markdown.Wpf"
         Title="Markdown" Width="800" Height="600">
     <ScrollViewer>
         <mdv:MarkdownViewer x:Name="Viewer" Margin="24,16" />

@@ -1,6 +1,6 @@
 ﻿[English](Home) | **Русский**
 
-Markdig.Wpf.Viewer — контрол WPF, который показывает Markdown. Текст разбирает
+Beresta.Markdown.Wpf — контрол WPF, который показывает Markdown. Текст разбирает
 [Markdig](https://github.com/xoofx/markdig), а рисует вьюер — контролами и шаблонами WPF.
 
 ![Вьюер в теме витрины](images/overview-ru.png)
@@ -59,5 +59,5 @@ Markdig.Wpf.Viewer — контрол WPF, который показывает M
 ответ, который приходит потоком. Запуск из корня репозитория:
 
 ```bash
-dotnet run --project Markdig.Wpf.Viewer.Showcase
+dotnet run --project Beresta.Markdown.Wpf.Showcase
 ```

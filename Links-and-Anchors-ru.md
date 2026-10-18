@@ -80,7 +80,7 @@ Viewer.ScrollToAnchor("installation", 0.1);
 </DockPanel>
 ```
 
-**`MainWindow.xaml.cs`**, в классе окна (`using MarkdigWpfViewer.Selection;`):
+**`MainWindow.xaml.cs`**, в классе окна (`using Beresta.Markdown.Wpf.Selection;`):
 
 ```csharp
 private bool _followingScroll;

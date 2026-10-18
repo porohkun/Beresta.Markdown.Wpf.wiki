@@ -17,7 +17,7 @@ whole is written as its source text.
 The HTML is made from this Markdown by the same Markdig pipeline as the document, extensions included:
 the syntax of an extension gets the HTML of its Markdig extension, and without one stays source text.
 
-**Your code that pastes** (`using System.IO; using System.Text; using MarkdigWpfViewer.Selection;`):
+**Your code that pastes** (`using System.IO; using System.Text; using Beresta.Markdown.Wpf.Selection;`):
 
 ```csharp
 if (Clipboard.GetData(MdDataFormats.Markdown) is MemoryStream stream)

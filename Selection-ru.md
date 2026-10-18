@@ -39,7 +39,7 @@
 `Select(start, length)`, `SelectAll()` и `ClearSelection()` меняют выделение, `ScrollToRange`
 прокручивает к нему.
 
-**`MainWindow.xaml.cs`**, в классе окна (`using MarkdigWpfViewer.Selection;`):
+**`MainWindow.xaml.cs`**, в классе окна (`using Beresta.Markdown.Wpf.Selection;`):
 
 ```csharp
 private void SelectFirst(string word)
@@ -79,7 +79,7 @@ private void SelectFirst(string word)
 следующего текста — по блокам, где стоят его концы, и тексту вокруг них. Блок исчез — кусок пропал:
 `null`; удалён только его текст — на его месте остаётся пустой кусок.
 
-**`MainWindow.xaml.cs`**, в классе окна (`using MarkdigWpfViewer.Selection;`):
+**`MainWindow.xaml.cs`**, в классе окна (`using Beresta.Markdown.Wpf.Selection;`):
 
 ```csharp
 private MdTrackedRange? _remembered;
@@ -136,7 +136,7 @@ private void ShowNewText(string text)
 </ScrollViewer>
 ```
 
-**`MainWindow.xaml.cs`**, в классе окна (`using MarkdigWpfViewer.Selection;`):
+**`MainWindow.xaml.cs`**, в классе окна (`using Beresta.Markdown.Wpf.Selection;`):
 
 ```csharp
 private void OnSelectionMoved(object? sender, EventArgs e)
