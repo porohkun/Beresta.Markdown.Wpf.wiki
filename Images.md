@@ -49,15 +49,21 @@ private void Open(string path)
 ```
 
 Images are decoded by WPF: PNG, JPEG, BMP, GIF (without animation), TIFF, ICO. A format WPF cannot
-decode, such as SVG, shows the alt text — or plug in a loader that can. The last 64 loaded images are
-kept, so a block that scrolls back into view or survives a new text shows its image at once.
+decode, such as SVG, shows the alt text — or plug in a loader that can. A large image is decoded no
+wider than the screen, or than its width from the Markdown.
+
+Loaded images are kept up to 128 MB, the long unused ones leave first, so a block that scrolls back
+into view or survives a new text shows its image at once. An image that failed to load is tried again
+the next time it is shown, and a load that no image waits for anymore — the block has left the screen,
+the window is closed — is canceled.
 
 ## Your own loader
 
 `IMdImageLoader` has one method: by the address from the Markdown (`url`) and the same address
 resolved against `BaseUri` (`uri`), it returns a frozen `ImageSource`, or `null` to show the alt text.
-A loader that throws shows the alt text too. A loader of your own serves images from a database, an
-archive, an authorized server, or adds formats.
+A loader that throws shows the alt text too. Its token is canceled when no image waits for the load
+anymore. A loader of your own serves images from a database, an archive, an authorized server, or adds
+formats.
 
 Pictures by name from the `attachments` folder of the application: `![Chart](attachment:chart.png)`.
 
