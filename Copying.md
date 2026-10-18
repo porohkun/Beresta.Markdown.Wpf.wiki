@@ -14,6 +14,9 @@ and links with their titles; several blocks also keep headings, lists, quotes, c
 tables. Reference links become inline ones, and `_italic_` becomes `*italic*`. A widget selected as a
 whole is written as its source text.
 
+The HTML is made from this Markdown by the same Markdig pipeline as the document, extensions included:
+the syntax of an extension gets the HTML of its Markdig extension, and without one stays source text.
+
 **Your code that pastes** (`using System.IO; using System.Text; using MarkdigWpfViewer.Selection;`):
 
 ```csharp

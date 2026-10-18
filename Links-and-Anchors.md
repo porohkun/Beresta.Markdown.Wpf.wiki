@@ -20,7 +20,8 @@ Every heading is an anchor. Its identifier is made like on GitHub: the text in l
 letters, digits, `-` and `_` stay, spaces become `-` and other characters are dropped; a repeated
 heading gets `-1`, `-2`; `MdTextMap.AnchorOf(text)` makes the identifier of a heading with this text.
 An explicit identifier is set with attributes: `## Setup {#setup}`. Footnotes are anchors too:
-`fn:1` is the first footnote, `fnref:1` the first reference to a footnote.
+`fn:1` is the first footnote, `fnref:1` the first reference to a footnote. A link written as the text
+of a heading in brackets, `[Installation]`, leads to that heading.
 
 **Any `.md` file**:
 

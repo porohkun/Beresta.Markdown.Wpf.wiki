@@ -39,7 +39,7 @@
 
 | Элемент | Запись | Чем включается | В наборах |
 |---|---|---|---|
-| [Ссылка](Links-and-Anchors-ru) | `[текст](адрес "заголовок")`, `[текст][id]` с `[id]: адрес`<br>`<https://example.com>`<br>`www.example.com`, `https://example.com` в тексте<br>`<a href="…" title="…">` | всегда<br>всегда<br>`UseAutoLinks()`<br>всегда | |
+| [Ссылка](Links-and-Anchors-ru) | `[текст](адрес "заголовок")`, `[текст][id]` с `[id]: адрес`<br>`<https://example.com>`, `<user@example.com>`<br>`www.example.com`, `https://example.com` в тексте<br>`[Текст заголовка]` — к заголовку с таким текстом<br>`<a href="…" title="…">` | всегда<br>всегда<br>`UseAutoLinks()`<br>`UseAutoIdentifiers()`<br>всегда | |
 | [Якорь заголовка](Links-and-Anchors-ru#якоря) | сам, как на GitHub<br>собственный идентификатор Markdig<br>`## Заголовок {#id}` | всегда<br>`UseAutoIdentifiers()`<br>`UseGenericAttributes()` | |
 | [Картинка](Images-ru) | `![alt](адрес "заголовок")`<br>размер `{width=120 height=40}`<br>`<img>`, `<a href><img></a>`, `<picture>` | всегда<br>`UseGenericAttributes()`<br>всегда | |
 | [Встроенная картинка](Kit-Links-ru#встраивание-картинок) | `![[картинка.png]]`, `![[картинка.png\|200]]` | `kit:WikiEmbeds` | [Obsidian](Kit-Set-Obsidian-ru) |
@@ -141,6 +141,23 @@ Viewer.MarkdownPipeline = new MarkdownPipelineBuilder()
 ```
 
 С этой таблицей `"Цитата"` показывается как «Цитата».
+
+**Настройки построителя рядом с расширениями.** Вьюер с расширениями собирает свой конвейер: из
+готового `MarkdownPipeline` он берёт только расширения Markdig, а настройки построителя —
+`DisableHtml()`, `UsePreciseSourceLocation()` и подобные — теряются. `PipelineSetup` настраивает
+вместо него новый построитель: расширения вьюера добавляют своё поверх, а `MarkdownPipeline` не
+используется.
+
+**`MainWindow.xaml.cs`**, в конструкторе после `InitializeComponent()` (`using Markdig;`):
+
+```csharp
+Viewer.PipelineSetup = builder => builder
+    .UseAdvancedExtensions()
+    .UseYamlFrontMatter()
+    .DisableHtml();
+```
+
+С ней `<b>bold</b>` остаётся текстом и рядом с расширениями.
 
 **Готовые расширения** подключаются по одному поверх любого конвейера.
 

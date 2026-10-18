@@ -39,7 +39,7 @@ What turns an element on:
 
 | Element | Written as | Turned on by | In sets |
 |---|---|---|---|
-| [Link](Links-and-Anchors) | `[text](address "title")`, `[text][id]` with `[id]: address`<br>`<https://example.com>`<br>`www.example.com`, `https://example.com` in text<br>`<a href="…" title="…">` | always<br>always<br>`UseAutoLinks()`<br>always | |
+| [Link](Links-and-Anchors) | `[text](address "title")`, `[text][id]` with `[id]: address`<br>`<https://example.com>`, `<user@example.com>`<br>`www.example.com`, `https://example.com` in text<br>`[Heading text]` — to the heading with this text<br>`<a href="…" title="…">` | always<br>always<br>`UseAutoLinks()`<br>`UseAutoIdentifiers()`<br>always | |
 | [Heading anchor](Links-and-Anchors#anchors) | automatic, like on GitHub<br>Markdig's own identifier<br>`## Title {#id}` | always<br>`UseAutoIdentifiers()`<br>`UseGenericAttributes()` | |
 | [Image](Images) | `![alt](address "title")`<br>size `{width=120 height=40}`<br>`<img>`, `<a href><img></a>`, `<picture>` | always<br>`UseGenericAttributes()`<br>always | |
 | [Embedded image](Kit-Links#embedded-images) | `![[picture.png]]`, `![[picture.png\|200]]` | `kit:WikiEmbeds` | [Obsidian](Kit-Set-Obsidian) |
@@ -142,6 +142,23 @@ Viewer.MarkdownPipeline = new MarkdownPipelineBuilder()
 ```
 
 With this table `"Quote"` is shown as «Quote».
+
+**Builder settings next to extensions.** A viewer with extensions builds its own pipeline: from a
+ready `MarkdownPipeline` it takes only the Markdig extensions, and settings of the builder —
+`DisableHtml()`, `UsePreciseSourceLocation()` and the like — are lost. `PipelineSetup` sets up a fresh
+builder instead: the extensions of the viewer add their parts on top of it, and `MarkdownPipeline` is
+not used.
+
+**`MainWindow.xaml.cs`**, in the constructor after `InitializeComponent()` (`using Markdig;`):
+
+```csharp
+Viewer.PipelineSetup = builder => builder
+    .UseAdvancedExtensions()
+    .UseYamlFrontMatter()
+    .DisableHtml();
+```
+
+With it `<b>bold</b>` stays text even next to extensions.
 
 **Ready-made extensions** are connected one by one, on top of any pipeline.
 

@@ -12,6 +12,7 @@ default and how to change it; the details and examples are on the linked pages. 
 | `MdMarkdownStream` | — | a text that comes in chunks: from any thread, to the viewer in batches — [Live Preview](Live-Preview#a-streamed-answer) |
 | `MdMarkdownStream.Interval` | 100 ms | the shortest time between batches; zero — as soon as possible — [Live Preview](Live-Preview#a-streamed-answer) |
 | `MarkdownPipeline` | `UseAdvancedExtensions()` + `UseYamlFrontMatter()` | your Markdig pipeline turns elements on and off — [Supported Markdown](Supported-Markdown#turning-elements-on-and-off) |
+| `PipelineSetup` | none | setup of a fresh Markdig builder instead of `MarkdownPipeline`: its settings work next to extensions — [Supported Markdown](Supported-Markdown#turning-elements-on-and-off) |
 | `Extensions` | empty | your extensions, ready-made ones and sets; asked before the shared ones — [Extensions](Extensions), [Sets](Kit-Sets) |
 | `SharedExtensions` — inherited | none | one collection for many viewers: on a window, a panel or in a style — [Extensions](Extensions#shared-extensions-for-many-viewers) |
 | `BaseUri` | none: relative image addresses are not resolved | the address of the document — [Images](Images#where-images-come-from) |
