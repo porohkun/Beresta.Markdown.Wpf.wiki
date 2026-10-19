@@ -69,7 +69,7 @@
 
 | | Как рисует | Разбор | Лицензия | .NET | Состояние на октябрь 2026 |
 |---|---|---|---|---|---|
-| Этот вьюер | элементами WPF | Markdig | MIT | .NET 7+ | 0.7.0 |
+| Этот вьюер | элементами WPF | Markdig | MIT | .NET 7+ | 0.8.0 |
 | MarkdownViewer.Wpf | элементами WPF | Markdig | MIT | .NET 10 | 2.0.4368 |
 | MarkdownWPF | элементами WPF в `VirtualizingStackPanel` | Markdig | MIT | .NET Framework 4.7.2+, .NET 8 | 1.1.4 от июня 2026 |
 | MdXaml | `FlowDocument` | свой, от Markdown.Xaml | MIT | .NET Framework 4.5+, .NET Core 3.0+, .NET 6 | 1.27.0 от февраля 2024, 2.0 в предварительной версии |
