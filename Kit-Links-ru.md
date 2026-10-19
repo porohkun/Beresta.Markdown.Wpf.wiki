@@ -14,25 +14,25 @@
 
 ## Подключение
 
-**`MainWindow.xaml`** (`xmlns:kit="clr-namespace:Beresta.Markdown.Wpf.Kit;assembly=Beresta.Markdown.Wpf"` и
+**`MainWindow.xaml`** (`xmlns:md="https://github.com/porohkun/Beresta.Markdown.Wpf"` и
 `xmlns:sys="clr-namespace:System;assembly=System.Runtime"` на корневом элементе; `local:NotesResolver` —
 свой резолвер):
 
 ```xml
-<mdv:MarkdownViewer Markdown="{Binding Text}" mdv:MarkdownLink.Navigate="OnMarkdownLink">
-    <mdv:MarkdownViewer.Extensions>
-        <kit:WikiLinks Resolver="{x:Static local:NotesResolver.Instance}" />
-        <kit:WikiEmbeds />
-        <kit:Tags />
-        <kit:Mentions Resolver="{x:Static local:NotesResolver.Instance}" />
-        <kit:IssueLinks>
-            <kit:IssueLinks.Templates>
+<md:MarkdownViewer Markdown="{Binding Text}" md:MarkdownLink.Navigate="OnMarkdownLink">
+    <md:MarkdownViewer.Extensions>
+        <md:WikiLinks Resolver="{x:Static local:NotesResolver.Instance}" />
+        <md:WikiEmbeds />
+        <md:Tags />
+        <md:Mentions Resolver="{x:Static local:NotesResolver.Instance}" />
+        <md:IssueLinks>
+            <md:IssueLinks.Templates>
                 <sys:String x:Key="#">https://github.com/org/repo/issues/{0}</sys:String>
-            </kit:IssueLinks.Templates>
-        </kit:IssueLinks>
-        <kit:TableOfContents />
-    </mdv:MarkdownViewer.Extensions>
-</mdv:MarkdownViewer>
+            </md:IssueLinks.Templates>
+        </md:IssueLinks>
+        <md:TableOfContents />
+    </md:MarkdownViewer.Extensions>
+</md:MarkdownViewer>
 ```
 
 **`NotesResolver.cs`**:
@@ -55,7 +55,9 @@ public sealed class NotesResolver : IMdLinkResolver
 
 Расширения спрашивают резолвер, пока разбирают текст. Поменялись его ответы — появилась страница, у
 участника появилось имя, — вызови у вьюера `Refresh()`: он соберёт тот же текст заново, а выделение и
-состояния виджетов сохранит.
+состояния виджетов сохранит. Резолвер, которого можно звать из фонового потока, помечают
+`IMdBackgroundSafe` (`using Beresta.Markdown.Wpf.Extensions;`): тогда длинный текст разбирается в
+фоне — см. [Живой предпросмотр](Live-Preview-ru#длинный-текст-в-фоне).
 
 **`MainWindow.xaml.cs`**, в классе окна:
 
@@ -125,7 +127,7 @@ Viewer.Extensions.Add(issues);
 
 | Ключ | Что это |
 |---|---|
-| `Md.WikiLink.Style`, `Md.WikiLink.Missing.Style` | стили `Span` вики-ссылки и ссылки на страницу, которой нет |
+| `Md.WikiLink.Style`, `Md.WikiLink.Missing.Style` | стили `Span` вики-ссылки и ссылки на страницу, которой нет; вторая — цветом опасности `Md.Callout.Danger.Brush` |
 | `Md.Tag.Style` | стиль `Span` тега; фон — `Md.Mention.Background`, текст — цветом ссылки |
 | `Md.Mention.Template` | шаблон чипа упоминания; `Md.Mention.Background`, `.Padding`, `.CornerRadius`; текст — цветом ссылки `Md.Paragraph.LinkForeground` |
 | `Md.Toc.Template` | шаблон оглавления; `Md.Toc.Margin`, `Md.Toc.Level1.Margin` … `Md.Toc.Level6.Margin` |

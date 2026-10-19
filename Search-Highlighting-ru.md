@@ -25,7 +25,7 @@
         <TextBlock Text="{Binding Count, StringFormat='Найдено: {0}'}" />
     </StackPanel>
     <ScrollViewer>
-        <mdv:MarkdownViewer x:Name="Viewer" Markdown="{Binding Text}" Margin="24,16" />
+        <md:MarkdownViewer x:Name="Viewer" Markdown="{Binding Text}" Margin="24,16" />
     </ScrollViewer>
 </DockPanel>
 ```
@@ -78,17 +78,17 @@ private void OnSearchKeyDown(object sender, KeyEventArgs e)
 переходить, приложение решает по своим данным. `MdFeedSearch.MatchCase` и `MdFeedSearch.WholeWord`
 ставятся так же.
 
-**`MainWindow.xaml`** (`xmlns:search="clr-namespace:Beresta.Markdown.Wpf.Search;assembly=Beresta.Markdown.Wpf"`):
+**`MainWindow.xaml`** (`xmlns:md="https://github.com/porohkun/Beresta.Markdown.Wpf"`):
 
 ```xml
 <DockPanel>
     <TextBox x:Name="SearchBox" DockPanel.Dock="Top" />
     <ListBox ItemsSource="{Binding Messages}"
-             search:MdFeedSearch.Query="{Binding Text, ElementName=SearchBox}"
+             md:MdFeedSearch.Query="{Binding Text, ElementName=SearchBox}"
              VirtualizingPanel.ScrollUnit="Pixel">
         <ListBox.ItemTemplate>
             <DataTemplate>
-                <mdv:MarkdownViewer Markdown="{Binding Text}" />
+                <md:MarkdownViewer Markdown="{Binding Text}" />
             </DataTemplate>
         </ListBox.ItemTemplate>
     </ListBox>

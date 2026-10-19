@@ -2,7 +2,7 @@
 
 Готовые расширения для медиа и данных: карточки видео, эмодзи-шорткоды, шорткоды Hugo и Jekyll,
 таблицы из CSV и карточка свойств для front matter. По умолчанию выключены и подключаются каждое одной
-строкой (`xmlns:kit="clr-namespace:Beresta.Markdown.Wpf.Kit;assembly=Beresta.Markdown.Wpf"`), как
+строкой (`xmlns:md="https://github.com/porohkun/Beresta.Markdown.Wpf"`), как
 [плашки](Kit-Callouts-ru#подключение).
 
 ![Карточка свойств, карточка видео, карточка-ссылка и таблица из CSV](images/kit-media-ru.png)
@@ -10,15 +10,15 @@
 **`MainWindow.xaml`**:
 
 ```xml
-<mdv:MarkdownViewer Markdown="{Binding Text}">
-    <mdv:MarkdownViewer.Extensions>
-        <kit:VideoCards />
-        <kit:EmojiShortcodes />
-        <kit:Shortcodes />
-        <kit:CsvTables />
-        <kit:PropertiesCard />
-    </mdv:MarkdownViewer.Extensions>
-</mdv:MarkdownViewer>
+<md:MarkdownViewer Markdown="{Binding Text}">
+    <md:MarkdownViewer.Extensions>
+        <md:VideoCards />
+        <md:EmojiShortcodes />
+        <md:Shortcodes />
+        <md:CsvTables />
+        <md:PropertiesCard />
+    </md:MarkdownViewer.Extensions>
+</md:MarkdownViewer>
 ```
 
 ## Карточки видео
@@ -41,7 +41,7 @@
 карточки в сеть: превью из интернета не грузится, локальное — грузится.
 
 ```xml
-<kit:VideoCards LoadThumbnails="False" />
+<md:VideoCards LoadThumbnails="False" />
 ```
 
 ## Эмодзи-шорткоды
@@ -79,7 +79,9 @@ Jekyll — виджеты по имени. Аргументы делятся п�
 
 Свои имена приложение добавляет в `Handlers`. Обработчик получает шорткод — имя, аргументы,
 именованные аргументы — и возвращает модель виджета: строчный виджет встаёт в строку, блочный —
-вместо абзаца, в котором только этот шорткод. `null` оставляет шорткод текстом.
+вместо абзаца, в котором только этот шорткод. `null` оставляет шорткод текстом. Со своими
+обработчиками длинный текст разбирается в потоке интерфейса, если объект метода каждого обработчика
+не помечен `IMdBackgroundSafe`, — см. [Живой предпросмотр](Live-Preview-ru#длинный-текст-в-фоне).
 
 **`MainWindow.xaml.cs`**, в конструкторе окна после `InitializeComponent()`
 (`using Beresta.Markdown.Wpf.Kit;`, `using Beresta.Markdown.Wpf.ViewModels;`):
@@ -137,9 +139,9 @@ author:
 
 | Ключ | Что это |
 |---|---|
-| `Md.VideoCard.Template` | шаблон карточки видео; `Md.VideoCard.Width`, `.PreviewHeight`, `.TitlePadding`, `.PreviewBackground`, `.PlayBackground`, `.PlayForeground`, `.PlayIcon` |
+| `Md.VideoCard.Template` | шаблон карточки видео; `Md.VideoCard.Width`, `.PreviewHeight`, `.TitlePadding`, `.PreviewBackground`, `.PlayBackground`, `.PlayForeground`, `.PlaySize`, `.PlayIcon` (`Geometry` в квадрате: пропорции и сдвиг к оптическому центру — в самой геометрии), `.PlayIconSize` |
 | `Md.VideoCard.PreviewStyle` | стиль `MdImage` для превью |
-| `Md.LinkCard.Template` | шаблон карточки-ссылки; `Md.LinkCard.Padding`, `.Icon`; адрес — видом подписи фигуры: `Md.Figure.CaptionForeground`, `Md.Figure.CaptionFontSize` |
+| `Md.LinkCard.Template` | шаблон карточки-ссылки; `Md.LinkCard.Padding`, `.Icon`, `.IconStrokeThickness`, размер и отступ значка `Md.Icon.Size`, `Md.Icon.Margin`; адрес — видом подписи фигуры: `Md.Figure.CaptionForeground`, `Md.Figure.CaptionFontSize` |
 | `Md.Card.CornerRadius` | скругление карточки видео и карточки-ссылки |
 | `Md.Properties.Template` | шаблон карточки свойств; `Md.Properties.KeyStyle` — стиль `MdTextBlock` для ключа |
 

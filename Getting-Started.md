@@ -3,7 +3,7 @@
 The viewer is a library: you add it to a WPF application, connect its theme once and put
 `MarkdownViewer` where the document should be.
 
-Requirements: .NET 8 or later (`net8.0-windows`) with WPF.
+Requirements: .NET 7 or later (`net7.0-windows`) with WPF.
 
 ## Install
 
@@ -20,8 +20,9 @@ the Russian one.
 
 ## Connect the theme
 
-The viewer draws blocks with the templates of its theme, `Themes/Generic.xaml`. WPF does not pick the
-theme up by itself: merge it into the application resources once. Without it the viewer stays empty.
+The viewer draws blocks with the templates of its theme, `Themes/Generic.xaml`. Merge it into the
+application resources once: the theme keys work only from there. Without it the viewer shows a hint
+with this address instead of the document and writes the same to `Trace`.
 
 **`App.xaml`**, the application resources:
 
@@ -40,7 +41,9 @@ Your own dictionary that overrides theme keys goes **after** this one — see [T
 ## Show a document
 
 The viewer has no scroll bars of its own: put it into a `ScrollViewer`. Other places for it are in
-[Scrolling and Virtualization](Scrolling-and-Virtualization).
+[Scrolling and Virtualization](Scrolling-and-Virtualization). One XAML namespace,
+`xmlns:md="https://github.com/porohkun/Beresta.Markdown.Wpf"`, gives every type of the library: the
+viewer, ready-made extensions, presenters — the examples of this wiki use it.
 
 **`MainWindow.xaml`**, the whole window:
 
@@ -48,10 +51,10 @@ The viewer has no scroll bars of its own: put it into a `ScrollViewer`. Other pl
 <Window x:Class="YourApp.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:mdv="clr-namespace:Beresta.Markdown.Wpf;assembly=Beresta.Markdown.Wpf"
+        xmlns:md="https://github.com/porohkun/Beresta.Markdown.Wpf"
         Title="Markdown" Width="800" Height="600">
     <ScrollViewer>
-        <mdv:MarkdownViewer x:Name="Viewer" Margin="24,16" />
+        <md:MarkdownViewer x:Name="Viewer" Margin="24,16" />
     </ScrollViewer>
 </Window>
 ```

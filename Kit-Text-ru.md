@@ -2,7 +2,7 @@
 
 Готовые расширения для вида и вычитки текста: чипы, коды цветов, CriticMarkup, скрытые комментарии,
 спойлеры, статусы задач и сноски подсказкой. По умолчанию выключены и подключаются каждое одной строкой
-(`xmlns:kit="clr-namespace:Beresta.Markdown.Wpf.Kit;assembly=Beresta.Markdown.Wpf"`), как
+(`xmlns:md="https://github.com/porohkun/Beresta.Markdown.Wpf"`), как
 [плашки](Kit-Callouts-ru#подключение).
 
 ![Чипы, код цвета, правки, спойлер и статусы задач](images/kit-text-ru.png)
@@ -10,17 +10,17 @@
 **`MainWindow.xaml`**:
 
 ```xml
-<mdv:MarkdownViewer Markdown="{Binding Text}">
-    <mdv:MarkdownViewer.Extensions>
-        <kit:Chips />
-        <kit:ColorChips />
-        <kit:CriticMarkup />
-        <kit:Comments />
-        <kit:Spoilers />
-        <kit:TaskStatuses />
-        <kit:FootnoteTips />
-    </mdv:MarkdownViewer.Extensions>
-</mdv:MarkdownViewer>
+<md:MarkdownViewer Markdown="{Binding Text}">
+    <md:MarkdownViewer.Extensions>
+        <md:Chips />
+        <md:ColorChips />
+        <md:CriticMarkup />
+        <md:Comments />
+        <md:Spoilers />
+        <md:TaskStatuses />
+        <md:FootnoteTips />
+    </md:MarkdownViewer.Extensions>
+</md:MarkdownViewer>
 ```
 
 ## Чипы
@@ -92,11 +92,11 @@ of several lines.
 
 | Ключ | Что это |
 |---|---|
-| `Md.Chip.Style`, `Md.Chip.Info.Style`, `Md.Chip.Success.Style`, `Md.Chip.Warning.Style`, `Md.Chip.Danger.Style` | стили `Span` чипов |
-| `Md.ColorCode.Template` | шаблон кода цвета; `Md.ColorCode.SwatchSize`, `.SwatchMargin`, `.SwatchBorder` |
+| `Md.Chip.Style`, `Md.Chip.Info.Style`, `Md.Chip.Success.Style`, `Md.Chip.Warning.Style`, `Md.Chip.Danger.Style` | стили `Span` чипов: фон `Md.Chip.Background`, у чипа `info` — фон упоминания `Md.Mention.Background`, у `success`, `warning` и `danger` — `Md.Chip.Success.Background`, `.Warning.Background`, `.Danger.Background`; текст — цветом плашки того же вида `Md.Callout.<Вид>.Brush` |
+| `Md.ColorCode.Template` | шаблон кода цвета; `Md.ColorCode.SwatchSize`, `.SwatchMargin`, `.SwatchBorder`, `.SwatchBorderThickness` |
 | `Md.Critic.Insertion.Style`, `Md.Critic.Deletion.Style`, `Md.Critic.Highlight.Style` | стили `Span` правок: вставка и удаление — цветами добавленного и удалённого у [пометок](Search-Highlighting-ru#слои-пометок) `Md.Mark.Added.LineBrush` и `Md.Mark.Removed.LineBrush`, выделение — фоном маркера `Md.Marked.Background` |
-| `Md.Critic.Comment.Template` | значок комментария `Md.Critic.CommentIcon` цветом пометок-комментариев `Md.Mark.Comment.LineBrush` |
-| `Md.Spoiler.Style` | стиль `Span` спойлера; `Md.Spoiler.Cover`, `Md.Spoiler.RevealedBackground` |
+| `Md.Critic.Comment.Template` | значок комментария `Md.Critic.CommentIcon` видом пометки-комментария: цвет `Md.Mark.Comment.LineBrush`, размер `Md.Mark.IconSize`; `Md.Critic.CommentPadding` |
+| `Md.Spoiler.Style` | стиль `Span` спойлера; `Md.Spoiler.Cover`, раскрытый спойлер — с фоном чипа `Md.Chip.Background` |
 | `Md.TaskStatus.Template` | задача со статусом; знаки `Md.TaskStatus.InProgress.Icon`, `.Cancelled.Icon`, `.Forwarded.Icon`, `.Question.Icon`, `.Important.Icon` в квадрате 16 на 16 |
 | `Md.FootnoteTip.Template` | ссылка на сноску с подсказкой; `Md.FootnoteTip.MaxWidth` |
 

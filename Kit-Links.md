@@ -14,25 +14,25 @@ application.
 
 ## Connecting
 
-**`MainWindow.xaml`** (`xmlns:kit="clr-namespace:Beresta.Markdown.Wpf.Kit;assembly=Beresta.Markdown.Wpf"` and
+**`MainWindow.xaml`** (`xmlns:md="https://github.com/porohkun/Beresta.Markdown.Wpf"` and
 `xmlns:sys="clr-namespace:System;assembly=System.Runtime"` on the root element; `local:NotesResolver`
 is your resolver):
 
 ```xml
-<mdv:MarkdownViewer Markdown="{Binding Text}" mdv:MarkdownLink.Navigate="OnMarkdownLink">
-    <mdv:MarkdownViewer.Extensions>
-        <kit:WikiLinks Resolver="{x:Static local:NotesResolver.Instance}" />
-        <kit:WikiEmbeds />
-        <kit:Tags />
-        <kit:Mentions Resolver="{x:Static local:NotesResolver.Instance}" />
-        <kit:IssueLinks>
-            <kit:IssueLinks.Templates>
+<md:MarkdownViewer Markdown="{Binding Text}" md:MarkdownLink.Navigate="OnMarkdownLink">
+    <md:MarkdownViewer.Extensions>
+        <md:WikiLinks Resolver="{x:Static local:NotesResolver.Instance}" />
+        <md:WikiEmbeds />
+        <md:Tags />
+        <md:Mentions Resolver="{x:Static local:NotesResolver.Instance}" />
+        <md:IssueLinks>
+            <md:IssueLinks.Templates>
                 <sys:String x:Key="#">https://github.com/org/repo/issues/{0}</sys:String>
-            </kit:IssueLinks.Templates>
-        </kit:IssueLinks>
-        <kit:TableOfContents />
-    </mdv:MarkdownViewer.Extensions>
-</mdv:MarkdownViewer>
+            </md:IssueLinks.Templates>
+        </md:IssueLinks>
+        <md:TableOfContents />
+    </md:MarkdownViewer.Extensions>
+</md:MarkdownViewer>
 ```
 
 **`NotesResolver.cs`**:
@@ -55,7 +55,9 @@ you need.
 
 The extensions ask the resolver while they parse. When its answers change — a page appears, a person
 gets a name — call `Refresh()` on the viewer: it builds the same text anew and keeps the selection and
-the widget states.
+the widget states. A resolver that may be called from a background thread is marked
+`IMdBackgroundSafe` (`using Beresta.Markdown.Wpf.Extensions;`): then a long text is parsed in the
+background — see [Live Preview](Live-Preview#long-text-in-the-background).
 
 **`MainWindow.xaml.cs`**, in the window class:
 
@@ -127,7 +129,7 @@ text as it changes.
 
 | Key | What it is |
 |---|---|
-| `Md.WikiLink.Style`, `Md.WikiLink.Missing.Style` | `Span` styles of a wiki link and of a link to a page that does not exist |
+| `Md.WikiLink.Style`, `Md.WikiLink.Missing.Style` | `Span` styles of a wiki link and of a link to a page that does not exist; the latter is in the color of danger `Md.Callout.Danger.Brush` |
 | `Md.Tag.Style` | `Span` style of a tag; the background is `Md.Mention.Background`, the text has the color of a link |
 | `Md.Mention.Template` | the template of a mention chip; `Md.Mention.Background`, `.Padding`, `.CornerRadius`; the text has the color of a link `Md.Paragraph.LinkForeground` |
 | `Md.Toc.Template` | the template of the table of contents; `Md.Toc.Margin`, `Md.Toc.Level1.Margin` … `Md.Toc.Level6.Margin` |

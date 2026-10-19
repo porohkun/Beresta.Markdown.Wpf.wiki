@@ -3,7 +3,7 @@
 Вьюер — библиотека: её подключают к приложению WPF, один раз подключают тему и ставят
 `MarkdownViewer` туда, где должен быть документ.
 
-Нужны .NET 8 или новее (`net8.0-windows`) и WPF.
+Нужны .NET 7 или новее (`net7.0-windows`) и WPF.
 
 ## Установка
 
@@ -20,8 +20,9 @@ dotnet add package Beresta.Markdown.Wpf
 
 ## Подключение темы
 
-Вьюер рисует блоки шаблонами своей темы, `Themes/Generic.xaml`. Сам WPF её не подхватывает: тему
-один раз вливают в ресурсы приложения. Без неё вьюер пуст.
+Вьюер рисует блоки шаблонами своей темы, `Themes/Generic.xaml`. Её один раз вливают в ресурсы
+приложения: ключи темы работают только оттуда. Без неё вьюер вместо документа показывает подсказку с
+этим адресом и пишет то же в `Trace`.
 
 **`App.xaml`**, ресурсы приложения:
 
@@ -40,7 +41,9 @@ dotnet add package Beresta.Markdown.Wpf
 ## Показать документ
 
 Своих полос прокрутки у вьюера нет: его ставят в `ScrollViewer`. Другие места для него — в
-[Прокрутке и виртуализации](Scrolling-and-Virtualization-ru).
+[Прокрутке и виртуализации](Scrolling-and-Virtualization-ru). Одно пространство имён XAML,
+`xmlns:md="https://github.com/porohkun/Beresta.Markdown.Wpf"`, даёт все типы библиотеки: вьюер,
+готовые расширения, презентеры — им пользуются примеры этой вики.
 
 **`MainWindow.xaml`**, окно целиком:
 
@@ -48,10 +51,10 @@ dotnet add package Beresta.Markdown.Wpf
 <Window x:Class="YourApp.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:mdv="clr-namespace:Beresta.Markdown.Wpf;assembly=Beresta.Markdown.Wpf"
+        xmlns:md="https://github.com/porohkun/Beresta.Markdown.Wpf"
         Title="Markdown" Width="800" Height="600">
     <ScrollViewer>
-        <mdv:MarkdownViewer x:Name="Viewer" Margin="24,16" />
+        <md:MarkdownViewer x:Name="Viewer" Margin="24,16" />
     </ScrollViewer>
 </Window>
 ```

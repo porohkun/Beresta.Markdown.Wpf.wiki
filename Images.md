@@ -55,18 +55,41 @@ Images are decoded by WPF: PNG, JPEG, BMP, GIF (without animation), TIFF, ICO. A
 decode, such as SVG, shows the alt text — or plug in a loader that can. A large image is decoded no
 wider than the screen, or than its width from the Markdown.
 
-Loaded images are kept up to 128 MB, the long unused ones leave first, so a block that scrolls back
-into view or survives a new text shows its image at once. An image that failed to load is tried again
-the next time it is shown, and a load that no image waits for anymore — the block has left the screen,
-the window is closed — is canceled.
+The default loader reads at most `MdImageLoader.MaxDownloadBytes` — 20 MB by default — from the network,
+a file or `data:`: a larger image shows its alt text. It introduces itself to servers in `User-Agent` as
+`Beresta.Markdown.Wpf/<version>`.
+
+**`App.xaml.cs`**, at the start of the application (`using Beresta.Markdown.Wpf;`):
+
+```csharp
+MdImageLoader.MaxDownloadBytes = 5 * 1024 * 1024;
+```
+
+## The cache
+
+Loaded images are kept within `MdImageCache.Budget` — 128 MB by default — and the long unused ones leave
+first, so a block that scrolls back into view or survives a new text shows its image at once. An image
+that failed to load is tried again the next time it is shown, and a load that no image waits for
+anymore — the block has left the screen, the window is closed — is canceled.
+
+When an image changes where it lives — a file is saved anew, a server has a new picture — drop it:
+`MdImageCache.Invalidate(address)` takes the address the way the viewer resolved it against `BaseUri`,
+`MdImageCache.Clear()` drops every image. The viewers that show it load it again.
+
+**`MainWindow.xaml.cs`**, when a picture file is saved (`using Beresta.Markdown.Wpf;`):
+
+```csharp
+private void OnPictureSaved(string path) => MdImageCache.Invalidate(new Uri(path));
+```
 
 ## Your own loader
 
-`IMdImageLoader` has one method: by the address from the Markdown (`url`) and the same address
-resolved against `BaseUri` (`uri`), it returns a frozen `ImageSource`, or `null` to show the alt text.
-A loader that throws shows the alt text too. Its token is canceled when no image waits for the load
-anymore. A loader of your own serves images from a database, an archive, an authorized server, or adds
-formats.
+`IMdImageLoader` has one method: by the address from the Markdown (`url`), the same address resolved
+against `BaseUri` (`uri`) and the width in pixels to decode the image to at most (`decodeWidth`, 0 — full
+size), it returns a frozen `ImageSource`, or `null` to show the alt text. A loader that throws shows the
+alt text too. Its token is canceled when no image waits for the load anymore. A loader of your own
+serves images from a database, an archive, an authorized server, or adds formats;
+`MdImageLoader.Decode(bytes, decodeWidth)` decodes bytes the way the default loader does.
 
 Pictures by name from the `attachments` folder of the application: `![Chart](attachment:chart.png)`.
 
@@ -75,18 +98,17 @@ Pictures by name from the `attachments` folder of the application: `![Chart](att
 ```csharp
 using System.IO;
 using System.Windows.Media;
-using System.Windows.Media.Imaging;
 using Beresta.Markdown.Wpf;
 
 public sealed class AttachmentImageLoader : IMdImageLoader
 {
     private const string Scheme = "attachment:";
 
-    public async Task<ImageSource?> LoadAsync(string url, Uri? uri, CancellationToken cancellationToken)
+    public async Task<ImageSource?> LoadAsync(string url, Uri? uri, int decodeWidth, CancellationToken cancellationToken)
     {
         if (!url.StartsWith(Scheme, StringComparison.Ordinal))
         {
-            return await MdImageLoader.Instance.LoadAsync(url, uri, cancellationToken);
+            return await MdImageLoader.Instance.LoadAsync(url, uri, decodeWidth, cancellationToken);
         }
 
         var path = Path.Combine(AppContext.BaseDirectory, "attachments", Path.GetFileName(url[Scheme.Length..]));
@@ -96,16 +118,7 @@ public sealed class AttachmentImageLoader : IMdImageLoader
         }
 
         var bytes = await File.ReadAllBytesAsync(path, cancellationToken);
-        return await Task.Run(() =>
-        {
-            var image = new BitmapImage();
-            image.BeginInit();
-            image.CacheOption = BitmapCacheOption.OnLoad;
-            image.StreamSource = new MemoryStream(bytes);
-            image.EndInit();
-            image.Freeze();
-            return (ImageSource)image;
-        }, cancellationToken);
+        return await Task.Run(() => MdImageLoader.Decode(bytes, decodeWidth), cancellationToken);
     }
 }
 ```

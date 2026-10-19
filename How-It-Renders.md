@@ -23,9 +23,21 @@ no CSS and no scripts. What follows from it:
 ## The document keeps the shape of its source
 
 Every source line starts a new line on the screen: a line break inside a paragraph is drawn as a break.
-A browser joins such lines with a space; the viewer does not. Every blank line between blocks becomes
+A browser joins such lines with a space; the viewer by default does not. Every blank line between blocks becomes
 vertical space. The document looks like its text, and that is what makes
 [line numbers](Line-Numbers) and [two panes](Source-Lines-and-Two-Panes) line up with the source.
+
+`JoinSoftLineBreaks="True"` joins the lines of a paragraph with a space, as GitHub does; a hard break —
+two spaces or a backslash at the end of a line — stays a break. The property is inherited: set it on a
+viewer, a window or a list of messages. Copied Markdown joins the lines too, and inside a paragraph
+line numbers and empty places lose their exact places — see [Line Numbers](Line-Numbers#which-lines-get-a-number)
+and [Empty places](Source-Lines-and-Two-Panes#empty-places).
+
+**`MainWindow.xaml`**:
+
+```xml
+<md:MarkdownViewer Markdown="{Binding Text}" JoinSoftLineBreaks="True" />
+```
 
 ## Nothing disappears silently
 
@@ -33,6 +45,11 @@ Whatever Markdig recognizes gets on the screen. A construct without its own look
 content — a `:::name` container — or as its source text: a formula `$x^2$`, an HTML tag the viewer does
 not know. Only four things are not drawn: link reference definitions `[id]: address`, abbreviation
 definitions `*[HTML]: …`, HTML comments and front matter.
+
+Nesting has a limit. Quotes, lists, `<div>` and other containers unfold 32 levels deep, emphasis and
+links — 64 levels; anything deeper is shown as its source text. A text Markdig itself refuses to parse
+is shown as its source lines, and `RenderFailed` reports the exception — see
+[Extensions](Extensions#when-an-extension-throws).
 
 ## HTML from READMEs
 

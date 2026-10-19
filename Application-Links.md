@@ -14,7 +14,7 @@ gets every click on a link, a linked image, a footnote reference or `↩` — an
 **`MainWindow.xaml`**:
 
 ```xml
-<mdv:MarkdownViewer Markdown="{Binding Text}" mdv:MarkdownLink.Navigate="OnMarkdownLink" />
+<md:MarkdownViewer Markdown="{Binding Text}" md:MarkdownLink.Navigate="OnMarkdownLink" />
 ```
 
 **`MainWindow.xaml.cs`**, in the window class:
@@ -47,7 +47,7 @@ whose `CanExecute(href)` returns `false` leaves the event unhandled, exactly lik
 **`MainWindow.xaml`**:
 
 ```xml
-<mdv:MarkdownViewer Markdown="{Binding Text}" mdv:MarkdownLink.Command="{Binding OpenLinkCommand}" />
+<md:MarkdownViewer Markdown="{Binding Text}" md:MarkdownLink.Command="{Binding OpenLinkCommand}" />
 ```
 
 **Your view model**, with any `ICommand` implementation — here `RelayCommand<string>` from
@@ -69,7 +69,9 @@ public ICommand OpenLinkCommand { get; }
 ## Your own link opener
 
 The links nobody handled go to the link opener — by default `MdSystemLinkOpener`, which opens web and
-mail addresses with the system handler and ignores the rest. Replace it to change that for every link
+mail addresses with the system handler and ignores the rest. The system gets the normalized address —
+spaces and quotes encoded — and a `mailto:` address keeps only `subject`, `body`, `cc` and `bcc` of its
+query: `attach` and the like are dropped. Replace the opener to change that for every link
 at once: ask before leaving the application, open files, log clicks. The opener is the inherited
 attached property `MarkdownLink.Opener`: set it on a viewer, a window or in a style.
 
@@ -98,5 +100,5 @@ the window:
 MarkdownLink.SetOpener(this, new ConfirmingLinkOpener());
 ```
 
-`mdv:MarkdownLink.Opener="{x:Null}"` on a viewer means no link of it leaves the application; the
+`md:MarkdownLink.Opener="{x:Null}"` on a viewer means no link of it leaves the application; the
 `Navigate` event and anchors keep working.

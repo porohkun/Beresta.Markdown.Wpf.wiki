@@ -14,7 +14,7 @@
 **`MainWindow.xaml`**:
 
 ```xml
-<mdv:MarkdownViewer Markdown="{Binding Text}" mdv:MarkdownLink.Navigate="OnMarkdownLink" />
+<md:MarkdownViewer Markdown="{Binding Text}" md:MarkdownLink.Navigate="OnMarkdownLink" />
 ```
 
 **`MainWindow.xaml.cs`**, в классе окна:
@@ -49,7 +49,7 @@ private void OnMarkdownLink(object sender, MarkdownLinkEventArgs e)
 **`MainWindow.xaml`**:
 
 ```xml
-<mdv:MarkdownViewer Markdown="{Binding Text}" mdv:MarkdownLink.Command="{Binding OpenLinkCommand}" />
+<md:MarkdownViewer Markdown="{Binding Text}" md:MarkdownLink.Command="{Binding OpenLinkCommand}" />
 ```
 
 **Своя модель представления**, с любой реализацией `ICommand` — здесь `RelayCommand<string>` из
@@ -71,7 +71,9 @@ public ICommand OpenLinkCommand { get; }
 ## Свой открыватель ссылок
 
 Ссылки, которые никто не обработал, получает открыватель ссылок — по умолчанию `MdSystemLinkOpener`:
-он открывает адреса веба и почты системным обработчиком, остальное пропускает. Его заменяют, чтобы
+он открывает адреса веба и почты системным обработчиком, остальное пропускает. Система получает
+нормализованный адрес — пробелы и кавычки закодированы, — а у адреса `mailto:` в запросе остаются
+только `subject`, `body`, `cc` и `bcc`: `attach` и подобное отбрасываются. Открыватель заменяют, чтобы
 поменять это для всех ссылок разом: спрашивать перед уходом из приложения, открывать файлы,
 записывать щелчки. Открыватель — наследуемое вложенное свойство `MarkdownLink.Opener`: его ставят на
 вьюер, на окно или стилем.
@@ -100,5 +102,5 @@ public sealed class ConfirmingLinkOpener : IMdLinkOpener
 MarkdownLink.SetOpener(this, new ConfirmingLinkOpener());
 ```
 
-`mdv:MarkdownLink.Opener="{x:Null}"` на вьюере значит, что ни одна его ссылка не уходит из
+`md:MarkdownLink.Opener="{x:Null}"` на вьюере значит, что ни одна его ссылка не уходит из
 приложения; событие `Navigate` и якоря продолжают работать.

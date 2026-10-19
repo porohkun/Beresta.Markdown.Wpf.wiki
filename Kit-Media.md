@@ -2,7 +2,7 @@
 
 Ready-made extensions for media and data: video cards, emoji shortcodes, Hugo and Jekyll shortcodes,
 tables from CSV and a properties card for front matter. Off by default, connected one line each
-(`xmlns:kit="clr-namespace:Beresta.Markdown.Wpf.Kit;assembly=Beresta.Markdown.Wpf"`), like the
+(`xmlns:md="https://github.com/porohkun/Beresta.Markdown.Wpf"`), like the
 [callouts](Kit-Callouts#connecting).
 
 ![A properties card, a video card, a link card and a table from CSV](images/kit-media.png)
@@ -10,15 +10,15 @@ tables from CSV and a properties card for front matter. Off by default, connecte
 **`MainWindow.xaml`**:
 
 ```xml
-<mdv:MarkdownViewer Markdown="{Binding Text}">
-    <mdv:MarkdownViewer.Extensions>
-        <kit:VideoCards />
-        <kit:EmojiShortcodes />
-        <kit:Shortcodes />
-        <kit:CsvTables />
-        <kit:PropertiesCard />
-    </mdv:MarkdownViewer.Extensions>
-</mdv:MarkdownViewer>
+<md:MarkdownViewer Markdown="{Binding Text}">
+    <md:MarkdownViewer.Extensions>
+        <md:VideoCards />
+        <md:EmojiShortcodes />
+        <md:Shortcodes />
+        <md:CsvTables />
+        <md:PropertiesCard />
+    </md:MarkdownViewer.Extensions>
+</md:MarkdownViewer>
 ```
 
 ## Video cards
@@ -42,7 +42,7 @@ The preview is loaded by the [image loader](Images#your-own-loader) of the viewe
 local one still is.
 
 ```xml
-<kit:VideoCards LoadThumbnails="False" />
+<md:VideoCards LoadThumbnails="False" />
 ```
 
 ## Emoji shortcodes
@@ -82,7 +82,9 @@ Video cards from shortcodes obey `LoadThumbnails` of `Shortcodes`, the same as i
 The application adds its own names to `Handlers`. A handler gets the shortcode — the name, the
 arguments, the named arguments — and returns the model of a widget: an inline widget goes into the
 line, a block widget replaces a paragraph that is this shortcode alone. `null` leaves the shortcode as
-text.
+text. With handlers of your own a long text is parsed on the interface thread, unless the object of
+each handler's method is marked `IMdBackgroundSafe` — see
+[Live Preview](Live-Preview#long-text-in-the-background).
 
 **`MainWindow.xaml.cs`**, in the window constructor after `InitializeComponent()`
 (`using Beresta.Markdown.Wpf.Kit;`, `using Beresta.Markdown.Wpf.ViewModels;`):
@@ -140,9 +142,9 @@ Copied as Markdown whole, the card gives back the front matter as it is written.
 
 | Key | What it is |
 |---|---|
-| `Md.VideoCard.Template` | the template of a video card; `Md.VideoCard.Width`, `.PreviewHeight`, `.TitlePadding`, `.PreviewBackground`, `.PlayBackground`, `.PlayForeground`, `.PlayIcon` |
+| `Md.VideoCard.Template` | the template of a video card; `Md.VideoCard.Width`, `.PreviewHeight`, `.TitlePadding`, `.PreviewBackground`, `.PlayBackground`, `.PlayForeground`, `.PlaySize`, `.PlayIcon` (`Geometry` in a square: its proportions and the shift to the optical center are in the geometry), `.PlayIconSize` |
 | `Md.VideoCard.PreviewStyle` | `MdImage` style of the preview |
-| `Md.LinkCard.Template` | the template of a link card; `Md.LinkCard.Padding`, `.Icon`; the address looks like a figure caption: `Md.Figure.CaptionForeground`, `Md.Figure.CaptionFontSize` |
+| `Md.LinkCard.Template` | the template of a link card; `Md.LinkCard.Padding`, `.Icon`, `.IconStrokeThickness`, the size and the margin of the icon `Md.Icon.Size`, `Md.Icon.Margin`; the address looks like a figure caption: `Md.Figure.CaptionForeground`, `Md.Figure.CaptionFontSize` |
 | `Md.Card.CornerRadius` | the rounding of the video card and the link card |
 | `Md.Properties.Template` | the template of the properties card; `Md.Properties.KeyStyle` is the `MdTextBlock` style of a key |
 

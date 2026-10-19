@@ -9,7 +9,7 @@
 
 ```xml
 <ScrollViewer>
-    <mdv:MarkdownViewer Markdown="{Binding Text}"
+    <md:MarkdownViewer Markdown="{Binding Text}"
                         ShowSourceLineNumbers="True"
                         ShowCodeLineNumbers="True"
                         Margin="8,16,24,16" />
@@ -23,6 +23,10 @@
 таблицы и `===` или `---` под заголовком своего места не имеют и номера не получают. Ширина полей одна
 на весь документ, поэтому при прокрутке они не прыгают.
 
+С [`JoinSoftLineBreaks`](How-It-Renders-ru#документ-сохраняет-форму-исходника) строки абзаца делят
+экранные строки: номер стоит у экранной строки, где начинается его строка исходника, а из нескольких
+номеров на одной экранной строке остаётся первый.
+
 `ShowCodeLineNumbers` — другая нумерация: с 1 внутри каждого блока кода, см.
 [Блоки кода](Code-Blocks-ru#номера-строк-в-коде).
 
@@ -30,7 +34,7 @@
 
 Поля берут ключи `Md.Gutter.FontFamily`, `Md.Gutter.Foreground`, `Md.Gutter.FontSize` и
 `Md.Gutter.Padding` — см. [Тему](Theming-ru). Свой шаблон вьюера сохраняет поля, если в нём есть
-`p:MdLineGutter x:Name="PART_Gutter"`.
+`md:MdLineGutter x:Name="PART_Gutter"`.
 
 ## Пометки на полях
 

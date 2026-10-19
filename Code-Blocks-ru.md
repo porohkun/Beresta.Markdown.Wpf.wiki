@@ -20,9 +20,9 @@
 **Окно или пользовательский контрол**:
 
 ```xml
-<mdv:MarkdownViewer Markdown="{Binding Text}" ShowCodeCopyButton="False" />
+<md:MarkdownViewer Markdown="{Binding Text}" ShowCodeCopyButton="False" />
 
-<ItemsControl ItemsSource="{Binding Messages}" mdv:MarkdownViewer.ShowCodeCopyButton="False" />
+<ItemsControl ItemsSource="{Binding Messages}" md:MarkdownViewer.ShowCodeCopyButton="False" />
 ```
 
 Подсказка и имя для экранного диктора — ключ темы `Md.CodeBlock.CopyToolTip`; значки — ключи
@@ -36,7 +36,7 @@
 **Окно или пользовательский контрол**:
 
 ```xml
-<mdv:MarkdownViewer Markdown="{Binding Text}" ShowCodeLineNumbers="True" />
+<md:MarkdownViewer Markdown="{Binding Text}" ShowCodeLineNumbers="True" />
 ```
 
 Номера строк исходника всего документа — отдельная возможность, см. [Номера строк](Line-Numbers-ru).
@@ -53,4 +53,4 @@
 можно добавить самому: заменить `CodeBlockTemplate` шаблоном вокруг своего контрола подсветки или
 превратить блоки одного языка в свой виджет расширением — см.
 [Расширения](Extensions-ru#перекрытие-встроенного-синтаксиса). Блок, код которого нарисован без
-`p:MdTextBlock`, выделяется только целиком.
+`md:MdTextBlock`, выделяется только целиком.

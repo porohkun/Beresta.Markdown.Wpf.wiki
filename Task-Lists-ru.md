@@ -14,7 +14,7 @@
 ## Копирование и вид
 
 Задача копируется как `[x]` или `[ ]` в обычном тексте и как `- [x]` в Markdown. Картинку рисует
-`p:MdTaskMark` со стилем `Md.Task.Style`; её ключи — размер `Md.Task.Size`, цвет `Md.Task.Brush` —
+`md:MdTaskMark` со стилем `Md.Task.Style`; её ключи — размер `Md.Task.Size`, цвет `Md.Task.Brush` —
 рамка пустого квадрата, заливка выполненной задачи и знак статуса, — галочка `Md.Task.MarkBrush` и отступ
 `Md.Task.Margin`. `TaskTemplate` провайдера стилей заменяет картинку — см.
 [Стили и шаблоны](Styles-and-Templates-ru).

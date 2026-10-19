@@ -25,7 +25,7 @@
              FontFamily="Consolas" />
 
     <ScrollViewer Grid.Column="1">
-        <mdv:MarkdownViewer Markdown="{Binding Text, ElementName=Editor}" Margin="24,16" />
+        <md:MarkdownViewer Markdown="{Binding Text, ElementName=Editor}" Margin="24,16" />
     </ScrollViewer>
 </Grid>
 ```
@@ -44,12 +44,12 @@
 хвост. `Complete` завершает поток: остаток уходит во вьюер сразу, а новый кусок до `Reset` — ошибка.
 `Reset` очищает вьюер и начинает заново.
 
-**`MainWindow.xaml`** (`xmlns:b="clr-namespace:Beresta.Markdown.Wpf.Behaviors;assembly=Beresta.Markdown.Wpf"` на
+**`MainWindow.xaml`** (`xmlns:md="https://github.com/porohkun/Beresta.Markdown.Wpf"` на
 корневом элементе):
 
 ```xml
-<ScrollViewer b:StickyScroll.Edge="Bottom">
-    <mdv:MarkdownViewer x:Name="Viewer" Margin="24,16" />
+<ScrollViewer md:StickyScroll.Edge="Bottom">
+    <md:MarkdownViewer x:Name="Viewer" Margin="24,16" />
 </ScrollViewer>
 ```
 
@@ -88,13 +88,21 @@ private async void OnAnswer(object sender, RoutedEventArgs e)
 **`MainWindow.xaml`**:
 
 ```xml
-<mdv:MarkdownViewer Markdown="{Binding Text, ElementName=Editor}" BackgroundParseThreshold="50000" />
+<md:MarkdownViewer Markdown="{Binding Text, ElementName=Editor}" BackgroundParseThreshold="50000" />
 ```
 
 Пока длинный текст разбирается, вьюер показывает прежний: `TextMap`, выделение и `SelectedMarkdown`
 относятся к нему, а новый текст появляется, когда меняется `TextMap`. Расширения, их резолверы и
 обработчики тогда вызываются из фонового потока; если какой-то из них там бросит исключение — например,
-тронет контрол, — текст разберётся заново в потоке интерфейса.
+тронет контрол, — текст разберётся заново в потоке интерфейса. Если там он разберётся без ошибок,
+исключение фонового разбора придёт в `RenderFailed` с `IsBackground`: расширение не готово к фоновому
+потоку — см. [Расширения](Extensions-ru#когда-расширение-бросает-исключение).
+
+В фон текст уходит, только если это разрешают все подключённые расширения: расширение, у которого
+`AllowsBackgroundParse` возвращает `false`, держит любой разбор в потоке интерфейса. Готовые расширения
+с твоим резолвером или обработчиками — `WikiLinks`, `WikiEmbeds`, `Mentions`, `Shortcodes` и наборы с
+ними — разрешают фон, только когда резолвер или объект метода обработчика помечен `IMdBackgroundSafe`, —
+см. [Связи](Kit-Links-ru#подключение) и [Медиа и данные](Kit-Media-ru#шорткоды).
 
 ## Устойчивые идентификаторы
 
@@ -108,10 +116,10 @@ private async void OnAnswer(object sender, RoutedEventArgs e)
 Новый текст ложится на старый правками: элемент, которому нашлась пара, сохраняет контрол, состояние
 виджета и выделение. Когда вьюер показывает другой документ — следующую страницу, другой файл, — дай
 ему новый `DocumentKey`: тогда из прежнего документа ничего не переходит. Ключ и текст меняются в
-любом порядке.
+любом порядке; если ключ меняется раньше текста, новый документ разбирается один раз.
 
 **`MainWindow.xaml`**:
 
 ```xml
-<mdv:MarkdownViewer DocumentKey="{Binding Page.Id}" Markdown="{Binding Page.Text}" />
+<md:MarkdownViewer DocumentKey="{Binding Page.Id}" Markdown="{Binding Page.Text}" />
 ```

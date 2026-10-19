@@ -31,30 +31,30 @@
 
 | Ключ | Тип | Что рисует |
 |---|---|---|
-| `Md.Paragraph.Style` | `p:MdTextBlock` | абзацы и ячейки таблиц |
-| `Md.Heading.Style` | `p:MdHeadingBlock` | заголовки, с триггерами по `Level` |
-| `Md.CodeBlock.Style` | `p:CodeBlockPresenter` | блоки кода |
+| `Md.Paragraph.Style` | `md:MdTextBlock` | абзацы и ячейки таблиц |
+| `Md.Heading.Style` | `md:MdHeadingBlock` | заголовки, с триггерами по `Level` |
+| `Md.CodeBlock.Style` | `md:CodeBlockPresenter` | блоки кода |
 | `Md.CodeBlock.HeaderStyle` | `TextBlock` | шапку языка блока кода |
 | `Md.CodeBlock.CopyButtonStyle` | `Button` | кнопку копирования блока кода |
-| `Md.Quote.Style` | `p:QuotePresenter` | цитаты |
+| `Md.Quote.Style` | `md:QuotePresenter` | цитаты |
 | `Md.List.Style` | `ItemsControl` | списки |
 | `Md.List.MarkerStyle` | `TextBlock` | маркеры списков |
-| `Md.Table.Style` | `p:MdTablePresenter` | таблицы |
-| `Md.Paragraph.InlineCodeStyle`, `Md.Heading1.InlineCodeStyle` … `Md.Heading6.InlineCodeStyle` | `p:InlineCodePresenter` | код в строке абзацев и заголовков |
-| `Md.Kbd.Style` | `p:InlineCodePresenter` | клавиши, `<kbd>` |
-| `Md.Image.Style` | `p:MdImage` | картинки |
-| `Md.Task.Style` | `p:MdTaskMark` | флажки задач |
-| `Md.FootnoteLink.Style` | `p:MdFootnoteLink` | ссылки на сноски и `↩` |
+| `Md.Table.Style` | `md:MdTablePresenter` | таблицы |
+| `Md.Paragraph.InlineCodeStyle`, `Md.Heading1.InlineCodeStyle` … `Md.Heading6.InlineCodeStyle` | `md:InlineCodePresenter` | код в строке абзацев и заголовков |
+| `Md.Kbd.Style` | `md:InlineCodePresenter` | клавиши, `<kbd>` |
+| `Md.Image.Style` | `md:MdImage` | картинки |
+| `Md.Task.Style` | `md:MdTaskMark` | флажки задач |
+| `Md.FootnoteLink.Style` | `md:MdFootnoteLink` | ссылки на сноски и `↩` |
 | `Md.Footnote.MarkerStyle` | `TextBlock` | номер в определении сноски |
-| `Md.Figure.CaptionStyle` | `p:MdTextBlock` | подписи фигур |
-| `Md.Callout.Style` | `p:MdCalloutPresenter` | плашки |
+| `Md.Figure.CaptionStyle` | `md:MdTextBlock` | подписи фигур |
+| `Md.Callout.Style` | `md:MdCalloutPresenter` | плашки |
 | `Md.Callout.HeaderStyle` | `ToggleButton` | строку заголовка плашки; щелчок по ней сворачивает сворачиваемую плашку |
-| `Md.Callout.TitleStyle`, `Md.Callout.DefaultTitleStyle` | `p:MdTextBlock`, `TextBlock` | свой заголовок плашки и заголовок её вида |
-| `Md.Details.Style` | `p:MdDetailsPresenter` | сворачиваемые блоки |
+| `Md.Callout.TitleStyle`, `Md.Callout.DefaultTitleStyle` | `md:MdTextBlock`, `TextBlock` | свой заголовок плашки и заголовок её вида |
+| `Md.Details.Style` | `md:MdDetailsPresenter` | сворачиваемые блоки |
 | `Md.Details.HeaderStyle` | `ToggleButton` | строку заголовка сворачиваемого блока |
-| `Md.Details.SummaryStyle`, `Md.Details.DefaultSummaryStyle` | `p:MdTextBlock`, `TextBlock` | свой заголовок сворачиваемого блока и `Md.Details.Title` |
+| `Md.Details.SummaryStyle`, `Md.Details.DefaultSummaryStyle` | `md:MdTextBlock`, `TextBlock` | свой заголовок сворачиваемого блока и `Md.Details.Title` |
 | `Md.DefinitionList.Style` | `ItemsControl` | списки определений |
-| `Md.DefinitionList.TermStyle` | `p:MdTextBlock` | термины списка определений |
+| `Md.DefinitionList.TermStyle` | `md:MdTextBlock` | термины списка определений |
 
 Заголовок плашки цветом текста, а не цветом её вида:
 
@@ -71,12 +71,12 @@
 **`App.xaml`**, ресурсы приложения:
 
 ```xml
-<Style x:Key="Md.Quote.Style" TargetType="p:QuotePresenter">
+<Style x:Key="Md.Quote.Style" TargetType="md:QuotePresenter">
     <Setter Property="Template">
         <Setter.Value>
-            <ControlTemplate TargetType="p:QuotePresenter">
+            <ControlTemplate TargetType="md:QuotePresenter">
                 <Border Background="#FFF8E1" CornerRadius="4" Padding="12,8" Margin="0,0,0,4">
-                    <p:MdBlocksPresenter Blocks="{TemplateBinding Blocks}" />
+                    <md:MdBlocksPresenter Blocks="{TemplateBinding Blocks}" />
                 </Border>
             </ControlTemplate>
         </Setter.Value>
@@ -94,33 +94,34 @@
 **`App.xaml`**, ресурсы приложения:
 
 ```xml
-<s:MdStyleProvider x:Key="MyStyleProvider" BasedOn="{StaticResource Md.DefaultStyleProvider}">
-    <s:MdStyleProvider.HeadingTemplate>
+<md:MdStyleProvider x:Key="MyStyleProvider" BasedOn="{StaticResource Md.DefaultStyleProvider}">
+    <md:MdStyleProvider.HeadingTemplate>
         <DataTemplate DataType="{x:Type vm:HeadingVm}">
             <Border Margin="0,12,0,4" Padding="10,0,0,0" BorderThickness="4,0,0,0" BorderBrush="#326CF3">
-                <p:MdHeadingBlock Level="{Binding Level}"
+                <md:MdHeadingBlock Level="{Binding Level}"
                                   Runs="{Binding Inlines}"
                                   Style="{DynamicResource Md.Heading.Style}"
                                   FontFamily="Georgia"
                                   Margin="0" />
             </Border>
         </DataTemplate>
-    </s:MdStyleProvider.HeadingTemplate>
-</s:MdStyleProvider>
+    </md:MdStyleProvider.HeadingTemplate>
+</md:MdStyleProvider>
 ```
 
 **Окно или пользовательский контрол**:
 
 ```xml
-<mdv:MarkdownViewer Markdown="{Binding Text}" StyleProvider="{StaticResource MyStyleProvider}" />
+<md:MarkdownViewer Markdown="{Binding Text}" StyleProvider="{StaticResource MyStyleProvider}" />
 ```
 
-Всем вьюерам окна провайдер задают стилем на основе собственного стиля вьюера.
+Всем вьюерам окна провайдер задают стилем. Шаблон вьюера приходит из стиля его темы, поэтому своему
+стилю `BasedOn` не нужен.
 
 **`MainWindow.xaml`**, ресурсы окна:
 
 ```xml
-<Style TargetType="mdv:MarkdownViewer" BasedOn="{StaticResource {x:Type mdv:MarkdownViewer}}">
+<Style TargetType="md:MarkdownViewer">
     <Setter Property="StyleProvider" Value="{StaticResource MyStyleProvider}" />
 </Style>
 ```
@@ -158,27 +159,27 @@
 Свёрнута ли плашка или сворачиваемый блок — в его [состоянии виджета](Extensions-ru#состояние-виджета),
 `MdFoldState` со свойством `IsExpanded`: оно переживает прокрутку и новый текст. Свой шаблон
 привязывает к нему презентер так же, как стандартный
-(`xmlns:mdx="clr-namespace:Beresta.Markdown.Wpf.Extensions;assembly=Beresta.Markdown.Wpf"`):
+(`xmlns:md="https://github.com/porohkun/Beresta.Markdown.Wpf"`):
 
 ```xml
-<p:MdDetailsPresenter Summary="{Binding Summary}"
+<md:MdDetailsPresenter Summary="{Binding Summary}"
                       Blocks="{Binding Blocks}"
                       Style="{DynamicResource Md.Details.Style}"
-                      IsExpanded="{Binding Path=(mdx:MdWidget.State).IsExpanded, RelativeSource={RelativeSource Self}, FallbackValue=True}" />
+                      IsExpanded="{Binding Path=(md:MdWidget.State).IsExpanded, RelativeSource={RelativeSource Self}, FallbackValue=True}" />
 ```
 
 ### Чтобы выделение работало
 
-- Текст рисуют `p:MdTextBlock Runs="{Binding Inlines}"` (для заголовков — `p:MdHeadingBlock`): в нём
+- Текст рисуют `md:MdTextBlock Runs="{Binding Inlines}"` (для заголовков — `md:MdHeadingBlock`): в нём
   работают выделение, подсветка, ссылки и строчные виджеты. Блок, который рисует текст иначе,
   выделяется только целиком.
-- Вложенные блоки рисуют `p:MdBlocksPresenter Blocks="{Binding Blocks}"`: они получают те же шаблоны
+- Вложенные блоки рисуют `md:MdBlocksPresenter Blocks="{Binding Blocks}"`: они получают те же шаблоны
   и ту же виртуализацию, что документ.
 - Свой шаблон со своим `ScrollViewer` отдаёт колесо мыши странице через
-  `b:NestedScroll.PassWheelToParent="True"` — см. [Прокрутку и виртуализацию](Scrolling-and-Virtualization-ru#вложенная-прокрутка).
+  `md:NestedScroll.PassWheelToParent="True"` — см. [Прокрутку и виртуализацию](Scrolling-and-Virtualization-ru#вложенная-прокрутка).
 
 ## Шаблон вьюера
 
 Если заменить шаблон самого `MarkdownViewer`, в нём должны остаться `ItemsPresenter` для блоков,
-`p:MdLineGutter x:Name="PART_Gutter"` для [номеров строк](Line-Numbers-ru) и
-`p:MdRowMarks x:Name="PART_RowMarks"` поверх блоков для [пометок во всю ширину](Search-Highlighting-ru#слои-пометок).
+`md:MdLineGutter x:Name="PART_Gutter"` для [номеров строк](Line-Numbers-ru) и
+`md:MdRowMarks x:Name="PART_RowMarks"` поверх блоков для [пометок во всю ширину](Search-Highlighting-ru#слои-пометок).

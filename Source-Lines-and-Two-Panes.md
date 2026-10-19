@@ -46,7 +46,7 @@ source line at the anchor of both. The one the user works with leads.
              TextChanged="OnEditorChanged" />
 
     <ScrollViewer Grid.Column="1">
-        <mdv:MarkdownViewer x:Name="Viewer" Margin="24,16" />
+        <md:MarkdownViewer x:Name="Viewer" Margin="24,16" />
     </ScrollViewer>
 </Grid>
 ```
@@ -101,10 +101,10 @@ panes.
         <ColumnDefinition />
     </Grid.ColumnDefinitions>
     <ScrollViewer>
-        <mdv:MarkdownViewer x:Name="LeftViewer" Markdown="{Binding Old}" Margin="24,16" />
+        <md:MarkdownViewer x:Name="LeftViewer" Markdown="{Binding Old}" Margin="24,16" />
     </ScrollViewer>
     <ScrollViewer Grid.Column="1">
-        <mdv:MarkdownViewer x:Name="RightViewer" Markdown="{Binding New}" Margin="24,16" />
+        <md:MarkdownViewer x:Name="RightViewer" Markdown="{Binding New}" Margin="24,16" />
     </ScrollViewer>
 </Grid>
 ```
@@ -187,8 +187,8 @@ are corrected while scrolling without the visible part jumping.
             <ColumnDefinition />
             <ColumnDefinition />
         </Grid.ColumnDefinitions>
-        <mdv:MarkdownViewer x:Name="LeftViewer" Markdown="{Binding Old}" Margin="24,16" />
-        <mdv:MarkdownViewer x:Name="RightViewer" Grid.Column="1" Markdown="{Binding New}" Margin="24,16" />
+        <md:MarkdownViewer x:Name="LeftViewer" Markdown="{Binding Old}" Margin="24,16" />
+        <md:MarkdownViewer x:Name="RightViewer" Grid.Column="1" Markdown="{Binding New}" Margin="24,16" />
     </Grid>
 </ScrollViewer>
 ```
@@ -221,7 +221,8 @@ code, under its last line. Elements are not cut. If nothing starts at the line â
 underline `===` of a heading, a delimiter of a table â€” the place stands at the nearest boundary of the
 block. A place is not text: it is not selected or copied and has no number in the margin. Its look is the
 theme key `Md.Gap.Brush`, a hatching by default. A place inside a block that is not created yet counts in
-the estimate of its height.
+the estimate of its height. With [`JoinSoftLineBreaks`](How-It-Renders#the-document-keeps-the-shape-of-the-source)
+a place at a line inside a paragraph stands at the boundary of the paragraph.
 
 **`MainWindow.xaml.cs`** (`using Beresta.Markdown.Wpf.Scrolling;`):
 

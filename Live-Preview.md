@@ -25,7 +25,7 @@ answers that arrive piece by piece.
              FontFamily="Consolas" />
 
     <ScrollViewer Grid.Column="1">
-        <mdv:MarkdownViewer Markdown="{Binding Text, ElementName=Editor}" Margin="24,16" />
+        <md:MarkdownViewer Markdown="{Binding Text, ElementName=Editor}" Margin="24,16" />
     </ScrollViewer>
 </Grid>
 ```
@@ -44,12 +44,12 @@ default; zero hands the text over as soon as possible. The first chunk after a p
 text is applied as edits, so only the tail changes. `Complete` finishes the stream: the rest goes to the
 viewer at once, and a new chunk before `Reset` is an error. `Reset` clears the viewer and starts again.
 
-**`MainWindow.xaml`** (`xmlns:b="clr-namespace:Beresta.Markdown.Wpf.Behaviors;assembly=Beresta.Markdown.Wpf"` on
+**`MainWindow.xaml`** (`xmlns:md="https://github.com/porohkun/Beresta.Markdown.Wpf"` on
 the root element):
 
 ```xml
-<ScrollViewer b:StickyScroll.Edge="Bottom">
-    <mdv:MarkdownViewer x:Name="Viewer" Margin="24,16" />
+<ScrollViewer md:StickyScroll.Edge="Bottom">
+    <md:MarkdownViewer x:Name="Viewer" Margin="24,16" />
 </ScrollViewer>
 ```
 
@@ -88,13 +88,22 @@ every text is.
 **`MainWindow.xaml`**:
 
 ```xml
-<mdv:MarkdownViewer Markdown="{Binding Text, ElementName=Editor}" BackgroundParseThreshold="50000" />
+<md:MarkdownViewer Markdown="{Binding Text, ElementName=Editor}" BackgroundParseThreshold="50000" />
 ```
 
 While a long text is being parsed, the viewer shows the previous one: `TextMap`, the selection and
 `SelectedMarkdown` belong to it, and the new text shows up when `TextMap` changes. Extensions, their
 resolvers and handlers are then called from a background thread; if one of them throws there — say, it
-touches a control — the text is parsed on the interface thread again.
+touches a control — the text is parsed on the interface thread again. When it parses there without
+errors, `RenderFailed` reports the exception of the background parse with `IsBackground` set: the
+extension is not ready for a background thread — see [Extensions](Extensions#when-an-extension-throws).
+
+A text goes to the background only when every connected extension allows it: an extension with
+`AllowsBackgroundParse` returning `false` keeps every parse on the interface thread. Ready-made
+extensions with your resolver or handlers — `WikiLinks`, `WikiEmbeds`, `Mentions`, `Shortcodes` and the
+sets with them — allow it only when the resolver, or the object of a handler's method, is marked
+`IMdBackgroundSafe` — see [Links and References](Kit-Links#connecting) and
+[Media and Data](Kit-Media#shortcodes).
 
 ## Identity of elements
 
@@ -107,10 +116,10 @@ widget to keep its control, its extension must return the same `DataTemplate` in
 A new text lies on the old one as edits: an element paired with an old one keeps its control, its widget
 state and the selection. When the viewer shows another document — the next page, another file — give
 it a new `DocumentKey`: then nothing moves over from the previous document. The key and the text may
-change in any order.
+change in any order; when the key changes before the text, the new document is parsed once.
 
 **`MainWindow.xaml`**:
 
 ```xml
-<mdv:MarkdownViewer DocumentKey="{Binding Page.Id}" Markdown="{Binding Page.Text}" />
+<md:MarkdownViewer DocumentKey="{Binding Page.Id}" Markdown="{Binding Page.Text}" />
 ```

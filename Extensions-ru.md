@@ -84,8 +84,8 @@ public sealed class NoteExtension : MdExtension
 **`MainWindow.xaml`**, вьюер:
 
 ```xml
-<mdv:MarkdownViewer Markdown="{Binding Text}">
-    <mdv:MarkdownViewer.Extensions>
+<md:MarkdownViewer Markdown="{Binding Text}">
+    <md:MarkdownViewer.Extensions>
         <local:NoteExtension>
             <local:NoteExtension.Template>
                 <DataTemplate>
@@ -93,17 +93,17 @@ public sealed class NoteExtension : MdExtension
                             BorderBrush="#326CF3" Background="#F0F4FD">
                         <StackPanel>
                             <TextBlock Text="{Binding Title}" FontWeight="SemiBold" Margin="0,0,0,4" />
-                            <p:MdBlocksPresenter Blocks="{Binding Blocks}" />
+                            <md:MdBlocksPresenter Blocks="{Binding Blocks}" />
                         </StackPanel>
                     </Border>
                 </DataTemplate>
             </local:NoteExtension.Template>
         </local:NoteExtension>
-    </mdv:MarkdownViewer.Extensions>
-</mdv:MarkdownViewer>
+    </md:MarkdownViewer.Extensions>
+</md:MarkdownViewer>
 ```
 
-`p:MdBlocksPresenter` рисует вложенные блоки теми же шаблонами и с той же виртуализацией, что
+`md:MdBlocksPresenter` рисует вложенные блоки теми же шаблонами и с той же виртуализацией, что
 документ. Контейнер, который не взяло ни одно расширение, рисуется своим содержимым.
 
 ## Строчный виджет со своим синтаксисом
@@ -200,7 +200,7 @@ public sealed class MentionExtension : MdExtension
 }
 ```
 
-**`MainWindow.xaml`**, внутри `<mdv:MarkdownViewer.Extensions>`:
+**`MainWindow.xaml`**, внутри `<md:MarkdownViewer.Extensions>`:
 
 ```xml
 <local:MentionExtension>
@@ -235,7 +235,7 @@ public sealed class MentionExtension : MdExtension
 Контрол виджета живёт недолго: он исчезает, когда блок уходит из видимого, и может пересоздаться
 новым текстом. То, что должно пережить контрол, — свёрнут ли, какая вкладка выбрана, — кладут в
 объект от `CreateState`. Вьюер хранит его по устойчивому идентификатору модели, пока модель есть в
-документе, а шаблон читает его через наследуемое вложенное свойство `mdx:MdWidget.State`.
+документе, а шаблон читает его через наследуемое вложенное свойство `md:MdWidget.State`.
 
 **`NoteState.cs`**:
 
@@ -274,9 +274,9 @@ public override object? CreateState(NodeVm node) => node is NoteVm ? new NoteSta
     <StackPanel Margin="0,4,0,8">
         <ToggleButton Content="{Binding Title}"
                       HorizontalAlignment="Left"
-                      IsChecked="{Binding (mdx:MdWidget.State).IsExpanded, RelativeSource={RelativeSource Self}}" />
-        <p:MdBlocksPresenter Blocks="{Binding Blocks}"
-                             Visibility="{Binding (mdx:MdWidget.State).IsExpanded, RelativeSource={RelativeSource Self}, Converter={StaticResource BooleanToVisibility}}" />
+                      IsChecked="{Binding (md:MdWidget.State).IsExpanded, RelativeSource={RelativeSource Self}}" />
+        <md:MdBlocksPresenter Blocks="{Binding Blocks}"
+                             Visibility="{Binding (md:MdWidget.State).IsExpanded, RelativeSource={RelativeSource Self}, Converter={StaticResource BooleanToVisibility}}" />
     </StackPanel>
 </DataTemplate>
 ```
@@ -374,23 +374,23 @@ public sealed class FootnoteTipExtension : MdExtension
 **`MainWindow.xaml`**, вьюер; подсказка показывает сноску ещё одним вьюером:
 
 ```xml
-<mdv:MarkdownViewer Markdown="{Binding Text}">
-    <mdv:MarkdownViewer.Extensions>
+<md:MarkdownViewer Markdown="{Binding Text}">
+    <md:MarkdownViewer.Extensions>
         <local:FootnoteTipExtension>
             <local:FootnoteTipExtension.TipTemplate>
                 <DataTemplate>
                     <TextBlock Text="{Binding Order, StringFormat='[{0}]'}" Foreground="#326CF3" Cursor="Help">
                         <TextBlock.ToolTip>
                             <ToolTip MaxWidth="400">
-                                <mdv:MarkdownViewer Markdown="{Binding Markdown}" />
+                                <md:MarkdownViewer Markdown="{Binding Markdown}" />
                             </ToolTip>
                         </TextBlock.ToolTip>
                     </TextBlock>
                 </DataTemplate>
             </local:FootnoteTipExtension.TipTemplate>
         </local:FootnoteTipExtension>
-    </mdv:MarkdownViewer.Extensions>
-</mdv:MarkdownViewer>
+    </md:MarkdownViewer.Extensions>
+</md:MarkdownViewer>
 ```
 
 Пустые строки вокруг определения остаются отступами. То же самое есть готовым, с шаблоном темы:
@@ -418,7 +418,7 @@ public override BlockVm? ConvertBlock(Block block, MdConvertContext context)
 
 ```xml
 <Button Content="Open the plan"
-        Command="{x:Static mdv:MarkdownLink.ActivateCommand}"
+        Command="{x:Static md:MarkdownLink.ActivateCommand}"
         CommandParameter="{Binding Url}" />
 ```
 
@@ -439,7 +439,7 @@ public override BlockVm? ConvertBlock(Block block, MdConvertContext context)
 вокруг него разметку ссылки Markdown.
 
 У оформленного куска тоже бывает [состояние](#состояние-виджета): `CreateState` получает его `RunVm`,
-стиль `Span` читает состояние через `mdx:MdWidget.State`, а состояние с `IMdClickableState` получает
+стиль `Span` читает состояние через `md:MdWidget.State`, а состояние с `IMdClickableState` получает
 щелчок по куску, который ничего не выделил, — так раскрывается спойлер.
 
 **`ChipExtension.cs`**, для `::text::` — строчного контейнера Markdig:
@@ -479,15 +479,15 @@ public sealed class ChipExtension : MdExtension
 **`MainWindow.xaml`**:
 
 ```xml
-<mdv:MarkdownViewer Markdown="{Binding Text}">
-    <mdv:MarkdownViewer.Extensions>
-        <mdx:MdExtensionSet>
+<md:MarkdownViewer Markdown="{Binding Text}">
+    <md:MarkdownViewer.Extensions>
+        <md:MdExtensionSet>
             <local:ChipExtension />
             <local:SpoilerExtension />
-        </mdx:MdExtensionSet>
+        </md:MdExtensionSet>
         <local:MentionExtension />
-    </mdv:MarkdownViewer.Extensions>
-</mdv:MarkdownViewer>
+    </md:MarkdownViewer.Extensions>
+</md:MarkdownViewer>
 ```
 
 Свой набор наследуется от `MdExtensionSet` и заполняет `Extensions` в конструкторе — тогда он
@@ -525,29 +525,53 @@ Viewer.Extensions.Add(new ReviewSet());
 **`App.xaml`**, ресурсы приложения, после шаблонов `NoteTemplate` и `MentionTemplate`:
 
 ```xml
-<mdx:MdExtensionCollection x:Key="AppExtensions">
+<md:MdExtensionCollection x:Key="AppExtensions">
     <local:NoteExtension Template="{StaticResource NoteTemplate}" />
     <local:MentionExtension Template="{StaticResource MentionTemplate}" />
-</mdx:MdExtensionCollection>
+</md:MdExtensionCollection>
 ```
 
 **`MainWindow.xaml`**, на окне:
 
 ```xml
 <Window ...
-        mdv:MarkdownViewer.SharedExtensions="{StaticResource AppExtensions}">
+        md:MarkdownViewer.SharedExtensions="{StaticResource AppExtensions}">
 ```
 
 Или для всех вьюеров приложения — **`App.xaml`**, после коллекции:
 
 ```xml
-<Style TargetType="mdv:MarkdownViewer" BasedOn="{StaticResource {x:Type mdv:MarkdownViewer}}">
+<Style TargetType="md:MarkdownViewer">
     <Setter Property="SharedExtensions" Value="{StaticResource AppExtensions}" />
 </Style>
 ```
 
 Расширение, добавленное в общую коллекцию или убранное из неё, доходит до всех вьюеров с ней.
 Вьюеры коллекция в памяти не держит.
+
+## Когда расширение бросает исключение
+
+Исключение расширения вьюер ловит, чтобы ошибка в нём не роняла окно:
+
+- узел, на котором бросил `ConvertBlock` или `ConvertInline`, достаётся следующему расширению, а
+  потом встроенному разбору;
+- `SetupPipeline`, который бросил, не оставляет ни одного своего расширения Markdig;
+- `SelectTemplate`, который бросил, уступает шаблону темы, `CreateState` — следующему расширению;
+- виджет, у которого бросил `WriteText`, становится неделимым; в скопированной разметке виджет, у
+  которого бросил текст, пишется своим исходником.
+
+Текст, который не разобрал сам Markdig, показывается строками исходника. Каждое пойманное исключение
+приходит в `RenderFailed` вместе с расширением, чей метод или виджет его бросил.
+
+**`MainWindow.xaml.cs`**, в конструкторе после `InitializeComponent()` (`using System.Diagnostics;`):
+
+```csharp
+Viewer.RenderFailed += (_, e) => Trace.TraceError($"{e.Extension?.GetType().Name ?? "Markdig"}: {e.Exception}");
+```
+
+Событие приходит в потоке интерфейса, когда документ уже показан. `IsBackground` отмечает исключение
+фонового разбора, после которого тот же текст разобрался без ошибок в потоке интерфейса — см.
+[Живой предпросмотр](Live-Preview-ru#длинный-текст-в-фоне).
 
 ## Что полезно знать
 
@@ -556,3 +580,6 @@ Viewer.Extensions.Add(new ReviewSet());
 - Виджет может поменять высоту после загрузки — картинка, диаграмма: видимая часть документа при
   этом стоит на месте.
 - Добавление или удаление расширения заново разбирает документ и пересоздаёт его блоки.
+- Длинный текст может разбираться в фоновом потоке — см.
+  [Живой предпросмотр](Live-Preview-ru#длинный-текст-в-фоне). Расширение, которому нужен поток
+  интерфейса, перекрывает `AllowsBackgroundParse` и возвращает `false`.

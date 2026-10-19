@@ -16,6 +16,9 @@ Ctrl+C, контекстное меню и `Copy()` кладут выделен�
 
 HTML делается из этой разметки тем же конвейером Markdig, что и документ, вместе с расширениями:
 синтаксис расширения получает HTML своего расширения Markdig, а без него остаётся исходным текстом.
+HTML повторяет экран: картинка, которую не пустила `ImagePolicy`, и все картинки при
+`ImageLoader="{x:Null}"` идут своим alt-текстом; остальные картинки получают абсолютные адреса,
+разобранные от `BaseUri`, а абсолютный `BaseUri` уходит в HTML адресом его источника.
 
 **Свой код, который вставляет** (`using System.IO; using System.Text; using Beresta.Markdown.Wpf.Selection;`):
 
@@ -36,7 +39,7 @@ Ctrl+Shift+C, пункт меню «Copy as Markdown» и `CopyMarkdown()` кл�
 
 ```xml
 <Button Content="Copy as Markdown"
-        Command="{x:Static mdv:MarkdownViewer.CopyMarkdownCommand}"
+        Command="{x:Static md:MarkdownViewer.CopyMarkdownCommand}"
         CommandTarget="{Binding ElementName=Viewer}" />
 ```
 
@@ -78,7 +81,7 @@ DataObject.AddCopyingHandler(Viewer, (_, e) =>
 </Window.CommandBindings>
 
 <ScrollViewer>
-    <mdv:MarkdownViewer x:Name="Viewer" Markdown="{Binding Text}" IsCopyEnabled="False" />
+    <md:MarkdownViewer x:Name="Viewer" Markdown="{Binding Text}" IsCopyEnabled="False" />
 </ScrollViewer>
 ```
 
@@ -102,15 +105,15 @@ private void OnCopy(object sender, ExecutedRoutedEventArgs e)
 **`MainWindow.xaml`**:
 
 ```xml
-<mdv:MarkdownViewer x:Name="Viewer" Markdown="{Binding Text}">
-    <mdv:MarkdownViewer.ContextMenu>
+<md:MarkdownViewer x:Name="Viewer" Markdown="{Binding Text}">
+    <md:MarkdownViewer.ContextMenu>
         <ContextMenu>
             <MenuItem Command="Copy"
                       CommandTarget="{Binding PlacementTarget, RelativeSource={RelativeSource AncestorType=ContextMenu}}" />
             <MenuItem Header="Search the web" Click="OnSearchWeb" />
         </ContextMenu>
-    </mdv:MarkdownViewer.ContextMenu>
-</mdv:MarkdownViewer>
+    </md:MarkdownViewer.ContextMenu>
+</md:MarkdownViewer>
 ```
 
 **`MainWindow.xaml.cs`**, в классе окна (`using System.Diagnostics;`):

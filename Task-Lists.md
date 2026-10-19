@@ -14,7 +14,7 @@ viewer never changes the text.
 ## Copying and the look
 
 A task is copied as `[x]` or `[ ]` in plain text and as `- [x]` in Markdown. The picture is drawn by
-`p:MdTaskMark` with the style `Md.Task.Style`; its keys are the size `Md.Task.Size`, the color
+`md:MdTaskMark` with the style `Md.Task.Style`; its keys are the size `Md.Task.Size`, the color
 `Md.Task.Brush` — the frame of an empty box, the fill of a done one and the sign of a status — the check
 mark `Md.Task.MarkBrush` and the margin `Md.Task.Margin`. The `TaskTemplate` of a style provider replaces the
 picture — see [Styles and Templates](Styles-and-Templates).

@@ -16,6 +16,9 @@ whole is written as its source text.
 
 The HTML is made from this Markdown by the same Markdig pipeline as the document, extensions included:
 the syntax of an extension gets the HTML of its Markdig extension, and without one stays source text.
+The HTML repeats the screen: an image that `ImagePolicy` did not let through, and every image when
+`ImageLoader` is `{x:Null}`, goes as its alt text; the other images get absolute addresses, resolved
+against `BaseUri`, and an absolute `BaseUri` goes into the HTML as the address of its source.
 
 **Your code that pastes** (`using System.IO; using System.Text; using Beresta.Markdown.Wpf.Selection;`):
 
@@ -36,7 +39,7 @@ them is `MarkdownViewer.CopyMarkdownCommand`, so your own button can use it too.
 
 ```xml
 <Button Content="Copy as Markdown"
-        Command="{x:Static mdv:MarkdownViewer.CopyMarkdownCommand}"
+        Command="{x:Static md:MarkdownViewer.CopyMarkdownCommand}"
         CommandTarget="{Binding ElementName=Viewer}" />
 ```
 
@@ -79,7 +82,7 @@ when you call them.
 </Window.CommandBindings>
 
 <ScrollViewer>
-    <mdv:MarkdownViewer x:Name="Viewer" Markdown="{Binding Text}" IsCopyEnabled="False" />
+    <md:MarkdownViewer x:Name="Viewer" Markdown="{Binding Text}" IsCopyEnabled="False" />
 </ScrollViewer>
 ```
 
@@ -104,15 +107,15 @@ Your own menu is the ordinary `ContextMenu` property; its commands are pointed a
 **`MainWindow.xaml`**:
 
 ```xml
-<mdv:MarkdownViewer x:Name="Viewer" Markdown="{Binding Text}">
-    <mdv:MarkdownViewer.ContextMenu>
+<md:MarkdownViewer x:Name="Viewer" Markdown="{Binding Text}">
+    <md:MarkdownViewer.ContextMenu>
         <ContextMenu>
             <MenuItem Command="Copy"
                       CommandTarget="{Binding PlacementTarget, RelativeSource={RelativeSource AncestorType=ContextMenu}}" />
             <MenuItem Header="Search the web" Click="OnSearchWeb" />
         </ContextMenu>
-    </mdv:MarkdownViewer.ContextMenu>
-</mdv:MarkdownViewer>
+    </md:MarkdownViewer.ContextMenu>
+</md:MarkdownViewer>
 ```
 
 **`MainWindow.xaml.cs`**, in the window class (`using System.Diagnostics;`):

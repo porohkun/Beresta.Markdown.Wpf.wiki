@@ -25,7 +25,7 @@ of its properties, so you can bind them to it.
         <TextBlock Text="{Binding Count, StringFormat='{}{0} found'}" />
     </StackPanel>
     <ScrollViewer>
-        <mdv:MarkdownViewer x:Name="Viewer" Markdown="{Binding Text}" Margin="24,16" />
+        <md:MarkdownViewer x:Name="Viewer" Markdown="{Binding Text}" Margin="24,16" />
     </ScrollViewer>
 </DockPanel>
 ```
@@ -78,17 +78,17 @@ matches in every created viewer inside — without a current match and without s
 go to, your application decides by its own data. `MdFeedSearch.MatchCase` and `MdFeedSearch.WholeWord`
 are set the same way.
 
-**`MainWindow.xaml`** (`xmlns:search="clr-namespace:Beresta.Markdown.Wpf.Search;assembly=Beresta.Markdown.Wpf"`):
+**`MainWindow.xaml`** (`xmlns:md="https://github.com/porohkun/Beresta.Markdown.Wpf"`):
 
 ```xml
 <DockPanel>
     <TextBox x:Name="SearchBox" DockPanel.Dock="Top" />
     <ListBox ItemsSource="{Binding Messages}"
-             search:MdFeedSearch.Query="{Binding Text, ElementName=SearchBox}"
+             md:MdFeedSearch.Query="{Binding Text, ElementName=SearchBox}"
              VirtualizingPanel.ScrollUnit="Pixel">
         <ListBox.ItemTemplate>
             <DataTemplate>
-                <mdv:MarkdownViewer Markdown="{Binding Text}" />
+                <md:MarkdownViewer Markdown="{Binding Text}" />
             </DataTemplate>
         </ListBox.ItemTemplate>
     </ListBox>

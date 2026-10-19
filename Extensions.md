@@ -84,8 +84,8 @@ public sealed class NoteExtension : MdExtension
 **`MainWindow.xaml`**, the viewer:
 
 ```xml
-<mdv:MarkdownViewer Markdown="{Binding Text}">
-    <mdv:MarkdownViewer.Extensions>
+<md:MarkdownViewer Markdown="{Binding Text}">
+    <md:MarkdownViewer.Extensions>
         <local:NoteExtension>
             <local:NoteExtension.Template>
                 <DataTemplate>
@@ -93,17 +93,17 @@ public sealed class NoteExtension : MdExtension
                             BorderBrush="#326CF3" Background="#F0F4FD">
                         <StackPanel>
                             <TextBlock Text="{Binding Title}" FontWeight="SemiBold" Margin="0,0,0,4" />
-                            <p:MdBlocksPresenter Blocks="{Binding Blocks}" />
+                            <md:MdBlocksPresenter Blocks="{Binding Blocks}" />
                         </StackPanel>
                     </Border>
                 </DataTemplate>
             </local:NoteExtension.Template>
         </local:NoteExtension>
-    </mdv:MarkdownViewer.Extensions>
-</mdv:MarkdownViewer>
+    </md:MarkdownViewer.Extensions>
+</md:MarkdownViewer>
 ```
 
-`p:MdBlocksPresenter` draws the nested blocks with the same templates and virtualization as the
+`md:MdBlocksPresenter` draws the nested blocks with the same templates and virtualization as the
 document. A container that no extension takes is drawn as its content.
 
 ## An inline widget with its own syntax
@@ -200,7 +200,7 @@ public sealed class MentionExtension : MdExtension
 }
 ```
 
-**`MainWindow.xaml`**, inside `<mdv:MarkdownViewer.Extensions>`:
+**`MainWindow.xaml`**, inside `<md:MarkdownViewer.Extensions>`:
 
 ```xml
 <local:MentionExtension>
@@ -237,7 +237,7 @@ A widget's control is short-lived: it disappears when its block scrolls out of v
 re-created by a new text. State that must survive — collapsed or not, a selected tab — goes into an
 object created by `CreateState`. The viewer keeps it by the identity of the model while the model
 lives in the document, and the template reads it through the inherited attached property
-`mdx:MdWidget.State`.
+`md:MdWidget.State`.
 
 **`NoteState.cs`**:
 
@@ -276,9 +276,9 @@ the window resources:
     <StackPanel Margin="0,4,0,8">
         <ToggleButton Content="{Binding Title}"
                       HorizontalAlignment="Left"
-                      IsChecked="{Binding (mdx:MdWidget.State).IsExpanded, RelativeSource={RelativeSource Self}}" />
-        <p:MdBlocksPresenter Blocks="{Binding Blocks}"
-                             Visibility="{Binding (mdx:MdWidget.State).IsExpanded, RelativeSource={RelativeSource Self}, Converter={StaticResource BooleanToVisibility}}" />
+                      IsChecked="{Binding (md:MdWidget.State).IsExpanded, RelativeSource={RelativeSource Self}}" />
+        <md:MdBlocksPresenter Blocks="{Binding Blocks}"
+                             Visibility="{Binding (md:MdWidget.State).IsExpanded, RelativeSource={RelativeSource Self}, Converter={StaticResource BooleanToVisibility}}" />
     </StackPanel>
 </DataTemplate>
 ```
@@ -376,23 +376,23 @@ public sealed class FootnoteTipExtension : MdExtension
 **`MainWindow.xaml`**, the viewer; the tooltip shows the footnote with one more viewer:
 
 ```xml
-<mdv:MarkdownViewer Markdown="{Binding Text}">
-    <mdv:MarkdownViewer.Extensions>
+<md:MarkdownViewer Markdown="{Binding Text}">
+    <md:MarkdownViewer.Extensions>
         <local:FootnoteTipExtension>
             <local:FootnoteTipExtension.TipTemplate>
                 <DataTemplate>
                     <TextBlock Text="{Binding Order, StringFormat='[{0}]'}" Foreground="#326CF3" Cursor="Help">
                         <TextBlock.ToolTip>
                             <ToolTip MaxWidth="400">
-                                <mdv:MarkdownViewer Markdown="{Binding Markdown}" />
+                                <md:MarkdownViewer Markdown="{Binding Markdown}" />
                             </ToolTip>
                         </TextBlock.ToolTip>
                     </TextBlock>
                 </DataTemplate>
             </local:FootnoteTipExtension.TipTemplate>
         </local:FootnoteTipExtension>
-    </mdv:MarkdownViewer.Extensions>
-</mdv:MarkdownViewer>
+    </md:MarkdownViewer.Extensions>
+</md:MarkdownViewer>
 ```
 
 The blank lines around a definition stay as space. The same comes ready-made with a template of the
@@ -421,7 +421,7 @@ link opener — see [Application Links](Application-Links). In a template, use t
 
 ```xml
 <Button Content="Open the plan"
-        Command="{x:Static mdv:MarkdownLink.ActivateCommand}"
+        Command="{x:Static md:MarkdownLink.ActivateCommand}"
         CommandParameter="{Binding Url}" />
 ```
 
@@ -443,7 +443,7 @@ writes the link of the piece itself, as `[[Page]]` does, `ReplacesLink = true` k
 syntax off it.
 
 A piece of styled text has a [state](#widget-state) too: `CreateState` gets its `RunVm`, the `Span`
-style reads the state through `mdx:MdWidget.State`, and a state that implements `IMdClickableState`
+style reads the state through `md:MdWidget.State`, and a state that implements `IMdClickableState`
 gets a click on the piece that selected nothing — that is how a spoiler opens.
 
 **`ChipExtension.cs`**, for `::text::`, Markdig's inline custom container:
@@ -483,15 +483,15 @@ connecting.
 **`MainWindow.xaml`**:
 
 ```xml
-<mdv:MarkdownViewer Markdown="{Binding Text}">
-    <mdv:MarkdownViewer.Extensions>
-        <mdx:MdExtensionSet>
+<md:MarkdownViewer Markdown="{Binding Text}">
+    <md:MarkdownViewer.Extensions>
+        <md:MdExtensionSet>
             <local:ChipExtension />
             <local:SpoilerExtension />
-        </mdx:MdExtensionSet>
+        </md:MdExtensionSet>
         <local:MentionExtension />
-    </mdv:MarkdownViewer.Extensions>
-</mdv:MarkdownViewer>
+    </md:MarkdownViewer.Extensions>
+</md:MarkdownViewer>
 ```
 
 A set of your own derives from `MdExtensionSet` and fills `Extensions` in its constructor; then it is
@@ -529,29 +529,55 @@ shared ones.
 **`App.xaml`**, the application resources, after the templates `NoteTemplate` and `MentionTemplate`:
 
 ```xml
-<mdx:MdExtensionCollection x:Key="AppExtensions">
+<md:MdExtensionCollection x:Key="AppExtensions">
     <local:NoteExtension Template="{StaticResource NoteTemplate}" />
     <local:MentionExtension Template="{StaticResource MentionTemplate}" />
-</mdx:MdExtensionCollection>
+</md:MdExtensionCollection>
 ```
 
 **`MainWindow.xaml`**, on the window:
 
 ```xml
 <Window ...
-        mdv:MarkdownViewer.SharedExtensions="{StaticResource AppExtensions}">
+        md:MarkdownViewer.SharedExtensions="{StaticResource AppExtensions}">
 ```
 
 Or for every viewer of the application — **`App.xaml`**, after the collection:
 
 ```xml
-<Style TargetType="mdv:MarkdownViewer" BasedOn="{StaticResource {x:Type mdv:MarkdownViewer}}">
+<Style TargetType="md:MarkdownViewer">
     <Setter Property="SharedExtensions" Value="{StaticResource AppExtensions}" />
 </Style>
 ```
 
 An extension added to the shared collection or removed from it reaches every viewer that uses it. The
 collection does not keep viewers in memory.
+
+## When an extension throws
+
+The viewer catches an exception of an extension, so that a mistake in it does not bring the window
+down:
+
+- a node whose `ConvertBlock` or `ConvertInline` threw goes to the next extension and then to the
+  built-in parsing;
+- a `SetupPipeline` that threw leaves none of its Markdig extensions behind;
+- a `SelectTemplate` that threw gives way to the template of the theme, a `CreateState` — to the next
+  extension;
+- a widget whose `WriteText` threw becomes indivisible; in copied Markdown a widget whose text threw is
+  written as its source.
+
+A text Markdig itself fails to parse is shown as its source lines. Every caught exception comes to
+`RenderFailed` together with the extension whose method or widget threw it.
+
+**`MainWindow.xaml.cs`**, in the constructor after `InitializeComponent()` (`using System.Diagnostics;`):
+
+```csharp
+Viewer.RenderFailed += (_, e) => Trace.TraceError($"{e.Extension?.GetType().Name ?? "Markdig"}: {e.Exception}");
+```
+
+The event comes on the interface thread once the document is shown. `IsBackground` marks an exception of
+a background parse after which the same text parsed without errors on the interface thread — see
+[Live Preview](Live-Preview#long-text-in-the-background).
 
 ## Good to know
 
@@ -560,3 +586,6 @@ collection does not keep viewers in memory.
 - A widget may change its height after it loads — an image, a diagram: the visible part of the
   document stays in place.
 - Adding or removing an extension parses the document again and re-creates its blocks.
+- A long text may be parsed on a background thread — see
+  [Live Preview](Live-Preview#long-text-in-the-background). An extension that must run on the interface
+  thread overrides `AllowsBackgroundParse` to return `false`.

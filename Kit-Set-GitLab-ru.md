@@ -8,19 +8,19 @@
 
 ## Подключение
 
-**`MainWindow.xaml`** (`xmlns:kit="clr-namespace:Beresta.Markdown.Wpf.Kit;assembly=Beresta.Markdown.Wpf"` и
+**`MainWindow.xaml`** (`xmlns:md="https://github.com/porohkun/Beresta.Markdown.Wpf"` и
 `xmlns:sys="clr-namespace:System;assembly=System.Runtime"` на корневом элементе):
 
 ```xml
-<mdv:MarkdownViewer Markdown="{Binding Text}">
-    <mdv:MarkdownViewer.Extensions>
-        <kit:GitLabSet>
-            <kit:GitLabSet.IssueTemplates>
+<md:MarkdownViewer Markdown="{Binding Text}">
+    <md:MarkdownViewer.Extensions>
+        <md:GitLabSet>
+            <md:GitLabSet.IssueTemplates>
                 <sys:String x:Key="#">https://gitlab.com/group/project/-/issues/{0}</sys:String>
-            </kit:GitLabSet.IssueTemplates>
-        </kit:GitLabSet>
-    </mdv:MarkdownViewer.Extensions>
-</mdv:MarkdownViewer>
+            </md:GitLabSet.IssueTemplates>
+        </md:GitLabSet>
+    </md:MarkdownViewer.Extensions>
+</md:MarkdownViewer>
 ```
 
 Без шаблона `#123` остаётся текстом.

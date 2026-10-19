@@ -76,8 +76,10 @@ cleared.
 
 A position of the text map is valid only in its own map, and every new `Markdown` builds a new one.
 `TextMap.Track(range)` remembers a piece so that `TextMap.Find(tracked)` finds it in the map of any later
-text — by the blocks its ends stand in and by the text around them. If the block is gone, the piece is
-lost: `null`; if only its text is deleted, an empty piece stays in its place.
+text — by the blocks its ends stand in and by the text around them. If the block is gone or its text is
+rewritten so that neither end finds its words, the piece is lost: `null`. If only one end finds its
+place or the text of the piece is deleted, an empty piece stays there. The selection of the viewer is
+cleared in both cases.
 
 **`MainWindow.xaml.cs`**, in the window class (`using Beresta.Markdown.Wpf.Selection;`):
 
@@ -105,10 +107,11 @@ this way by itself.
 ## Turning selection off
 
 `IsSelectionEnabled="False"` clears the selection, and neither the mouse, nor Ctrl+A, nor `Select`
-selects anything until it is back.
+selects anything until it is back. Ctrl+A then goes to the application: a command binding of
+`ApplicationCommands.SelectAll` on a window or a panel around the viewer gets it.
 
 ```xml
-<mdv:MarkdownViewer Markdown="{Binding Text}" IsSelectionEnabled="False" />
+<md:MarkdownViewer Markdown="{Binding Text}" IsSelectionEnabled="False" />
 ```
 
 The selection color is the theme key `Md.Selection.Brush` or the `SelectionBrush` property of a
@@ -126,7 +129,7 @@ same in the coordinates of an element of yours — see [Coordinates](Coordinates
 ```xml
 <ScrollViewer>
     <Grid Margin="24,16">
-        <mdv:MarkdownViewer x:Name="Viewer"
+        <md:MarkdownViewer x:Name="Viewer"
                             Markdown="{Binding Text}"
                             SelectionChanged="OnSelectionMoved"
                             ViewportChanged="OnSelectionMoved" />

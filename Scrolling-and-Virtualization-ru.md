@@ -13,7 +13,7 @@
 
 ```xml
 <ScrollViewer>
-    <mdv:MarkdownViewer Markdown="{Binding Text}" Margin="24,16" />
+    <md:MarkdownViewer Markdown="{Binding Text}" Margin="24,16" />
 </ScrollViewer>
 ```
 
@@ -28,7 +28,7 @@
 <ScrollViewer>
     <StackPanel Margin="24,16">
         <TextBlock Text="{Binding Title}" FontSize="24" />
-        <mdv:MarkdownViewer Markdown="{Binding Body}" />
+        <md:MarkdownViewer Markdown="{Binding Body}" />
         <Button Content="Reply" HorizontalAlignment="Left" />
     </StackPanel>
 </ScrollViewer>
@@ -60,7 +60,7 @@
     </ItemsControl.ItemsPanel>
     <ItemsControl.ItemTemplate>
         <DataTemplate>
-            <mdv:MarkdownViewer Markdown="{Binding Text}" Margin="8" />
+            <md:MarkdownViewer DocumentKey="{Binding Id}" Markdown="{Binding Text}" Margin="8" />
         </DataTemplate>
     </ItemsControl.ItemTemplate>
 </ItemsControl>
@@ -68,6 +68,10 @@
 
 `VirtualizingPanel.ScrollUnit="Pixel"` оставь: прокрутка к строке исходника, куску текста или якорю
 двигает прокрутку в пикселях.
+
+Дай каждому сообщению свой `DocumentKey`. С `VirtualizingPanel.VirtualizationMode="Recycling"` список
+отдаёт вьюер ушедшего из вида сообщения другому сообщению, и без ключа выделение и состояние виджетов
+старого сообщения перешли бы в новое — см. [Живой предпросмотр](Live-Preview-ru#другой-документ).
 
 ## Прилипание к краю
 
@@ -82,11 +86,11 @@
 показать кнопку «к новым».
 
 **Окно или пользовательский контрол**
-(`xmlns:b="clr-namespace:Beresta.Markdown.Wpf.Behaviors;assembly=Beresta.Markdown.Wpf"` на корневом элементе):
+(`xmlns:md="https://github.com/porohkun/Beresta.Markdown.Wpf"` на корневом элементе):
 
 ```xml
-<ScrollViewer b:StickyScroll.Edge="Bottom" b:StickyScroll.CanUnstick="True">
-    <mdv:MarkdownViewer Markdown="{Binding Text}" Margin="24,16" />
+<ScrollViewer md:StickyScroll.Edge="Bottom" md:StickyScroll.CanUnstick="True">
+    <md:MarkdownViewer Markdown="{Binding Text}" Margin="24,16" />
 </ScrollViewer>
 ```
 
@@ -108,7 +112,7 @@
 ```xml
 <ScrollViewer HorizontalScrollBarVisibility="Auto"
               VerticalScrollBarVisibility="Disabled"
-              b:NestedScroll.PassWheelToParent="True">
+              md:NestedScroll.PassWheelToParent="True">
     <TextBlock Text="{Binding Wide}" />
 </ScrollViewer>
 ```

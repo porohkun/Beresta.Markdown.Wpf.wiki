@@ -76,8 +76,10 @@ private void SelectFirst(string word)
 
 Позиция текстовой карты верна только в своей карте, а каждый новый `Markdown` строит новую.
 `TextMap.Track(range)` запоминает кусок так, что `TextMap.Find(tracked)` находит его в карте любого
-следующего текста — по блокам, где стоят его концы, и тексту вокруг них. Блок исчез — кусок пропал:
-`null`; удалён только его текст — на его месте остаётся пустой кусок.
+следующего текста — по блокам, где стоят его концы, и тексту вокруг них. Блок исчез или его текст
+переписан так, что ни один конец не нашёл своих слов, — кусок пропал: `null`. Своё место нашёл только
+один конец или удалён текст куска — там остаётся пустой кусок. Выделение вьюера в обоих случаях
+снимается.
 
 **`MainWindow.xaml.cs`**, в классе окна (`using Beresta.Markdown.Wpf.Selection;`):
 
@@ -104,10 +106,11 @@ private void ShowNewText(string text)
 ## Выключить выделение
 
 `IsSelectionEnabled="False"` снимает выделение, и ни мышь, ни Ctrl+A, ни `Select` ничего не
-выделяют, пока его не вернут.
+выделяют, пока его не вернут. Ctrl+A тогда уходит приложению: его получает привязка команды
+`ApplicationCommands.SelectAll` на окне или панели вокруг вьюера.
 
 ```xml
-<mdv:MarkdownViewer Markdown="{Binding Text}" IsSelectionEnabled="False" />
+<md:MarkdownViewer Markdown="{Binding Text}" IsSelectionEnabled="False" />
 ```
 
 Цвет выделения — ключ темы `Md.Selection.Brush` или свойство вьюера `SelectionBrush`. Кисть рисуется
@@ -125,7 +128,7 @@ private void ShowNewText(string text)
 ```xml
 <ScrollViewer>
     <Grid Margin="24,16">
-        <mdv:MarkdownViewer x:Name="Viewer"
+        <md:MarkdownViewer x:Name="Viewer"
                             Markdown="{Binding Text}"
                             SelectionChanged="OnSelectionMoved"
                             ViewportChanged="OnSelectionMoved" />

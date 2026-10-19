@@ -9,6 +9,7 @@ default and how to change it; the details and examples are on the linked pages. 
 | What | By default | How to change it |
 |---|---|---|
 | `Markdown` | empty | the text of the document; a new value is applied as edits — [Live Preview](Live-Preview) |
+| `JoinSoftLineBreaks` — inherited | `False`: every source line starts a new line on the screen | `True` joins the lines of a paragraph with a space, as GitHub does — [How It Renders](How-It-Renders#the-document-keeps-the-shape-of-the-source) |
 | `BackgroundParseThreshold` | `0`: every text is parsed on the interface thread | the length from which a text is parsed in the background — [Live Preview](Live-Preview#long-text-in-the-background) |
 | `DocumentKey` | none | a new key — the text is another document: the selection and widget states do not move into it — [Live Preview](Live-Preview#another-document) |
 | `MdMarkdownStream` | — | a text that comes in chunks: from any thread, to the viewer in batches — [Live Preview](Live-Preview#a-streamed-answer) |
@@ -17,6 +18,7 @@ default and how to change it; the details and examples are on the linked pages. 
 | `PipelineSetup` | none | setup of a fresh Markdig builder instead of `MarkdownPipeline`: its settings work next to extensions — [Supported Markdown](Supported-Markdown#turning-elements-on-and-off) |
 | `Extensions` | empty | your extensions, ready-made ones and sets; asked before the shared ones — [Extensions](Extensions), [Sets](Kit-Sets) |
 | `SharedExtensions` — inherited | none | one collection for many viewers: on a window, a panel or in a style — [Extensions](Extensions#shared-extensions-for-many-viewers) |
+| `RenderFailed` — event | — | Markdig or an extension threw, and the viewer showed what it could: the exception and the extension — [Extensions](Extensions#when-an-extension-throws) |
 | `BaseUri` | none: relative image addresses are not resolved | the address of the document — [Images](Images#where-images-come-from) |
 | `FrontMatter` | read only | the text of front matter, unparsed — [How It Renders](How-It-Renders#front-matter-is-not-drawn) |
 | `TextMap` | read only | the text of the document, its headings and anchors — [Selection](Selection#positions-the-text-map) |
@@ -37,6 +39,8 @@ default and how to change it; the details and examples are on the linked pages. 
 |---|---|---|
 | `ImageLoader` | `MdImageLoader`: `http`, `https`, files, `pack://`, `data:` | your `IMdImageLoader`; `{x:Null}` — alt texts instead of images — [Images](Images#your-own-loader) |
 | `ImagePolicy` — inherited | `MdImagePolicy.Default`: everything but files on other computers | `Offline`, `Untrusted` or your own: which schemes and hosts load — [Untrusted Text](Untrusted-Text) |
+| `MdImageLoader.MaxDownloadBytes` | 20 MB | the largest image the default loader reads — [Images](Images#where-images-come-from) |
+| `MdImageCache.Budget`, `.Clear()`, `.Invalidate(address)` | 128 MB, the long unused images leave first | the memory for loaded images; dropping images so that they load again — [Images](Images#the-cache) |
 
 ## Selection and copying
 
@@ -102,6 +106,7 @@ default and how to change it; the details and examples are on the linked pages. 
 | `MdExtensionSet` | several extensions as one — [Extensions](Extensions#extension-sets) |
 | `IMdTextSource`, `IMdCopyText`, `IMdMarkdownText` | how a widget is selected and copied — [Extensions](Extensions#text-of-a-widget) |
 | `CreateState`, `MdWidget.State`, `IMdClickableState` | state of a widget that outlives its control — [Extensions](Extensions#widget-state) |
+| `AllowsBackgroundParse`, `IMdBackgroundSafe` | whether an extension, a resolver or a handler may be called from a background thread — [Live Preview](Live-Preview#long-text-in-the-background) |
 
 ## Ready-made extensions
 

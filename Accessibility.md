@@ -7,10 +7,11 @@ structure you see.
 
 | On the screen | For UI Automation |
 |---|---|
-| the viewer | a `Document` |
-| a paragraph, a table cell | `Text` with the paragraph's text |
+| the viewer | a `Document` whose children are all its blocks, in view or not |
+| a paragraph | `Text` with the paragraph's text |
 | a heading | `Text` with a heading level from 1 to 6: readers can jump between headings |
 | a list, a definition list, a quote, a footnote | a `List` or a `Group` of the created content |
+| a table | a `Table` with rows and columns: the cells of the header row are the column headers, a cell is named by its text |
 | a callout, a collapsible block | a `Group` named by its title; a collapsible one can be expanded and collapsed |
 | a link | a `Hyperlink` that can be invoked |
 | a footnote reference and `↩` | a `Hyperlink` named by the footnote number or `↩`; invoking it scrolls like a click |
@@ -24,7 +25,7 @@ document.
 **A window or a user control**:
 
 ```xml
-<mdv:MarkdownViewer Markdown="{Binding Text}" AutomationProperties.Name="Release notes" />
+<md:MarkdownViewer Markdown="{Binding Text}" AutomationProperties.Name="Release notes" />
 ```
 
 Interface strings — the button name, the menu captions — are English by default; translate them with
@@ -37,10 +38,10 @@ The viewer takes focus on a click and handles Ctrl+A, Ctrl+C and Ctrl+Shift+C. T
 links of the created blocks, Enter opens the focused link. The context menu opens with the Menu key or
 Shift+F10. Selecting text with the arrow keys is not supported.
 
-## Limitation: only created blocks are visible
+## Blocks out of view
 
 The viewer creates controls only for visible blocks — see
-[Scrolling and Virtualization](Scrolling-and-Virtualization). UI Automation sees the same created
-blocks: the text of blocks out of view is not in the automation tree until they are scrolled into
-view, so «read all» stops at the end of the created part. A short text placed without a scrolling
-container around it creates all its blocks and is visible to UI Automation in full.
+[Scrolling and Virtualization](Scrolling-and-Virtualization). UI Automation still gets every block:
+a block out of view is a node named by its text, so «read all» reaches the end of the document. Such
+a node supports `VirtualizedItem`: when a screen reader realizes it, the viewer scrolls to the block,
+and the node gets the links, images and task boxes of the block.

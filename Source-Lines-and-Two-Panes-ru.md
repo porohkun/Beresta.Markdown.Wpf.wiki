@@ -46,7 +46,7 @@
              TextChanged="OnEditorChanged" />
 
     <ScrollViewer Grid.Column="1">
-        <mdv:MarkdownViewer x:Name="Viewer" Margin="24,16" />
+        <md:MarkdownViewer x:Name="Viewer" Margin="24,16" />
     </ScrollViewer>
 </Grid>
 ```
@@ -101,10 +101,10 @@ private void OnEditorChanged(object sender, TextChangedEventArgs e) => Viewer.Ma
         <ColumnDefinition />
     </Grid.ColumnDefinitions>
     <ScrollViewer>
-        <mdv:MarkdownViewer x:Name="LeftViewer" Markdown="{Binding Old}" Margin="24,16" />
+        <md:MarkdownViewer x:Name="LeftViewer" Markdown="{Binding Old}" Margin="24,16" />
     </ScrollViewer>
     <ScrollViewer Grid.Column="1">
-        <mdv:MarkdownViewer x:Name="RightViewer" Markdown="{Binding New}" Margin="24,16" />
+        <md:MarkdownViewer x:Name="RightViewer" Markdown="{Binding New}" Margin="24,16" />
     </ScrollViewer>
 </Grid>
 ```
@@ -187,8 +187,8 @@ private static void MarkChanges(MarkdownViewer viewer, int lineCount, IEnumerabl
             <ColumnDefinition />
             <ColumnDefinition />
         </Grid.ColumnDefinitions>
-        <mdv:MarkdownViewer x:Name="LeftViewer" Markdown="{Binding Old}" Margin="24,16" />
-        <mdv:MarkdownViewer x:Name="RightViewer" Grid.Column="1" Markdown="{Binding New}" Margin="24,16" />
+        <md:MarkdownViewer x:Name="LeftViewer" Markdown="{Binding Old}" Margin="24,16" />
+        <md:MarkdownViewer x:Name="RightViewer" Grid.Column="1" Markdown="{Binding New}" Margin="24,16" />
     </Grid>
 </ScrollViewer>
 ```
@@ -220,7 +220,9 @@ private void OnUnloaded(object sender, RoutedEventArgs e)
 режутся. Если с этой строки ничего не начинается — подчёркивание `===`
 заголовка, разделитель таблицы, — место встаёт на ближайшую границу блока. Пустое место — не текст: не
 выделяется, не копируется, своего номера на полях у него нет. Вид — ключ темы `Md.Gap.Brush`, по
-умолчанию штриховка. Место внутри блока, которого ещё нет на экране, входит в оценку его высоты.
+умолчанию штриховка. Место внутри блока, которого ещё нет на экране, входит в оценку его высоты. С
+[`JoinSoftLineBreaks`](How-It-Renders-ru#документ-сохраняет-форму-исходника) место у строки внутри абзаца
+встаёт на границу абзаца.
 
 **`MainWindow.xaml.cs`** (`using Beresta.Markdown.Wpf.Scrolling;`):
 

@@ -2,7 +2,7 @@
 
 Ready-made extensions for the look and the review of text: chips, color codes, CriticMarkup, hidden
 comments, spoilers, task statuses and footnotes as tooltips. Off by default, connected one line each
-(`xmlns:kit="clr-namespace:Beresta.Markdown.Wpf.Kit;assembly=Beresta.Markdown.Wpf"`), like the
+(`xmlns:md="https://github.com/porohkun/Beresta.Markdown.Wpf"`), like the
 [callouts](Kit-Callouts#connecting).
 
 ![Chips, a color code, review marks, a spoiler and task statuses](images/kit-text.png)
@@ -10,17 +10,17 @@ comments, spoilers, task statuses and footnotes as tooltips. Off by default, con
 **`MainWindow.xaml`**:
 
 ```xml
-<mdv:MarkdownViewer Markdown="{Binding Text}">
-    <mdv:MarkdownViewer.Extensions>
-        <kit:Chips />
-        <kit:ColorChips />
-        <kit:CriticMarkup />
-        <kit:Comments />
-        <kit:Spoilers />
-        <kit:TaskStatuses />
-        <kit:FootnoteTips />
-    </mdv:MarkdownViewer.Extensions>
-</mdv:MarkdownViewer>
+<md:MarkdownViewer Markdown="{Binding Text}">
+    <md:MarkdownViewer.Extensions>
+        <md:Chips />
+        <md:ColorChips />
+        <md:CriticMarkup />
+        <md:Comments />
+        <md:Spoilers />
+        <md:TaskStatuses />
+        <md:FootnoteTips />
+    </md:MarkdownViewer.Extensions>
+</md:MarkdownViewer>
 ```
 
 ## Chips
@@ -92,11 +92,11 @@ where it is written.
 
 | Key | What it is |
 |---|---|
-| `Md.Chip.Style`, `Md.Chip.Info.Style`, `Md.Chip.Success.Style`, `Md.Chip.Warning.Style`, `Md.Chip.Danger.Style` | `Span` styles of chips |
-| `Md.ColorCode.Template` | the template of a color code; `Md.ColorCode.SwatchSize`, `.SwatchMargin`, `.SwatchBorder` |
+| `Md.Chip.Style`, `Md.Chip.Info.Style`, `Md.Chip.Success.Style`, `Md.Chip.Warning.Style`, `Md.Chip.Danger.Style` | `Span` styles of chips: the background `Md.Chip.Background`, an `info` chip with the background of a mention `Md.Mention.Background`, `success`, `warning` and `danger` with `Md.Chip.Success.Background`, `.Warning.Background`, `.Danger.Background`; the text in the color of the callout of the same kind `Md.Callout.<Kind>.Brush` |
+| `Md.ColorCode.Template` | the template of a color code; `Md.ColorCode.SwatchSize`, `.SwatchMargin`, `.SwatchBorder`, `.SwatchBorderThickness` |
 | `Md.Critic.Insertion.Style`, `Md.Critic.Deletion.Style`, `Md.Critic.Highlight.Style` | `Span` styles of review marks: an insertion and a deletion in the colors of added and removed [marks](Search-Highlighting#layers-of-marks) `Md.Mark.Added.LineBrush` and `Md.Mark.Removed.LineBrush`, a highlight with the background of a marker `Md.Marked.Background` |
-| `Md.Critic.Comment.Template` | the comment icon `Md.Critic.CommentIcon` in the color of comment marks `Md.Mark.Comment.LineBrush` |
-| `Md.Spoiler.Style` | `Span` style of a spoiler; `Md.Spoiler.Cover`, `Md.Spoiler.RevealedBackground` |
+| `Md.Critic.Comment.Template` | the comment icon `Md.Critic.CommentIcon` like a comment mark: the color `Md.Mark.Comment.LineBrush`, the size `Md.Mark.IconSize`; `Md.Critic.CommentPadding` |
+| `Md.Spoiler.Style` | `Span` style of a spoiler; `Md.Spoiler.Cover`, a revealed spoiler — with the background of a chip `Md.Chip.Background` |
 | `Md.TaskStatus.Template` | a task with a status; the signs `Md.TaskStatus.InProgress.Icon`, `.Cancelled.Icon`, `.Forwarded.Icon`, `.Question.Icon`, `.Important.Icon` in a 16 by 16 box |
 | `Md.FootnoteTip.Template` | a footnote reference with a tooltip; `Md.FootnoteTip.MaxWidth` |
 

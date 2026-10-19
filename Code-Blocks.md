@@ -21,9 +21,9 @@ once on a window or a list of viewers.
 **A window or a user control**:
 
 ```xml
-<mdv:MarkdownViewer Markdown="{Binding Text}" ShowCodeCopyButton="False" />
+<md:MarkdownViewer Markdown="{Binding Text}" ShowCodeCopyButton="False" />
 
-<ItemsControl ItemsSource="{Binding Messages}" mdv:MarkdownViewer.ShowCodeCopyButton="False" />
+<ItemsControl ItemsSource="{Binding Messages}" md:MarkdownViewer.ShowCodeCopyButton="False" />
 ```
 
 The tooltip and the name for screen readers is the theme key `Md.CodeBlock.CopyToolTip`; the icons are
@@ -38,7 +38,7 @@ copied.
 **A window or a user control**:
 
 ```xml
-<mdv:MarkdownViewer Markdown="{Binding Text}" ShowCodeLineNumbers="True" />
+<md:MarkdownViewer Markdown="{Binding Text}" ShowCodeLineNumbers="True" />
 ```
 
 Numbers of the source lines of the whole document are a separate feature — see
@@ -56,4 +56,4 @@ The viewer does not highlight syntax by itself. The language of a block is in `C
 you can add highlighting yourself: replace `CodeBlockTemplate` with a template around your highlighting control, or turn
 blocks of one language into a widget of yours with an extension — see
 [Extensions](Extensions#overriding-built-in-syntax). A block whose code is drawn without
-`p:MdTextBlock` is selected as a whole.
+`md:MdTextBlock` is selected as a whole.

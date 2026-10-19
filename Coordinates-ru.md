@@ -48,7 +48,7 @@
             <ColumnDefinition />
         </Grid.ColumnDefinitions>
         <Canvas x:Name="Marks" />
-        <mdv:MarkdownViewer x:Name="Viewer"
+        <md:MarkdownViewer x:Name="Viewer"
                             Grid.Column="1"
                             Markdown="{Binding Text}"
                             ViewportChanged="OnViewportChanged" />
