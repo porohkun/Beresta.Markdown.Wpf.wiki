@@ -39,6 +39,8 @@ default and how to change it; the details and examples are on the linked pages. 
 |---|---|---|
 | `ImageLoader` | `MdImageLoader`: `http`, `https`, files, `pack://`, `data:` | your `IMdImageLoader`; `{x:Null}` — alt texts instead of images — [Images](Images#your-own-loader) |
 | `ImagePolicy` — inherited | `MdImagePolicy.Default`: everything but files on other computers | `Offline`, `Untrusted` or your own: which schemes and hosts load — [Untrusted Text](Untrusted-Text) |
+| `MdImageLoader.MaxDownloadBytes` | 20 MB | the largest image the default loader reads — [Images](Images#where-images-come-from) |
+| `MdImageCache.Budget`, `.Clear()`, `.Invalidate(address)` | 128 MB, the long unused images leave first | the memory for loaded images; dropping images so that they load again — [Images](Images#the-cache) |
 
 ## Selection and copying
 

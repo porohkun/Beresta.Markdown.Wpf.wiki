@@ -39,6 +39,8 @@
 |---|---|---|
 | `ImageLoader` | `MdImageLoader`: `http`, `https`, файлы, `pack://`, `data:` | свой `IMdImageLoader`; `{x:Null}` — alt вместо картинок — [Картинки](Images-ru#свой-загрузчик) |
 | `ImagePolicy` — наследуется | `MdImagePolicy.Default`: всё, кроме файлов на других компьютерах | `Offline`, `Untrusted` или своя: какие схемы и хосты грузятся — [Чужой текст](Untrusted-Text-ru) |
+| `MdImageLoader.MaxDownloadBytes` | 20 МБ | самая большая картинка, которую читает стандартный загрузчик, — [Картинки](Images-ru#откуда-берутся-картинки) |
+| `MdImageCache.Budget`, `.Clear()`, `.Invalidate(address)` | 128 МБ, давно не нужные картинки уходят первыми | память под загруженные картинки; сброс картинок, чтобы они загрузились заново, — [Картинки](Images-ru#кэш) |
 
 ## Выделение и копирование
 
