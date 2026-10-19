@@ -34,6 +34,9 @@ content — a `:::name` container — or as its source text: a formula `$x^2$`, 
 not know. Only four things are not drawn: link reference definitions `[id]: address`, abbreviation
 definitions `*[HTML]: …`, HTML comments and front matter.
 
+Nesting has a limit. Quotes, lists, `<div>` and other containers unfold 32 levels deep, emphasis and
+links — 64 levels; anything deeper is shown as its source text.
+
 ## HTML from READMEs
 
 READMEs use a little HTML for what Markdown cannot do: a centered logo, a row of badges, a collapsible

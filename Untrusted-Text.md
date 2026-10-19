@@ -55,3 +55,5 @@ network share.
   [How It Renders](How-It-Renders#html-from-readmes). An `<img>` is an image like any other and obeys
   `ImagePolicy`. To show every tag as text, turn HTML off with `DisableHtml()` in `PipelineSetup` — see
   [Supported Markdown](Supported-Markdown#turning-elements-on-and-off).
+- **Deep nesting** does not overflow the stack: quotes, lists and emphasis nested deeper than the limit
+  are shown as their source text — see [How It Renders](How-It-Renders#nothing-disappears-silently).
