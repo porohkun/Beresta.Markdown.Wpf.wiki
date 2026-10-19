@@ -104,6 +104,7 @@ default and how to change it; the details and examples are on the linked pages. 
 | `MdExtensionSet` | several extensions as one — [Extensions](Extensions#extension-sets) |
 | `IMdTextSource`, `IMdCopyText`, `IMdMarkdownText` | how a widget is selected and copied — [Extensions](Extensions#text-of-a-widget) |
 | `CreateState`, `MdWidget.State`, `IMdClickableState` | state of a widget that outlives its control — [Extensions](Extensions#widget-state) |
+| `AllowsBackgroundParse`, `IMdBackgroundSafe` | whether an extension, a resolver or a handler may be called from a background thread — [Live Preview](Live-Preview#long-text-in-the-background) |
 
 ## Ready-made extensions
 

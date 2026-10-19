@@ -55,7 +55,9 @@ you need.
 
 The extensions ask the resolver while they parse. When its answers change — a page appears, a person
 gets a name — call `Refresh()` on the viewer: it builds the same text anew and keeps the selection and
-the widget states.
+the widget states. A resolver that may be called from a background thread is marked
+`IMdBackgroundSafe` (`using Beresta.Markdown.Wpf.Extensions;`): then a long text is parsed in the
+background — see [Live Preview](Live-Preview#long-text-in-the-background).
 
 **`MainWindow.xaml.cs`**, in the window class:
 

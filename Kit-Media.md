@@ -82,7 +82,9 @@ Video cards from shortcodes obey `LoadThumbnails` of `Shortcodes`, the same as i
 The application adds its own names to `Handlers`. A handler gets the shortcode — the name, the
 arguments, the named arguments — and returns the model of a widget: an inline widget goes into the
 line, a block widget replaces a paragraph that is this shortcode alone. `null` leaves the shortcode as
-text.
+text. With handlers of your own a long text is parsed on the interface thread, unless the object of
+each handler's method is marked `IMdBackgroundSafe` — see
+[Live Preview](Live-Preview#long-text-in-the-background).
 
 **`MainWindow.xaml.cs`**, in the window constructor after `InitializeComponent()`
 (`using Beresta.Markdown.Wpf.Kit;`, `using Beresta.Markdown.Wpf.ViewModels;`):

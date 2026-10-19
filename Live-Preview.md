@@ -98,6 +98,13 @@ touches a control — the text is parsed on the interface thread again. When it 
 errors, `RenderFailed` reports the exception of the background parse with `IsBackground` set: the
 extension is not ready for a background thread — see [Extensions](Extensions#when-an-extension-throws).
 
+A text goes to the background only when every connected extension allows it: an extension with
+`AllowsBackgroundParse` returning `false` keeps every parse on the interface thread. Ready-made
+extensions with your resolver or handlers — `WikiLinks`, `WikiEmbeds`, `Mentions`, `Shortcodes` and the
+sets with them — allow it only when the resolver, or the object of a handler's method, is marked
+`IMdBackgroundSafe` — see [Links and References](Kit-Links#connecting) and
+[Media and Data](Kit-Media#shortcodes).
+
 ## Identity of elements
 
 Every element of the model has a `NodeId` that survives a new text while the element is unchanged or

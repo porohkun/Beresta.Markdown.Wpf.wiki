@@ -104,6 +104,7 @@
 | `MdExtensionSet` | несколько расширений как одно — [Расширения](Extensions-ru#наборы-расширений) |
 | `IMdTextSource`, `IMdCopyText`, `IMdMarkdownText` | как виджет выделяется и копируется — [Расширения](Extensions-ru#текст-виджета) |
 | `CreateState`, `MdWidget.State`, `IMdClickableState` | состояние виджета, которое живёт дольше его контрола — [Расширения](Extensions-ru#состояние-виджета) |
+| `AllowsBackgroundParse`, `IMdBackgroundSafe` | можно ли звать расширение, резолвер или обработчик из фонового потока — [Живой предпросмотр](Live-Preview-ru#длинный-текст-в-фоне) |
 
 ## Готовые расширения
 

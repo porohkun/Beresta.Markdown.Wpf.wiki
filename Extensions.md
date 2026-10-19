@@ -586,3 +586,6 @@ a background parse after which the same text parsed without errors on the interf
 - A widget may change its height after it loads — an image, a diagram: the visible part of the
   document stays in place.
 - Adding or removing an extension parses the document again and re-creates its blocks.
+- A long text may be parsed on a background thread — see
+  [Live Preview](Live-Preview#long-text-in-the-background). An extension that must run on the interface
+  thread overrides `AllowsBackgroundParse` to return `false`.
