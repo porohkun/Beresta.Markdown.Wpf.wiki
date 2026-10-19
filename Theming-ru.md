@@ -127,10 +127,11 @@
 | Клавиши, `<kbd>` | `Md.Kbd.FontFamily`, `.Foreground`, `.Background`, `.BorderBrush`, `.BorderThickness`, `.Padding`, `.CornerRadius` |
 | Блок кода | `Md.CodeBlock.FontFamily`, `.FontSize`, `.Foreground`, `.Background`, `.BorderBrush`, `.BorderThickness`, `.Padding`, `.CornerRadius`, `.LineNumberForeground`, `.LineNumberMargin` |
 | Шапка блока кода | `Md.CodeBlock.HeaderFontFamily`\*, `.HeaderForeground`, `.HeaderFontSize`, `.HeaderMargin` |
-| Кнопка копирования кода | `Md.CodeBlock.CopyToolTip`, `Md.CodeBlock.CopyIcon`, `Md.CodeBlock.CopiedIcon` (обе `Geometry`) |
+| Кнопка копирования кода | `Md.CodeBlock.CopyToolTip`, `Md.CodeBlock.CopyIcon`, `Md.CodeBlock.CopiedIcon` (обе `Geometry`), `.CopyIconSize`, `.CopyButtonPadding`, `.CopyButtonMargin`; рамка — `.BorderThickness` и `.CornerRadius` блока |
 | Цитата | `Md.Quote.BorderBrush`, `.BorderThickness`, `.Padding`, `.Margin` |
-| Плашка | `Md.Callout.BorderThickness`, `.Padding`, `.Margin`, `.CornerRadius`, `.Background`, `.ChevronIcon` (`Geometry`, стрелка сворачивания); для видов `Note`, `Tip`, `Important`, `Warning`, `Caution` и, для [готовых расширений](Kit-Callouts-ru#виды), `Abstract`, `Info`, `Todo`, `Success`, `Question`, `Failure`, `Danger`, `Bug`, `Example`, `Quote` — `Md.Callout.<Вид>.Brush`, `.Icon` (`Geometry`), `.Title` |
-| Сворачиваемый блок | `Md.Details.Title`, `.Margin`, `.ContentMargin`, `.MarkerForeground`, `.MarkerIcon` (`Geometry`) |
+| Плашка | `Md.Callout.BorderThickness`, `.Padding`, `.Margin`, `.CornerRadius`, `.Background`, `.ChevronMargin`, `.ContentMargin`; стрелка сворачивания — `Md.Details.MarkerIcon` и `Md.Details.MarkerSize`; для видов `Note`, `Tip`, `Important`, `Warning`, `Caution` и, для [готовых расширений](Kit-Callouts-ru#виды), `Abstract`, `Info`, `Todo`, `Success`, `Question`, `Failure`, `Danger`, `Bug`, `Example`, `Quote` — `Md.Callout.<Вид>.Brush`, `.Icon` (`Geometry`), `.Title` |
+| Сворачиваемый блок | `Md.Details.Title`, `.Margin`, `.ContentMargin`, `.MarkerForeground`, `.MarkerIcon` (`Geometry`), `.MarkerSize`, `.MarkerMargin` |
+| Заголовки-подписи, подписи, значки | `Md.Title.FontWeight` — заголовки плашек и сворачиваемых блоков, термины списков определений, ключи свойств; `Md.Caption.FontStyle` — подписи фигур и alt-тексты картинок; `Md.Icon.Size`, `Md.Icon.Margin` — значки плашек и карточек-ссылок |
 | Список | `Md.List.Margin`, `Md.List.MarkerWidth`, `Md.List.ItemSpacing` |
 | Список определений | `Md.DefinitionList.Margin`, `.DefinitionMargin` |
 | Таблица | `Md.Table.BorderBrush`, `.BorderThickness`, `.CellPadding`, `.HeaderBackground` |

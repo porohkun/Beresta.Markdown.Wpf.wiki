@@ -137,9 +137,9 @@ author:
 
 | Ключ | Что это |
 |---|---|
-| `Md.VideoCard.Template` | шаблон карточки видео; `Md.VideoCard.Width`, `.PreviewHeight`, `.TitlePadding`, `.PreviewBackground`, `.PlayBackground`, `.PlayForeground`, `.PlayIcon` |
+| `Md.VideoCard.Template` | шаблон карточки видео; `Md.VideoCard.Width`, `.PreviewHeight`, `.TitlePadding`, `.PreviewBackground`, `.PlayBackground`, `.PlayForeground`, `.PlaySize`, `.PlayIcon` (`Geometry` в квадрате: пропорции и сдвиг к оптическому центру — в самой геометрии), `.PlayIconSize` |
 | `Md.VideoCard.PreviewStyle` | стиль `MdImage` для превью |
-| `Md.LinkCard.Template` | шаблон карточки-ссылки; `Md.LinkCard.Padding`, `.Icon`; адрес — видом подписи фигуры: `Md.Figure.CaptionForeground`, `Md.Figure.CaptionFontSize` |
+| `Md.LinkCard.Template` | шаблон карточки-ссылки; `Md.LinkCard.Padding`, `.Icon`, `.IconStrokeThickness`, размер и отступ значка `Md.Icon.Size`, `Md.Icon.Margin`; адрес — видом подписи фигуры: `Md.Figure.CaptionForeground`, `Md.Figure.CaptionFontSize` |
 | `Md.Card.CornerRadius` | скругление карточки видео и карточки-ссылки |
 | `Md.Properties.Template` | шаблон карточки свойств; `Md.Properties.KeyStyle` — стиль `MdTextBlock` для ключа |
 

@@ -125,7 +125,7 @@ Viewer.Extensions.Add(issues);
 
 | Ключ | Что это |
 |---|---|
-| `Md.WikiLink.Style`, `Md.WikiLink.Missing.Style` | стили `Span` вики-ссылки и ссылки на страницу, которой нет |
+| `Md.WikiLink.Style`, `Md.WikiLink.Missing.Style` | стили `Span` вики-ссылки и ссылки на страницу, которой нет; вторая — цветом опасности `Md.Callout.Danger.Brush` |
 | `Md.Tag.Style` | стиль `Span` тега; фон — `Md.Mention.Background`, текст — цветом ссылки |
 | `Md.Mention.Template` | шаблон чипа упоминания; `Md.Mention.Background`, `.Padding`, `.CornerRadius`; текст — цветом ссылки `Md.Paragraph.LinkForeground` |
 | `Md.Toc.Template` | шаблон оглавления; `Md.Toc.Margin`, `Md.Toc.Level1.Margin` … `Md.Toc.Level6.Margin` |

@@ -129,10 +129,11 @@ Now `> [!QUESTION]` is drawn in its own color, with its own icon and title.
 | Keys, `<kbd>` | `Md.Kbd.FontFamily`, `.Foreground`, `.Background`, `.BorderBrush`, `.BorderThickness`, `.Padding`, `.CornerRadius` |
 | Code block | `Md.CodeBlock.FontFamily`, `.FontSize`, `.Foreground`, `.Background`, `.BorderBrush`, `.BorderThickness`, `.Padding`, `.CornerRadius`, `.LineNumberForeground`, `.LineNumberMargin` |
 | Code block header | `Md.CodeBlock.HeaderFontFamily`\*, `.HeaderForeground`, `.HeaderFontSize`, `.HeaderMargin` |
-| Code copy button | `Md.CodeBlock.CopyToolTip`, `Md.CodeBlock.CopyIcon`, `Md.CodeBlock.CopiedIcon` (both `Geometry`) |
+| Code copy button | `Md.CodeBlock.CopyToolTip`, `Md.CodeBlock.CopyIcon`, `Md.CodeBlock.CopiedIcon` (both `Geometry`), `.CopyIconSize`, `.CopyButtonPadding`, `.CopyButtonMargin`; the frame — `.BorderThickness` and `.CornerRadius` of the block |
 | Quote | `Md.Quote.BorderBrush`, `.BorderThickness`, `.Padding`, `.Margin` |
-| Callout | `Md.Callout.BorderThickness`, `.Padding`, `.Margin`, `.CornerRadius`, `.Background`, `.ChevronIcon` (`Geometry`, the fold arrow); for the kinds `Note`, `Tip`, `Important`, `Warning`, `Caution` and, for the [ready-made extensions](Kit-Callouts#kinds), `Abstract`, `Info`, `Todo`, `Success`, `Question`, `Failure`, `Danger`, `Bug`, `Example`, `Quote` — `Md.Callout.<Kind>.Brush`, `.Icon` (`Geometry`), `.Title` |
-| Collapsible block | `Md.Details.Title`, `.Margin`, `.ContentMargin`, `.MarkerForeground`, `.MarkerIcon` (`Geometry`) |
+| Callout | `Md.Callout.BorderThickness`, `.Padding`, `.Margin`, `.CornerRadius`, `.Background`, `.ChevronMargin`, `.ContentMargin`; the fold arrow — `Md.Details.MarkerIcon` and `Md.Details.MarkerSize`; for the kinds `Note`, `Tip`, `Important`, `Warning`, `Caution` and, for the [ready-made extensions](Kit-Callouts#kinds), `Abstract`, `Info`, `Todo`, `Success`, `Question`, `Failure`, `Danger`, `Bug`, `Example`, `Quote` — `Md.Callout.<Kind>.Brush`, `.Icon` (`Geometry`), `.Title` |
+| Collapsible block | `Md.Details.Title`, `.Margin`, `.ContentMargin`, `.MarkerForeground`, `.MarkerIcon` (`Geometry`), `.MarkerSize`, `.MarkerMargin` |
+| Titles, captions, icons | `Md.Title.FontWeight` — titles of callouts and collapsible blocks, terms of definition lists, keys of properties; `Md.Caption.FontStyle` — captions of figures and alt texts of images; `Md.Icon.Size`, `Md.Icon.Margin` — icons of callouts and link cards |
 | List | `Md.List.Margin`, `Md.List.MarkerWidth`, `Md.List.ItemSpacing` |
 | Definition list | `Md.DefinitionList.Margin`, `.DefinitionMargin` |
 | Table | `Md.Table.BorderBrush`, `.BorderThickness`, `.CellPadding`, `.HeaderBackground` |

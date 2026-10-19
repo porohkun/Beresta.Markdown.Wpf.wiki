@@ -127,7 +127,7 @@ text as it changes.
 
 | Key | What it is |
 |---|---|
-| `Md.WikiLink.Style`, `Md.WikiLink.Missing.Style` | `Span` styles of a wiki link and of a link to a page that does not exist |
+| `Md.WikiLink.Style`, `Md.WikiLink.Missing.Style` | `Span` styles of a wiki link and of a link to a page that does not exist; the latter is in the color of danger `Md.Callout.Danger.Brush` |
 | `Md.Tag.Style` | `Span` style of a tag; the background is `Md.Mention.Background`, the text has the color of a link |
 | `Md.Mention.Template` | the template of a mention chip; `Md.Mention.Background`, `.Padding`, `.CornerRadius`; the text has the color of a link `Md.Paragraph.LinkForeground` |
 | `Md.Toc.Template` | the template of the table of contents; `Md.Toc.Margin`, `Md.Toc.Level1.Margin` … `Md.Toc.Level6.Margin` |
