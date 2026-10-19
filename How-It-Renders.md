@@ -35,7 +35,9 @@ not know. Only four things are not drawn: link reference definitions `[id]: addr
 definitions `*[HTML]: …`, HTML comments and front matter.
 
 Nesting has a limit. Quotes, lists, `<div>` and other containers unfold 32 levels deep, emphasis and
-links — 64 levels; anything deeper is shown as its source text.
+links — 64 levels; anything deeper is shown as its source text. A text Markdig itself refuses to parse
+is shown as its source lines, and `RenderFailed` reports the exception — see
+[Extensions](Extensions#when-an-extension-throws).
 
 ## HTML from READMEs
 

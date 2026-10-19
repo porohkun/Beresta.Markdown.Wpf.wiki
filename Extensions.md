@@ -553,6 +553,32 @@ Or for every viewer of the application — **`App.xaml`**, after the collection:
 An extension added to the shared collection or removed from it reaches every viewer that uses it. The
 collection does not keep viewers in memory.
 
+## When an extension throws
+
+The viewer catches an exception of an extension, so that a mistake in it does not bring the window
+down:
+
+- a node whose `ConvertBlock` or `ConvertInline` threw goes to the next extension and then to the
+  built-in parsing;
+- a `SetupPipeline` that threw leaves none of its Markdig extensions behind;
+- a `SelectTemplate` that threw gives way to the template of the theme, a `CreateState` — to the next
+  extension;
+- a widget whose `WriteText` threw becomes indivisible; in copied Markdown a widget whose text threw is
+  written as its source.
+
+A text Markdig itself fails to parse is shown as its source lines. Every caught exception comes to
+`RenderFailed` together with the extension whose method or widget threw it.
+
+**`MainWindow.xaml.cs`**, in the constructor after `InitializeComponent()` (`using System.Diagnostics;`):
+
+```csharp
+Viewer.RenderFailed += (_, e) => Trace.TraceError($"{e.Extension?.GetType().Name ?? "Markdig"}: {e.Exception}");
+```
+
+The event comes on the interface thread once the document is shown. `IsBackground` marks an exception of
+a background parse after which the same text parsed without errors on the interface thread — see
+[Live Preview](Live-Preview#long-text-in-the-background).
+
 ## Good to know
 
 - Return the same `DataTemplate` instance for the same kind of model, not a new one per call: then a

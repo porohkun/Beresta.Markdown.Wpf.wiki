@@ -17,6 +17,7 @@ default and how to change it; the details and examples are on the linked pages. 
 | `PipelineSetup` | none | setup of a fresh Markdig builder instead of `MarkdownPipeline`: its settings work next to extensions — [Supported Markdown](Supported-Markdown#turning-elements-on-and-off) |
 | `Extensions` | empty | your extensions, ready-made ones and sets; asked before the shared ones — [Extensions](Extensions), [Sets](Kit-Sets) |
 | `SharedExtensions` — inherited | none | one collection for many viewers: on a window, a panel or in a style — [Extensions](Extensions#shared-extensions-for-many-viewers) |
+| `RenderFailed` — event | — | Markdig or an extension threw, and the viewer showed what it could: the exception and the extension — [Extensions](Extensions#when-an-extension-throws) |
 | `BaseUri` | none: relative image addresses are not resolved | the address of the document — [Images](Images#where-images-come-from) |
 | `FrontMatter` | read only | the text of front matter, unparsed — [How It Renders](How-It-Renders#front-matter-is-not-drawn) |
 | `TextMap` | read only | the text of the document, its headings and anchors — [Selection](Selection#positions-the-text-map) |
