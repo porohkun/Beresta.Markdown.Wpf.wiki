@@ -8,15 +8,15 @@ set — the viewer draws them by itself, see [Supported Markdown](Supported-Mark
 
 ## Connecting
 
-**`MainWindow.xaml`** (`xmlns:kit="clr-namespace:Beresta.Markdown.Wpf.Kit;assembly=Beresta.Markdown.Wpf"` on
+**`MainWindow.xaml`** (`xmlns:md="https://github.com/porohkun/Beresta.Markdown.Wpf"` on
 the root element):
 
 ```xml
-<mdv:MarkdownViewer Markdown="{Binding Text}">
-    <mdv:MarkdownViewer.Extensions>
-        <kit:GitHubSet />
-    </mdv:MarkdownViewer.Extensions>
-</mdv:MarkdownViewer>
+<md:MarkdownViewer Markdown="{Binding Text}">
+    <md:MarkdownViewer.Extensions>
+        <md:GitHubSet />
+    </md:MarkdownViewer.Extensions>
+</md:MarkdownViewer>
 ```
 
 `Resolver` gives the names of people, `IssueTemplates` the addresses of issues; without a template

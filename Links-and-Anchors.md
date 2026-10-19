@@ -72,7 +72,7 @@ contents right in the document, from `[TOC]`, is a [ready-made extension](Kit-Li
              DisplayMemberPath="Text"
              SelectionChanged="OnContentsSelectionChanged" />
     <ScrollViewer>
-        <mdv:MarkdownViewer x:Name="Viewer"
+        <md:MarkdownViewer x:Name="Viewer"
                             Markdown="{Binding Text}"
                             ViewportChanged="OnViewportChanged"
                             Margin="24,16" />

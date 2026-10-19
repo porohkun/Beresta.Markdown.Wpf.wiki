@@ -2,7 +2,7 @@
 
 Готовые расширения для вида и вычитки текста: чипы, коды цветов, CriticMarkup, скрытые комментарии,
 спойлеры, статусы задач и сноски подсказкой. По умолчанию выключены и подключаются каждое одной строкой
-(`xmlns:kit="clr-namespace:Beresta.Markdown.Wpf.Kit;assembly=Beresta.Markdown.Wpf"`), как
+(`xmlns:md="https://github.com/porohkun/Beresta.Markdown.Wpf"`), как
 [плашки](Kit-Callouts-ru#подключение).
 
 ![Чипы, код цвета, правки, спойлер и статусы задач](images/kit-text-ru.png)
@@ -10,17 +10,17 @@
 **`MainWindow.xaml`**:
 
 ```xml
-<mdv:MarkdownViewer Markdown="{Binding Text}">
-    <mdv:MarkdownViewer.Extensions>
-        <kit:Chips />
-        <kit:ColorChips />
-        <kit:CriticMarkup />
-        <kit:Comments />
-        <kit:Spoilers />
-        <kit:TaskStatuses />
-        <kit:FootnoteTips />
-    </mdv:MarkdownViewer.Extensions>
-</mdv:MarkdownViewer>
+<md:MarkdownViewer Markdown="{Binding Text}">
+    <md:MarkdownViewer.Extensions>
+        <md:Chips />
+        <md:ColorChips />
+        <md:CriticMarkup />
+        <md:Comments />
+        <md:Spoilers />
+        <md:TaskStatuses />
+        <md:FootnoteTips />
+    </md:MarkdownViewer.Extensions>
+</md:MarkdownViewer>
 ```
 
 ## Чипы

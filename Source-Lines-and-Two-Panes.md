@@ -46,7 +46,7 @@ source line at the anchor of both. The one the user works with leads.
              TextChanged="OnEditorChanged" />
 
     <ScrollViewer Grid.Column="1">
-        <mdv:MarkdownViewer x:Name="Viewer" Margin="24,16" />
+        <md:MarkdownViewer x:Name="Viewer" Margin="24,16" />
     </ScrollViewer>
 </Grid>
 ```
@@ -101,10 +101,10 @@ panes.
         <ColumnDefinition />
     </Grid.ColumnDefinitions>
     <ScrollViewer>
-        <mdv:MarkdownViewer x:Name="LeftViewer" Markdown="{Binding Old}" Margin="24,16" />
+        <md:MarkdownViewer x:Name="LeftViewer" Markdown="{Binding Old}" Margin="24,16" />
     </ScrollViewer>
     <ScrollViewer Grid.Column="1">
-        <mdv:MarkdownViewer x:Name="RightViewer" Markdown="{Binding New}" Margin="24,16" />
+        <md:MarkdownViewer x:Name="RightViewer" Markdown="{Binding New}" Margin="24,16" />
     </ScrollViewer>
 </Grid>
 ```
@@ -187,8 +187,8 @@ are corrected while scrolling without the visible part jumping.
             <ColumnDefinition />
             <ColumnDefinition />
         </Grid.ColumnDefinitions>
-        <mdv:MarkdownViewer x:Name="LeftViewer" Markdown="{Binding Old}" Margin="24,16" />
-        <mdv:MarkdownViewer x:Name="RightViewer" Grid.Column="1" Markdown="{Binding New}" Margin="24,16" />
+        <md:MarkdownViewer x:Name="LeftViewer" Markdown="{Binding Old}" Margin="24,16" />
+        <md:MarkdownViewer x:Name="RightViewer" Grid.Column="1" Markdown="{Binding New}" Margin="24,16" />
     </Grid>
 </ScrollViewer>
 ```

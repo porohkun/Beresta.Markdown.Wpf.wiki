@@ -30,7 +30,7 @@
 
 ```xml
 <ListBox ItemsSource="{Binding Messages}"
-         mdv:MarkdownViewer.ImagePolicy="{x:Static mdv:MdImagePolicy.Untrusted}" />
+         md:MarkdownViewer.ImagePolicy="{x:Static md:MdImagePolicy.Untrusted}" />
 ```
 
 Своя политика перечисляет схемы и хосты веба, которые она пропускает.

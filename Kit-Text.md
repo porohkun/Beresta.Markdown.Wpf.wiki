@@ -2,7 +2,7 @@
 
 Ready-made extensions for the look and the review of text: chips, color codes, CriticMarkup, hidden
 comments, spoilers, task statuses and footnotes as tooltips. Off by default, connected one line each
-(`xmlns:kit="clr-namespace:Beresta.Markdown.Wpf.Kit;assembly=Beresta.Markdown.Wpf"`), like the
+(`xmlns:md="https://github.com/porohkun/Beresta.Markdown.Wpf"`), like the
 [callouts](Kit-Callouts#connecting).
 
 ![Chips, a color code, review marks, a spoiler and task statuses](images/kit-text.png)
@@ -10,17 +10,17 @@ comments, spoilers, task statuses and footnotes as tooltips. Off by default, con
 **`MainWindow.xaml`**:
 
 ```xml
-<mdv:MarkdownViewer Markdown="{Binding Text}">
-    <mdv:MarkdownViewer.Extensions>
-        <kit:Chips />
-        <kit:ColorChips />
-        <kit:CriticMarkup />
-        <kit:Comments />
-        <kit:Spoilers />
-        <kit:TaskStatuses />
-        <kit:FootnoteTips />
-    </mdv:MarkdownViewer.Extensions>
-</mdv:MarkdownViewer>
+<md:MarkdownViewer Markdown="{Binding Text}">
+    <md:MarkdownViewer.Extensions>
+        <md:Chips />
+        <md:ColorChips />
+        <md:CriticMarkup />
+        <md:Comments />
+        <md:Spoilers />
+        <md:TaskStatuses />
+        <md:FootnoteTips />
+    </md:MarkdownViewer.Extensions>
+</md:MarkdownViewer>
 ```
 
 ## Chips

@@ -4,15 +4,15 @@ A set connects the ready-made extensions of one program in one line: the syntax 
 Obsidian, MkDocs, Docusaurus, HackMD or a chat. The order of the parts inside a set is fixed by the
 library. A set goes into `Extensions` like a single extension.
 
-**`MainWindow.xaml`** (`xmlns:kit="clr-namespace:Beresta.Markdown.Wpf.Kit;assembly=Beresta.Markdown.Wpf"` on
+**`MainWindow.xaml`** (`xmlns:md="https://github.com/porohkun/Beresta.Markdown.Wpf"` on
 the root element):
 
 ```xml
-<mdv:MarkdownViewer Markdown="{Binding Text}">
-    <mdv:MarkdownViewer.Extensions>
-        <kit:ObsidianSet />
-    </mdv:MarkdownViewer.Extensions>
-</mdv:MarkdownViewer>
+<md:MarkdownViewer Markdown="{Binding Text}">
+    <md:MarkdownViewer.Extensions>
+        <md:ObsidianSet />
+    </md:MarkdownViewer.Extensions>
+</md:MarkdownViewer>
 ```
 
 ## Sets
@@ -37,15 +37,15 @@ mentions or of wiki links and embeds, `IssueTemplates` are the templates of issu
 `local:TeamResolver` is your resolver):
 
 ```xml
-<mdv:MarkdownViewer Markdown="{Binding Text}">
-    <mdv:MarkdownViewer.Extensions>
-        <kit:GitHubSet Resolver="{x:Static local:TeamResolver.Instance}">
-            <kit:GitHubSet.IssueTemplates>
+<md:MarkdownViewer Markdown="{Binding Text}">
+    <md:MarkdownViewer.Extensions>
+        <md:GitHubSet Resolver="{x:Static local:TeamResolver.Instance}">
+            <md:GitHubSet.IssueTemplates>
                 <sys:String x:Key="#">https://github.com/org/repo/issues/{0}</sys:String>
-            </kit:GitHubSet.IssueTemplates>
-        </kit:GitHubSet>
-    </mdv:MarkdownViewer.Extensions>
-</mdv:MarkdownViewer>
+            </md:GitHubSet.IssueTemplates>
+        </md:GitHubSet>
+    </md:MarkdownViewer.Extensions>
+</md:MarkdownViewer>
 ```
 
 ## Switching parts off
@@ -53,7 +53,7 @@ mentions or of wiki links and embeds, `IssueTemplates` are the templates of issu
 `Without` names the parts a set does not connect — by the names of their extensions.
 
 ```xml
-<kit:ObsidianSet Without="Comments, TaskStatuses" />
+<md:ObsidianSet Without="Comments, TaskStatuses" />
 ```
 
 In code it is the `KitParts` flags (`using Beresta.Markdown.Wpf.Kit;`):

@@ -14,7 +14,7 @@
 **`MainWindow.xaml`**:
 
 ```xml
-<mdv:MarkdownViewer Markdown="{Binding Text}" mdv:MarkdownLink.Navigate="OnMarkdownLink" />
+<md:MarkdownViewer Markdown="{Binding Text}" md:MarkdownLink.Navigate="OnMarkdownLink" />
 ```
 
 **`MainWindow.xaml.cs`**, в классе окна:
@@ -49,7 +49,7 @@ private void OnMarkdownLink(object sender, MarkdownLinkEventArgs e)
 **`MainWindow.xaml`**:
 
 ```xml
-<mdv:MarkdownViewer Markdown="{Binding Text}" mdv:MarkdownLink.Command="{Binding OpenLinkCommand}" />
+<md:MarkdownViewer Markdown="{Binding Text}" md:MarkdownLink.Command="{Binding OpenLinkCommand}" />
 ```
 
 **Своя модель представления**, с любой реализацией `ICommand` — здесь `RelayCommand<string>` из
@@ -102,5 +102,5 @@ public sealed class ConfirmingLinkOpener : IMdLinkOpener
 MarkdownLink.SetOpener(this, new ConfirmingLinkOpener());
 ```
 
-`mdv:MarkdownLink.Opener="{x:Null}"` на вьюере значит, что ни одна его ссылка не уходит из
+`md:MarkdownLink.Opener="{x:Null}"` на вьюере значит, что ни одна его ссылка не уходит из
 приложения; событие `Navigate` и якоря продолжают работать.

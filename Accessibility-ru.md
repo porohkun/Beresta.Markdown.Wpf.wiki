@@ -23,7 +23,7 @@
 **Окно или пользовательский контрол**:
 
 ```xml
-<mdv:MarkdownViewer Markdown="{Binding Text}" AutomationProperties.Name="Release notes" />
+<md:MarkdownViewer Markdown="{Binding Text}" AutomationProperties.Name="Release notes" />
 ```
 
 Подписи интерфейса — имя кнопки, пункты меню — по умолчанию английские; переводятся ключами темы:

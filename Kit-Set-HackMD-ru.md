@@ -7,15 +7,15 @@
 
 ## Подключение
 
-**`MainWindow.xaml`** (`xmlns:kit="clr-namespace:Beresta.Markdown.Wpf.Kit;assembly=Beresta.Markdown.Wpf"` на
+**`MainWindow.xaml`** (`xmlns:md="https://github.com/porohkun/Beresta.Markdown.Wpf"` на
 корневом элементе):
 
 ```xml
-<mdv:MarkdownViewer Markdown="{Binding Text}">
-    <mdv:MarkdownViewer.Extensions>
-        <kit:HackMDSet />
-    </mdv:MarkdownViewer.Extensions>
-</mdv:MarkdownViewer>
+<md:MarkdownViewer Markdown="{Binding Text}">
+    <md:MarkdownViewer.Extensions>
+        <md:HackMDSet />
+    </md:MarkdownViewer.Extensions>
+</md:MarkdownViewer>
 ```
 
 `LoadThumbnails="False"` не пускает превью видео в сеть. Другие встраивания HackMD — `{%slideshare %}`,

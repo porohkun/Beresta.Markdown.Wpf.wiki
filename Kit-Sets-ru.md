@@ -4,15 +4,15 @@
 Obsidian, MkDocs, Docusaurus, HackMD или чата. Порядок частей внутри набора задаёт библиотека. Набор
 ставится в `Extensions`, как одиночное расширение.
 
-**`MainWindow.xaml`** (`xmlns:kit="clr-namespace:Beresta.Markdown.Wpf.Kit;assembly=Beresta.Markdown.Wpf"` на
+**`MainWindow.xaml`** (`xmlns:md="https://github.com/porohkun/Beresta.Markdown.Wpf"` на
 корневом элементе):
 
 ```xml
-<mdv:MarkdownViewer Markdown="{Binding Text}">
-    <mdv:MarkdownViewer.Extensions>
-        <kit:ObsidianSet />
-    </mdv:MarkdownViewer.Extensions>
-</mdv:MarkdownViewer>
+<md:MarkdownViewer Markdown="{Binding Text}">
+    <md:MarkdownViewer.Extensions>
+        <md:ObsidianSet />
+    </md:MarkdownViewer.Extensions>
+</md:MarkdownViewer>
 ```
 
 ## Наборы
@@ -37,15 +37,15 @@ Obsidian, MkDocs, Docusaurus, HackMD или чата. Порядок часте�
 `local:TeamResolver` — твой резолвер):
 
 ```xml
-<mdv:MarkdownViewer Markdown="{Binding Text}">
-    <mdv:MarkdownViewer.Extensions>
-        <kit:GitHubSet Resolver="{x:Static local:TeamResolver.Instance}">
-            <kit:GitHubSet.IssueTemplates>
+<md:MarkdownViewer Markdown="{Binding Text}">
+    <md:MarkdownViewer.Extensions>
+        <md:GitHubSet Resolver="{x:Static local:TeamResolver.Instance}">
+            <md:GitHubSet.IssueTemplates>
                 <sys:String x:Key="#">https://github.com/org/repo/issues/{0}</sys:String>
-            </kit:GitHubSet.IssueTemplates>
-        </kit:GitHubSet>
-    </mdv:MarkdownViewer.Extensions>
-</mdv:MarkdownViewer>
+            </md:GitHubSet.IssueTemplates>
+        </md:GitHubSet>
+    </md:MarkdownViewer.Extensions>
+</md:MarkdownViewer>
 ```
 
 ## Выключение частей
@@ -53,7 +53,7 @@ Obsidian, MkDocs, Docusaurus, HackMD или чата. Порядок часте�
 `Without` называет части, которые набор не подключает, — по именам их расширений.
 
 ```xml
-<kit:ObsidianSet Without="Comments, TaskStatuses" />
+<md:ObsidianSet Without="Comments, TaskStatuses" />
 ```
 
 В коде это флаги `KitParts` (`using Beresta.Markdown.Wpf.Kit;`):

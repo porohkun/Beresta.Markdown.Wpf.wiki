@@ -30,11 +30,11 @@ on the root element):
 One viewer with smaller text:
 
 ```xml
-<mdv:MarkdownViewer Markdown="{Binding Text}">
-    <mdv:MarkdownViewer.Resources>
+<md:MarkdownViewer Markdown="{Binding Text}">
+    <md:MarkdownViewer.Resources>
         <sys:Double x:Key="Md.Paragraph.FontSize">12</sys:Double>
-    </mdv:MarkdownViewer.Resources>
-</mdv:MarkdownViewer>
+    </md:MarkdownViewer.Resources>
+</md:MarkdownViewer>
 ```
 
 A key keeps the type of its default value: sizes are `sys:Double`, margins and paddings `Thickness`,

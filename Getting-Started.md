@@ -41,7 +41,9 @@ Your own dictionary that overrides theme keys goes **after** this one — see [T
 ## Show a document
 
 The viewer has no scroll bars of its own: put it into a `ScrollViewer`. Other places for it are in
-[Scrolling and Virtualization](Scrolling-and-Virtualization).
+[Scrolling and Virtualization](Scrolling-and-Virtualization). One XAML namespace,
+`xmlns:md="https://github.com/porohkun/Beresta.Markdown.Wpf"`, gives every type of the library: the
+viewer, ready-made extensions, presenters — the examples of this wiki use it.
 
 **`MainWindow.xaml`**, the whole window:
 
@@ -49,10 +51,10 @@ The viewer has no scroll bars of its own: put it into a `ScrollViewer`. Other pl
 <Window x:Class="YourApp.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:mdv="clr-namespace:Beresta.Markdown.Wpf;assembly=Beresta.Markdown.Wpf"
+        xmlns:md="https://github.com/porohkun/Beresta.Markdown.Wpf"
         Title="Markdown" Width="800" Height="600">
     <ScrollViewer>
-        <mdv:MarkdownViewer x:Name="Viewer" Margin="24,16" />
+        <md:MarkdownViewer x:Name="Viewer" Margin="24,16" />
     </ScrollViewer>
 </Window>
 ```

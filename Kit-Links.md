@@ -14,25 +14,25 @@ application.
 
 ## Connecting
 
-**`MainWindow.xaml`** (`xmlns:kit="clr-namespace:Beresta.Markdown.Wpf.Kit;assembly=Beresta.Markdown.Wpf"` and
+**`MainWindow.xaml`** (`xmlns:md="https://github.com/porohkun/Beresta.Markdown.Wpf"` and
 `xmlns:sys="clr-namespace:System;assembly=System.Runtime"` on the root element; `local:NotesResolver`
 is your resolver):
 
 ```xml
-<mdv:MarkdownViewer Markdown="{Binding Text}" mdv:MarkdownLink.Navigate="OnMarkdownLink">
-    <mdv:MarkdownViewer.Extensions>
-        <kit:WikiLinks Resolver="{x:Static local:NotesResolver.Instance}" />
-        <kit:WikiEmbeds />
-        <kit:Tags />
-        <kit:Mentions Resolver="{x:Static local:NotesResolver.Instance}" />
-        <kit:IssueLinks>
-            <kit:IssueLinks.Templates>
+<md:MarkdownViewer Markdown="{Binding Text}" md:MarkdownLink.Navigate="OnMarkdownLink">
+    <md:MarkdownViewer.Extensions>
+        <md:WikiLinks Resolver="{x:Static local:NotesResolver.Instance}" />
+        <md:WikiEmbeds />
+        <md:Tags />
+        <md:Mentions Resolver="{x:Static local:NotesResolver.Instance}" />
+        <md:IssueLinks>
+            <md:IssueLinks.Templates>
                 <sys:String x:Key="#">https://github.com/org/repo/issues/{0}</sys:String>
-            </kit:IssueLinks.Templates>
-        </kit:IssueLinks>
-        <kit:TableOfContents />
-    </mdv:MarkdownViewer.Extensions>
-</mdv:MarkdownViewer>
+            </md:IssueLinks.Templates>
+        </md:IssueLinks>
+        <md:TableOfContents />
+    </md:MarkdownViewer.Extensions>
+</md:MarkdownViewer>
 ```
 
 **`NotesResolver.cs`**:

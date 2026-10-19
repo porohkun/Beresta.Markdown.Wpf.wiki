@@ -41,7 +41,9 @@ dotnet add package Beresta.Markdown.Wpf
 ## Показать документ
 
 Своих полос прокрутки у вьюера нет: его ставят в `ScrollViewer`. Другие места для него — в
-[Прокрутке и виртуализации](Scrolling-and-Virtualization-ru).
+[Прокрутке и виртуализации](Scrolling-and-Virtualization-ru). Одно пространство имён XAML,
+`xmlns:md="https://github.com/porohkun/Beresta.Markdown.Wpf"`, даёт все типы библиотеки: вьюер,
+готовые расширения, презентеры — им пользуются примеры этой вики.
 
 **`MainWindow.xaml`**, окно целиком:
 
@@ -49,10 +51,10 @@ dotnet add package Beresta.Markdown.Wpf
 <Window x:Class="YourApp.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:mdv="clr-namespace:Beresta.Markdown.Wpf;assembly=Beresta.Markdown.Wpf"
+        xmlns:md="https://github.com/porohkun/Beresta.Markdown.Wpf"
         Title="Markdown" Width="800" Height="600">
     <ScrollViewer>
-        <mdv:MarkdownViewer x:Name="Viewer" Margin="24,16" />
+        <md:MarkdownViewer x:Name="Viewer" Margin="24,16" />
     </ScrollViewer>
 </Window>
 ```

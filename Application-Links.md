@@ -14,7 +14,7 @@ gets every click on a link, a linked image, a footnote reference or `↩` — an
 **`MainWindow.xaml`**:
 
 ```xml
-<mdv:MarkdownViewer Markdown="{Binding Text}" mdv:MarkdownLink.Navigate="OnMarkdownLink" />
+<md:MarkdownViewer Markdown="{Binding Text}" md:MarkdownLink.Navigate="OnMarkdownLink" />
 ```
 
 **`MainWindow.xaml.cs`**, in the window class:
@@ -47,7 +47,7 @@ whose `CanExecute(href)` returns `false` leaves the event unhandled, exactly lik
 **`MainWindow.xaml`**:
 
 ```xml
-<mdv:MarkdownViewer Markdown="{Binding Text}" mdv:MarkdownLink.Command="{Binding OpenLinkCommand}" />
+<md:MarkdownViewer Markdown="{Binding Text}" md:MarkdownLink.Command="{Binding OpenLinkCommand}" />
 ```
 
 **Your view model**, with any `ICommand` implementation — here `RelayCommand<string>` from
@@ -100,5 +100,5 @@ the window:
 MarkdownLink.SetOpener(this, new ConfirmingLinkOpener());
 ```
 
-`mdv:MarkdownLink.Opener="{x:Null}"` on a viewer means no link of it leaves the application; the
+`md:MarkdownLink.Opener="{x:Null}"` on a viewer means no link of it leaves the application; the
 `Navigate` event and anchors keep working.

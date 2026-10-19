@@ -39,7 +39,7 @@ them is `MarkdownViewer.CopyMarkdownCommand`, so your own button can use it too.
 
 ```xml
 <Button Content="Copy as Markdown"
-        Command="{x:Static mdv:MarkdownViewer.CopyMarkdownCommand}"
+        Command="{x:Static md:MarkdownViewer.CopyMarkdownCommand}"
         CommandTarget="{Binding ElementName=Viewer}" />
 ```
 
@@ -82,7 +82,7 @@ when you call them.
 </Window.CommandBindings>
 
 <ScrollViewer>
-    <mdv:MarkdownViewer x:Name="Viewer" Markdown="{Binding Text}" IsCopyEnabled="False" />
+    <md:MarkdownViewer x:Name="Viewer" Markdown="{Binding Text}" IsCopyEnabled="False" />
 </ScrollViewer>
 ```
 
@@ -107,15 +107,15 @@ Your own menu is the ordinary `ContextMenu` property; its commands are pointed a
 **`MainWindow.xaml`**:
 
 ```xml
-<mdv:MarkdownViewer x:Name="Viewer" Markdown="{Binding Text}">
-    <mdv:MarkdownViewer.ContextMenu>
+<md:MarkdownViewer x:Name="Viewer" Markdown="{Binding Text}">
+    <md:MarkdownViewer.ContextMenu>
         <ContextMenu>
             <MenuItem Command="Copy"
                       CommandTarget="{Binding PlacementTarget, RelativeSource={RelativeSource AncestorType=ContextMenu}}" />
             <MenuItem Header="Search the web" Click="OnSearchWeb" />
         </ContextMenu>
-    </mdv:MarkdownViewer.ContextMenu>
-</mdv:MarkdownViewer>
+    </md:MarkdownViewer.ContextMenu>
+</md:MarkdownViewer>
 ```
 
 **`MainWindow.xaml.cs`**, in the window class (`using System.Diagnostics;`):

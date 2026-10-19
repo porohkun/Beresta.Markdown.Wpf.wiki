@@ -2,7 +2,7 @@
 
 Ready-made extensions for media and data: video cards, emoji shortcodes, Hugo and Jekyll shortcodes,
 tables from CSV and a properties card for front matter. Off by default, connected one line each
-(`xmlns:kit="clr-namespace:Beresta.Markdown.Wpf.Kit;assembly=Beresta.Markdown.Wpf"`), like the
+(`xmlns:md="https://github.com/porohkun/Beresta.Markdown.Wpf"`), like the
 [callouts](Kit-Callouts#connecting).
 
 ![A properties card, a video card, a link card and a table from CSV](images/kit-media.png)
@@ -10,15 +10,15 @@ tables from CSV and a properties card for front matter. Off by default, connecte
 **`MainWindow.xaml`**:
 
 ```xml
-<mdv:MarkdownViewer Markdown="{Binding Text}">
-    <mdv:MarkdownViewer.Extensions>
-        <kit:VideoCards />
-        <kit:EmojiShortcodes />
-        <kit:Shortcodes />
-        <kit:CsvTables />
-        <kit:PropertiesCard />
-    </mdv:MarkdownViewer.Extensions>
-</mdv:MarkdownViewer>
+<md:MarkdownViewer Markdown="{Binding Text}">
+    <md:MarkdownViewer.Extensions>
+        <md:VideoCards />
+        <md:EmojiShortcodes />
+        <md:Shortcodes />
+        <md:CsvTables />
+        <md:PropertiesCard />
+    </md:MarkdownViewer.Extensions>
+</md:MarkdownViewer>
 ```
 
 ## Video cards
@@ -42,7 +42,7 @@ The preview is loaded by the [image loader](Images#your-own-loader) of the viewe
 local one still is.
 
 ```xml
-<kit:VideoCards LoadThumbnails="False" />
+<md:VideoCards LoadThumbnails="False" />
 ```
 
 ## Emoji shortcodes

@@ -9,7 +9,7 @@
 
 ```xml
 <ScrollViewer>
-    <mdv:MarkdownViewer Markdown="{Binding Text}"
+    <md:MarkdownViewer Markdown="{Binding Text}"
                         ShowSourceLineNumbers="True"
                         ShowCodeLineNumbers="True"
                         Margin="8,16,24,16" />
@@ -30,7 +30,7 @@
 
 Поля берут ключи `Md.Gutter.FontFamily`, `Md.Gutter.Foreground`, `Md.Gutter.FontSize` и
 `Md.Gutter.Padding` — см. [Тему](Theming-ru). Свой шаблон вьюера сохраняет поля, если в нём есть
-`p:MdLineGutter x:Name="PART_Gutter"`.
+`md:MdLineGutter x:Name="PART_Gutter"`.
 
 ## Пометки на полях
 

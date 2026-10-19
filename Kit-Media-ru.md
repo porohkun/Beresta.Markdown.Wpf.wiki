@@ -2,7 +2,7 @@
 
 Готовые расширения для медиа и данных: карточки видео, эмодзи-шорткоды, шорткоды Hugo и Jekyll,
 таблицы из CSV и карточка свойств для front matter. По умолчанию выключены и подключаются каждое одной
-строкой (`xmlns:kit="clr-namespace:Beresta.Markdown.Wpf.Kit;assembly=Beresta.Markdown.Wpf"`), как
+строкой (`xmlns:md="https://github.com/porohkun/Beresta.Markdown.Wpf"`), как
 [плашки](Kit-Callouts-ru#подключение).
 
 ![Карточка свойств, карточка видео, карточка-ссылка и таблица из CSV](images/kit-media-ru.png)
@@ -10,15 +10,15 @@
 **`MainWindow.xaml`**:
 
 ```xml
-<mdv:MarkdownViewer Markdown="{Binding Text}">
-    <mdv:MarkdownViewer.Extensions>
-        <kit:VideoCards />
-        <kit:EmojiShortcodes />
-        <kit:Shortcodes />
-        <kit:CsvTables />
-        <kit:PropertiesCard />
-    </mdv:MarkdownViewer.Extensions>
-</mdv:MarkdownViewer>
+<md:MarkdownViewer Markdown="{Binding Text}">
+    <md:MarkdownViewer.Extensions>
+        <md:VideoCards />
+        <md:EmojiShortcodes />
+        <md:Shortcodes />
+        <md:CsvTables />
+        <md:PropertiesCard />
+    </md:MarkdownViewer.Extensions>
+</md:MarkdownViewer>
 ```
 
 ## Карточки видео
@@ -41,7 +41,7 @@
 карточки в сеть: превью из интернета не грузится, локальное — грузится.
 
 ```xml
-<kit:VideoCards LoadThumbnails="False" />
+<md:VideoCards LoadThumbnails="False" />
 ```
 
 ## Эмодзи-шорткоды

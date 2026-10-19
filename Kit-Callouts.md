@@ -10,17 +10,17 @@ with one line each.
 
 The ready-made extensions live in the namespace `Beresta.Markdown.Wpf.Kit`.
 
-**`MainWindow.xaml`** (`xmlns:kit="clr-namespace:Beresta.Markdown.Wpf.Kit;assembly=Beresta.Markdown.Wpf"` on
+**`MainWindow.xaml`** (`xmlns:md="https://github.com/porohkun/Beresta.Markdown.Wpf"` on
 the root element):
 
 ```xml
-<mdv:MarkdownViewer Markdown="{Binding Text}">
-    <mdv:MarkdownViewer.Extensions>
-        <kit:ObsidianCallouts />
-        <kit:MkDocsAdmonitions />
-        <kit:CalloutContainers />
-    </mdv:MarkdownViewer.Extensions>
-</mdv:MarkdownViewer>
+<md:MarkdownViewer Markdown="{Binding Text}">
+    <md:MarkdownViewer.Extensions>
+        <md:ObsidianCallouts />
+        <md:MkDocsAdmonitions />
+        <md:CalloutContainers />
+    </md:MarkdownViewer.Extensions>
+</md:MarkdownViewer>
 ```
 
 **`MainWindow.xaml.cs`**, in the constructor (`using Beresta.Markdown.Wpf.Kit;`):

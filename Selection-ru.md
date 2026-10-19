@@ -110,7 +110,7 @@ private void ShowNewText(string text)
 `ApplicationCommands.SelectAll` на окне или панели вокруг вьюера.
 
 ```xml
-<mdv:MarkdownViewer Markdown="{Binding Text}" IsSelectionEnabled="False" />
+<md:MarkdownViewer Markdown="{Binding Text}" IsSelectionEnabled="False" />
 ```
 
 Цвет выделения — ключ темы `Md.Selection.Brush` или свойство вьюера `SelectionBrush`. Кисть рисуется
@@ -128,7 +128,7 @@ private void ShowNewText(string text)
 ```xml
 <ScrollViewer>
     <Grid Margin="24,16">
-        <mdv:MarkdownViewer x:Name="Viewer"
+        <md:MarkdownViewer x:Name="Viewer"
                             Markdown="{Binding Text}"
                             SelectionChanged="OnSelectionMoved"
                             ViewportChanged="OnSelectionMoved" />

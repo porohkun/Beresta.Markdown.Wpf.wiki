@@ -24,7 +24,7 @@ document.
 **A window or a user control**:
 
 ```xml
-<mdv:MarkdownViewer Markdown="{Binding Text}" AutomationProperties.Name="Release notes" />
+<md:MarkdownViewer Markdown="{Binding Text}" AutomationProperties.Name="Release notes" />
 ```
 
 Interface strings — the button name, the menu captions — are English by default; translate them with

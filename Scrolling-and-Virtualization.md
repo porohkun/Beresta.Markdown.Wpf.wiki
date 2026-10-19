@@ -13,7 +13,7 @@ The usual case: one document fills a pane.
 
 ```xml
 <ScrollViewer>
-    <mdv:MarkdownViewer Markdown="{Binding Text}" Margin="24,16" />
+    <md:MarkdownViewer Markdown="{Binding Text}" Margin="24,16" />
 </ScrollViewer>
 ```
 
@@ -28,7 +28,7 @@ visible part of the document is created, even when the viewer is much taller tha
 <ScrollViewer>
     <StackPanel Margin="24,16">
         <TextBlock Text="{Binding Title}" FontSize="24" />
-        <mdv:MarkdownViewer Markdown="{Binding Body}" />
+        <md:MarkdownViewer Markdown="{Binding Body}" />
         <Button Content="Reply" HorizontalAlignment="Left" />
     </StackPanel>
 </ScrollViewer>
@@ -60,7 +60,7 @@ messages, and a long message creates only its visible blocks.
     </ItemsControl.ItemsPanel>
     <ItemsControl.ItemTemplate>
         <DataTemplate>
-            <mdv:MarkdownViewer DocumentKey="{Binding Id}" Markdown="{Binding Text}" Margin="8" />
+            <md:MarkdownViewer DocumentKey="{Binding Id}" Markdown="{Binding Text}" Margin="8" />
         </DataTemplate>
     </ItemsControl.ItemTemplate>
 </ItemsControl>
@@ -87,11 +87,11 @@ chunks do not pull you down — and sticks again when it is brought back to the 
 whether it is stuck now: for example, to show a «to the latest» button.
 
 **A window or a user control**
-(`xmlns:b="clr-namespace:Beresta.Markdown.Wpf.Behaviors;assembly=Beresta.Markdown.Wpf"` on the root element):
+(`xmlns:md="https://github.com/porohkun/Beresta.Markdown.Wpf"` on the root element):
 
 ```xml
-<ScrollViewer b:StickyScroll.Edge="Bottom" b:StickyScroll.CanUnstick="True">
-    <mdv:MarkdownViewer Markdown="{Binding Text}" Margin="24,16" />
+<ScrollViewer md:StickyScroll.Edge="Bottom" md:StickyScroll.CanUnstick="True">
+    <md:MarkdownViewer Markdown="{Binding Text}" Margin="24,16" />
 </ScrollViewer>
 ```
 
@@ -113,7 +113,7 @@ of yours with its own `ScrollViewer` gets the same behavior with one attached pr
 ```xml
 <ScrollViewer HorizontalScrollBarVisibility="Auto"
               VerticalScrollBarVisibility="Disabled"
-              b:NestedScroll.PassWheelToParent="True">
+              md:NestedScroll.PassWheelToParent="True">
     <TextBlock Text="{Binding Wide}" />
 </ScrollViewer>
 ```

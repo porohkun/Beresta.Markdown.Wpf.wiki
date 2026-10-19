@@ -25,7 +25,7 @@ answers that arrive piece by piece.
              FontFamily="Consolas" />
 
     <ScrollViewer Grid.Column="1">
-        <mdv:MarkdownViewer Markdown="{Binding Text, ElementName=Editor}" Margin="24,16" />
+        <md:MarkdownViewer Markdown="{Binding Text, ElementName=Editor}" Margin="24,16" />
     </ScrollViewer>
 </Grid>
 ```
@@ -44,12 +44,12 @@ default; zero hands the text over as soon as possible. The first chunk after a p
 text is applied as edits, so only the tail changes. `Complete` finishes the stream: the rest goes to the
 viewer at once, and a new chunk before `Reset` is an error. `Reset` clears the viewer and starts again.
 
-**`MainWindow.xaml`** (`xmlns:b="clr-namespace:Beresta.Markdown.Wpf.Behaviors;assembly=Beresta.Markdown.Wpf"` on
+**`MainWindow.xaml`** (`xmlns:md="https://github.com/porohkun/Beresta.Markdown.Wpf"` on
 the root element):
 
 ```xml
-<ScrollViewer b:StickyScroll.Edge="Bottom">
-    <mdv:MarkdownViewer x:Name="Viewer" Margin="24,16" />
+<ScrollViewer md:StickyScroll.Edge="Bottom">
+    <md:MarkdownViewer x:Name="Viewer" Margin="24,16" />
 </ScrollViewer>
 ```
 
@@ -88,7 +88,7 @@ every text is.
 **`MainWindow.xaml`**:
 
 ```xml
-<mdv:MarkdownViewer Markdown="{Binding Text, ElementName=Editor}" BackgroundParseThreshold="50000" />
+<md:MarkdownViewer Markdown="{Binding Text, ElementName=Editor}" BackgroundParseThreshold="50000" />
 ```
 
 While a long text is being parsed, the viewer shows the previous one: `TextMap`, the selection and
@@ -114,5 +114,5 @@ change in any order.
 **`MainWindow.xaml`**:
 
 ```xml
-<mdv:MarkdownViewer DocumentKey="{Binding Page.Id}" Markdown="{Binding Page.Text}" />
+<md:MarkdownViewer DocumentKey="{Binding Page.Id}" Markdown="{Binding Page.Text}" />
 ```

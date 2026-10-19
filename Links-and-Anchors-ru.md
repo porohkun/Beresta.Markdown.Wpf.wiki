@@ -72,7 +72,7 @@ Viewer.ScrollToAnchor("installation", 0.1);
              DisplayMemberPath="Text"
              SelectionChanged="OnContentsSelectionChanged" />
     <ScrollViewer>
-        <mdv:MarkdownViewer x:Name="Viewer"
+        <md:MarkdownViewer x:Name="Viewer"
                             Markdown="{Binding Text}"
                             ViewportChanged="OnViewportChanged"
                             Margin="24,16" />

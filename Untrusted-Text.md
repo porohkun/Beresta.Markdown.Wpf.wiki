@@ -29,7 +29,7 @@ The property is inherited: set it on a window or a list of messages.
 
 ```xml
 <ListBox ItemsSource="{Binding Messages}"
-         mdv:MarkdownViewer.ImagePolicy="{x:Static mdv:MdImagePolicy.Untrusted}" />
+         md:MarkdownViewer.ImagePolicy="{x:Static md:MdImagePolicy.Untrusted}" />
 ```
 
 A policy of your own lists the schemes and the hosts of the web it lets through.

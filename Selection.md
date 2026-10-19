@@ -111,7 +111,7 @@ selects anything until it is back. Ctrl+A then goes to the application: a comman
 `ApplicationCommands.SelectAll` on a window or a panel around the viewer gets it.
 
 ```xml
-<mdv:MarkdownViewer Markdown="{Binding Text}" IsSelectionEnabled="False" />
+<md:MarkdownViewer Markdown="{Binding Text}" IsSelectionEnabled="False" />
 ```
 
 The selection color is the theme key `Md.Selection.Brush` or the `SelectionBrush` property of a
@@ -129,7 +129,7 @@ same in the coordinates of an element of yours — see [Coordinates](Coordinates
 ```xml
 <ScrollViewer>
     <Grid Margin="24,16">
-        <mdv:MarkdownViewer x:Name="Viewer"
+        <md:MarkdownViewer x:Name="Viewer"
                             Markdown="{Binding Text}"
                             SelectionChanged="OnSelectionMoved"
                             ViewportChanged="OnSelectionMoved" />

@@ -9,7 +9,7 @@ does. Numbers start from 1.
 
 ```xml
 <ScrollViewer>
-    <mdv:MarkdownViewer Markdown="{Binding Text}"
+    <md:MarkdownViewer Markdown="{Binding Text}"
                         ShowSourceLineNumbers="True"
                         ShowCodeLineNumbers="True"
                         Margin="8,16,24,16" />
@@ -30,7 +30,7 @@ number. The width of the margin is one for the whole document, so it does not ju
 
 The margin uses the keys `Md.Gutter.FontFamily`, `Md.Gutter.Foreground`, `Md.Gutter.FontSize` and
 `Md.Gutter.Padding` — see [Theming](Theming). A template of the viewer of your own keeps the margin when
-it has `p:MdLineGutter x:Name="PART_Gutter"`.
+it has `md:MdLineGutter x:Name="PART_Gutter"`.
 
 ## Marks in the margin
 

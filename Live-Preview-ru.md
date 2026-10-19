@@ -25,7 +25,7 @@
              FontFamily="Consolas" />
 
     <ScrollViewer Grid.Column="1">
-        <mdv:MarkdownViewer Markdown="{Binding Text, ElementName=Editor}" Margin="24,16" />
+        <md:MarkdownViewer Markdown="{Binding Text, ElementName=Editor}" Margin="24,16" />
     </ScrollViewer>
 </Grid>
 ```
@@ -44,12 +44,12 @@
 хвост. `Complete` завершает поток: остаток уходит во вьюер сразу, а новый кусок до `Reset` — ошибка.
 `Reset` очищает вьюер и начинает заново.
 
-**`MainWindow.xaml`** (`xmlns:b="clr-namespace:Beresta.Markdown.Wpf.Behaviors;assembly=Beresta.Markdown.Wpf"` на
+**`MainWindow.xaml`** (`xmlns:md="https://github.com/porohkun/Beresta.Markdown.Wpf"` на
 корневом элементе):
 
 ```xml
-<ScrollViewer b:StickyScroll.Edge="Bottom">
-    <mdv:MarkdownViewer x:Name="Viewer" Margin="24,16" />
+<ScrollViewer md:StickyScroll.Edge="Bottom">
+    <md:MarkdownViewer x:Name="Viewer" Margin="24,16" />
 </ScrollViewer>
 ```
 
@@ -88,7 +88,7 @@ private async void OnAnswer(object sender, RoutedEventArgs e)
 **`MainWindow.xaml`**:
 
 ```xml
-<mdv:MarkdownViewer Markdown="{Binding Text, ElementName=Editor}" BackgroundParseThreshold="50000" />
+<md:MarkdownViewer Markdown="{Binding Text, ElementName=Editor}" BackgroundParseThreshold="50000" />
 ```
 
 Пока длинный текст разбирается, вьюер показывает прежний: `TextMap`, выделение и `SelectedMarkdown`
@@ -115,5 +115,5 @@ private async void OnAnswer(object sender, RoutedEventArgs e)
 **`MainWindow.xaml`**:
 
 ```xml
-<mdv:MarkdownViewer DocumentKey="{Binding Page.Id}" Markdown="{Binding Page.Text}" />
+<md:MarkdownViewer DocumentKey="{Binding Page.Id}" Markdown="{Binding Page.Text}" />
 ```

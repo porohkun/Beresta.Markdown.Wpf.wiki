@@ -39,7 +39,7 @@ Ctrl+Shift+C, пункт меню «Copy as Markdown» и `CopyMarkdown()` кл�
 
 ```xml
 <Button Content="Copy as Markdown"
-        Command="{x:Static mdv:MarkdownViewer.CopyMarkdownCommand}"
+        Command="{x:Static md:MarkdownViewer.CopyMarkdownCommand}"
         CommandTarget="{Binding ElementName=Viewer}" />
 ```
 
@@ -81,7 +81,7 @@ DataObject.AddCopyingHandler(Viewer, (_, e) =>
 </Window.CommandBindings>
 
 <ScrollViewer>
-    <mdv:MarkdownViewer x:Name="Viewer" Markdown="{Binding Text}" IsCopyEnabled="False" />
+    <md:MarkdownViewer x:Name="Viewer" Markdown="{Binding Text}" IsCopyEnabled="False" />
 </ScrollViewer>
 ```
 
@@ -105,15 +105,15 @@ private void OnCopy(object sender, ExecutedRoutedEventArgs e)
 **`MainWindow.xaml`**:
 
 ```xml
-<mdv:MarkdownViewer x:Name="Viewer" Markdown="{Binding Text}">
-    <mdv:MarkdownViewer.ContextMenu>
+<md:MarkdownViewer x:Name="Viewer" Markdown="{Binding Text}">
+    <md:MarkdownViewer.ContextMenu>
         <ContextMenu>
             <MenuItem Command="Copy"
                       CommandTarget="{Binding PlacementTarget, RelativeSource={RelativeSource AncestorType=ContextMenu}}" />
             <MenuItem Header="Search the web" Click="OnSearchWeb" />
         </ContextMenu>
-    </mdv:MarkdownViewer.ContextMenu>
-</mdv:MarkdownViewer>
+    </md:MarkdownViewer.ContextMenu>
+</md:MarkdownViewer>
 ```
 
 **`MainWindow.xaml.cs`**, в классе окна (`using System.Diagnostics;`):
