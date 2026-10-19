@@ -69,7 +69,9 @@ public ICommand OpenLinkCommand { get; }
 ## Your own link opener
 
 The links nobody handled go to the link opener — by default `MdSystemLinkOpener`, which opens web and
-mail addresses with the system handler and ignores the rest. Replace it to change that for every link
+mail addresses with the system handler and ignores the rest. The system gets the normalized address —
+spaces and quotes encoded — and a `mailto:` address keeps only `subject`, `body`, `cc` and `bcc` of its
+query: `attach` and the like are dropped. Replace the opener to change that for every link
 at once: ask before leaving the application, open files, log clicks. The opener is the inherited
 attached property `MarkdownLink.Opener`: set it on a viewer, a window or in a style.
 

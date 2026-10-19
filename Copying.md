@@ -16,6 +16,9 @@ whole is written as its source text.
 
 The HTML is made from this Markdown by the same Markdig pipeline as the document, extensions included:
 the syntax of an extension gets the HTML of its Markdig extension, and without one stays source text.
+The HTML repeats the screen: an image that `ImagePolicy` did not let through, and every image when
+`ImageLoader` is `{x:Null}`, goes as its alt text; the other images get absolute addresses, resolved
+against `BaseUri`, and an absolute `BaseUri` goes into the HTML as the address of its source.
 
 **Your code that pastes** (`using System.IO; using System.Text; using Beresta.Markdown.Wpf.Selection;`):
 

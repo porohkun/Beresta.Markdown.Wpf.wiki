@@ -51,6 +51,8 @@ network share.
 
 - **Links** do not open by themselves: only on a click, and the standard opener opens only addresses of
   the web and mail — see [Application Links](Application-Links#your-own-link-opener).
+- **Copying** puts on the clipboard the HTML of what is on the screen: an image the policy did not let
+  through goes as its alt text — see [Copying](Copying).
 - **HTML** does not run: known tags only format the text, the rest is shown as text — see
   [How It Renders](How-It-Renders#html-from-readmes). An `<img>` is an image like any other and obeys
   `ImagePolicy`. To show every tag as text, turn HTML off with `DisableHtml()` in `PipelineSetup` — see
