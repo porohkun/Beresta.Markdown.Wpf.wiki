@@ -105,7 +105,8 @@ this way by itself.
 ## Turning selection off
 
 `IsSelectionEnabled="False"` clears the selection, and neither the mouse, nor Ctrl+A, nor `Select`
-selects anything until it is back.
+selects anything until it is back. Ctrl+A then goes to the application: a command binding of
+`ApplicationCommands.SelectAll` on a window or a panel around the viewer gets it.
 
 ```xml
 <mdv:MarkdownViewer Markdown="{Binding Text}" IsSelectionEnabled="False" />

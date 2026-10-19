@@ -104,7 +104,8 @@ private void ShowNewText(string text)
 ## Выключить выделение
 
 `IsSelectionEnabled="False"` снимает выделение, и ни мышь, ни Ctrl+A, ни `Select` ничего не
-выделяют, пока его не вернут.
+выделяют, пока его не вернут. Ctrl+A тогда уходит приложению: его получает привязка команды
+`ApplicationCommands.SelectAll` на окне или панели вокруг вьюера.
 
 ```xml
 <mdv:MarkdownViewer Markdown="{Binding Text}" IsSelectionEnabled="False" />
