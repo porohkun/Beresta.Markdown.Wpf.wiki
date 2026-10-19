@@ -116,7 +116,7 @@ widget to keep its control, its extension must return the same `DataTemplate` in
 A new text lies on the old one as edits: an element paired with an old one keeps its control, its widget
 state and the selection. When the viewer shows another document — the next page, another file — give
 it a new `DocumentKey`: then nothing moves over from the previous document. The key and the text may
-change in any order.
+change in any order; when the key changes before the text, the new document is parsed once.
 
 **`MainWindow.xaml`**:
 
