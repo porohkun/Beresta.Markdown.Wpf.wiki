@@ -541,7 +541,7 @@ Viewer.Extensions.Add(new ReviewSet());
 Или для всех вьюеров приложения — **`App.xaml`**, после коллекции:
 
 ```xml
-<Style TargetType="mdv:MarkdownViewer" BasedOn="{StaticResource {x:Type mdv:MarkdownViewer}}">
+<Style TargetType="mdv:MarkdownViewer">
     <Setter Property="SharedExtensions" Value="{StaticResource AppExtensions}" />
 </Style>
 ```

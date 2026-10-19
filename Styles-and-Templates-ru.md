@@ -115,12 +115,13 @@
 <mdv:MarkdownViewer Markdown="{Binding Text}" StyleProvider="{StaticResource MyStyleProvider}" />
 ```
 
-Всем вьюерам окна провайдер задают стилем на основе собственного стиля вьюера.
+Всем вьюерам окна провайдер задают стилем. Шаблон вьюера приходит из стиля его темы, поэтому своему
+стилю `BasedOn` не нужен.
 
 **`MainWindow.xaml`**, ресурсы окна:
 
 ```xml
-<Style TargetType="mdv:MarkdownViewer" BasedOn="{StaticResource {x:Type mdv:MarkdownViewer}}">
+<Style TargetType="mdv:MarkdownViewer">
     <Setter Property="StyleProvider" Value="{StaticResource MyStyleProvider}" />
 </Style>
 ```

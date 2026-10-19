@@ -116,12 +116,13 @@ standard.
 <mdv:MarkdownViewer Markdown="{Binding Text}" StyleProvider="{StaticResource MyStyleProvider}" />
 ```
 
-For every viewer of a window, set the provider with a style based on the viewer's own one.
+For every viewer of a window, set the provider with a style. The template of the viewer comes from its
+theme style, so your style needs no `BasedOn`.
 
 **`MainWindow.xaml`**, the window resources:
 
 ```xml
-<Style TargetType="mdv:MarkdownViewer" BasedOn="{StaticResource {x:Type mdv:MarkdownViewer}}">
+<Style TargetType="mdv:MarkdownViewer">
     <Setter Property="StyleProvider" Value="{StaticResource MyStyleProvider}" />
 </Style>
 ```

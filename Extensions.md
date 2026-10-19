@@ -545,7 +545,7 @@ shared ones.
 Or for every viewer of the application — **`App.xaml`**, after the collection:
 
 ```xml
-<Style TargetType="mdv:MarkdownViewer" BasedOn="{StaticResource {x:Type mdv:MarkdownViewer}}">
+<Style TargetType="mdv:MarkdownViewer">
     <Setter Property="SharedExtensions" Value="{StaticResource AppExtensions}" />
 </Style>
 ```

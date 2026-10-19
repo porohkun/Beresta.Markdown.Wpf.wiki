@@ -20,8 +20,9 @@ the Russian one.
 
 ## Connect the theme
 
-The viewer draws blocks with the templates of its theme, `Themes/Generic.xaml`. WPF does not pick the
-theme up by itself: merge it into the application resources once. Without it the viewer stays empty.
+The viewer draws blocks with the templates of its theme, `Themes/Generic.xaml`. Merge it into the
+application resources once: the theme keys work only from there. Without it the viewer shows a hint
+with this address instead of the document and writes the same to `Trace`.
 
 **`App.xaml`**, the application resources:
 
