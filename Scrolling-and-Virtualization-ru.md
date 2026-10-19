@@ -60,7 +60,7 @@
     </ItemsControl.ItemsPanel>
     <ItemsControl.ItemTemplate>
         <DataTemplate>
-            <mdv:MarkdownViewer Markdown="{Binding Text}" Margin="8" />
+            <mdv:MarkdownViewer DocumentKey="{Binding Id}" Markdown="{Binding Text}" Margin="8" />
         </DataTemplate>
     </ItemsControl.ItemTemplate>
 </ItemsControl>
@@ -68,6 +68,10 @@
 
 `VirtualizingPanel.ScrollUnit="Pixel"` оставь: прокрутка к строке исходника, куску текста или якорю
 двигает прокрутку в пикселях.
+
+Дай каждому сообщению свой `DocumentKey`. С `VirtualizingPanel.VirtualizationMode="Recycling"` список
+отдаёт вьюер ушедшего из вида сообщения другому сообщению, и без ключа выделение и состояние виджетов
+старого сообщения перешли бы в новое — см. [Живой предпросмотр](Live-Preview-ru#другой-документ).
 
 ## Прилипание к краю
 

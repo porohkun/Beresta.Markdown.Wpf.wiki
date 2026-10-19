@@ -76,8 +76,10 @@ cleared.
 
 A position of the text map is valid only in its own map, and every new `Markdown` builds a new one.
 `TextMap.Track(range)` remembers a piece so that `TextMap.Find(tracked)` finds it in the map of any later
-text — by the blocks its ends stand in and by the text around them. If the block is gone, the piece is
-lost: `null`; if only its text is deleted, an empty piece stays in its place.
+text — by the blocks its ends stand in and by the text around them. If the block is gone or its text is
+rewritten so that neither end finds its words, the piece is lost: `null`. If only one end finds its
+place or the text of the piece is deleted, an empty piece stays there. The selection of the viewer is
+cleared in both cases.
 
 **`MainWindow.xaml.cs`**, in the window class (`using Beresta.Markdown.Wpf.Selection;`):
 

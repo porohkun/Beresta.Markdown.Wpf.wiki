@@ -60,7 +60,7 @@ messages, and a long message creates only its visible blocks.
     </ItemsControl.ItemsPanel>
     <ItemsControl.ItemTemplate>
         <DataTemplate>
-            <mdv:MarkdownViewer Markdown="{Binding Text}" Margin="8" />
+            <mdv:MarkdownViewer DocumentKey="{Binding Id}" Markdown="{Binding Text}" Margin="8" />
         </DataTemplate>
     </ItemsControl.ItemTemplate>
 </ItemsControl>
@@ -68,6 +68,11 @@ messages, and a long message creates only its visible blocks.
 
 Keep `VirtualizingPanel.ScrollUnit="Pixel"`: scrolling to a source line, a range or an anchor moves the
 scroll position by pixels.
+
+Give each message its `DocumentKey`. With `VirtualizingPanel.VirtualizationMode="Recycling"` the list
+hands the viewer of a message that scrolled away to another message, and without a key the selection and
+the widget state of the old message would move into the new one — see
+[Live Preview](Live-Preview#another-document).
 
 ## Sticking to the edge
 
