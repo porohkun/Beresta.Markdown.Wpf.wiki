@@ -79,6 +79,7 @@ default and how to change it; the details and examples are on the linked pages. 
 |---|---|---|
 | `ShowCodeCopyButton` — inherited | `True` | `False` hides the copy button of code blocks — [Code Blocks](Code-Blocks#the-copy-button) |
 | `ShowCodeLineNumbers` — inherited | `False` | `True` numbers the lines inside code blocks — [Code Blocks](Code-Blocks#line-numbers-inside-code) |
+| `CodeHighlighter` — inherited | none; in the editor — `MdAvalonCodeHighlighter` | the highlighter of code blocks: AvalonEdit or your own — [Code Blocks](Code-Blocks#syntax-highlighting) |
 | `ShowSourceLineNumbers` | `False` | `True` shows source line numbers in a margin — [Line Numbers](Line-Numbers) |
 
 ## Scrolling
@@ -106,6 +107,7 @@ default and how to change it; the details and examples are on the linked pages. 
 | `AutomationProperties.Name` | none | the name of the document for screen readers — [Accessibility](Accessibility) |
 | mark styles `Md.Mark.<Name>.Brush`, `.LineBrush` | `Found`, `Current`, `Added`, `Removed`, `Changed`, `Comment` | your names and colors — [Marks and Search](Search-Highlighting#the-look) |
 | `Md.Gap.Brush` | a hatching | the look of empty places — [Source Lines and Two Panes](Source-Lines-and-Two-Panes#empty-places) |
+| highlighting styles `Md.Code.<Look>.Style`, `.Foreground` | `Keyword`, `Type`, `String`, `Number`, `Comment` and others | your looks and colors — [Code Blocks](Code-Blocks#a-highlighter-of-your-own) |
 
 ## Your own syntax
 
@@ -117,7 +119,8 @@ default and how to change it; the details and examples are on the linked pages. 
 | `CreateState`, `MdWidget.State`, `IMdClickableState` | state of a widget that outlives its control — [Extensions](Extensions#widget-state) |
 | `EditSource`, `MarkdownViewer.ActivateWidgetCommand` | what a widget writes into the source when it is pressed or its state changes — [Extensions](Extensions#writing-to-the-source) |
 | `DescribeSource`, `MdSourceLook` | how a widget looks in the source of the editor — [Extensions](Extensions#the-look-in-the-source) |
-| `AllowsBackgroundParse`, `IMdBackgroundSafe` | whether an extension, a resolver or a handler may be called from a background thread — [Live Preview](Live-Preview#long-text-in-the-background) |
+| `IMdCodeHighlighter`, `MdCodeSpan` | a code highlighter of your own — [Code Blocks](Code-Blocks#a-highlighter-of-your-own) |
+| `AllowsBackgroundParse`, `IMdBackgroundSafe` | whether an extension, a resolver, a handler or a code highlighter may be called from a background thread — [Live Preview](Live-Preview#long-text-in-the-background) |
 
 ## Ready-made extensions
 

@@ -95,17 +95,20 @@ every text is.
 
 While a long text is being parsed, the viewer shows the previous one: `TextMap`, the selection and
 `SelectedMarkdown` belong to it, and the new text shows up when `TextMap` changes. Extensions, their
-resolvers and handlers are then called from a background thread; if one of them throws there — say, it
-touches a control — the text is parsed on the interface thread again. When it parses there without
-errors, `RenderFailed` reports the exception of the background parse with `IsBackground` set: the
-extension is not ready for a background thread — see [Extensions](Extensions#when-an-extension-throws).
+resolvers and handlers, and the code highlighter are then called from a background thread; if one of
+them throws there — say, it touches a control — the text is parsed on the interface thread again. When
+it parses there without errors, `RenderFailed` reports the exception of the background parse with
+`IsBackground` set: the extension is not ready for a background thread — see
+[Extensions](Extensions#when-an-extension-throws).
 
 A text goes to the background only when every connected extension allows it: an extension with
 `AllowsBackgroundParse` returning `false` keeps every parse on the interface thread. Ready-made
 extensions with your resolver or handlers — `WikiLinks`, `WikiEmbeds`, `Mentions`, `Shortcodes` and the
 sets with them — allow it only when the resolver, or the object of a handler's method, is marked
 `IMdBackgroundSafe` — see [Links and References](Kit-Links#connecting) and
-[Media and Data](Kit-Media#shortcodes).
+[Media and Data](Kit-Media#shortcodes). The code highlighter is the same: one not marked
+`IMdBackgroundSafe` keeps every parse on the interface thread — see
+[Code Blocks](Code-Blocks#a-highlighter-of-your-own).
 
 ## Identity of elements
 

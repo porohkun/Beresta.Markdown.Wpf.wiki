@@ -394,8 +394,11 @@ public sealed class SpoilerExtension : MdExtension
 | `Md.X.Background`, `Md.X.BorderBrush`, `Md.X.BorderThickness` | фон строк во всю ширину и полоса слева от них: её цвет и толщина слева |
 | `Md.X.Margin` | строки: верхнее поле перед первой строкой и нижнее после последней — высота, которая у блока в рисунке |
 
-Встроенные имена — `Heading1`–`Heading6`, `InlineCode`, `CodeBlock`, `Quote` и `Source.Markup` для знаков
-разметки, см. [Редактор](Editor-ru#вид-исходника); у `Bold`, `Italic`, `Strike` и `Link` своих ключей
+Вид без единого из этих ключей берёт цвета и шрифт из сеттеров стиля `Md.X.Style`, если он есть:
+`Foreground`, `Background`, `FontFamily`, `FontWeight`, `FontStyle`, `FontSize` и `TextDecorations`.
+
+Встроенные имена — `Heading1`–`Heading6`, `InlineCode`, `CodeBlock`, `Quote`, `Code.<Вид>` для
+подсвеченного кода и `Source.Markup` для знаков разметки, см. [Редактор](Editor-ru#вид-исходника); у `Bold`, `Italic`, `Strike` и `Link` своих ключей
 нет: это жирный, курсив, зачёркнутый и цвет `Md.Paragraph.LinkForeground`.
 
 Заметка из [блочного виджета](#блочный-виджет) пишет в текстовую карту свои вложенные блоки, поэтому в

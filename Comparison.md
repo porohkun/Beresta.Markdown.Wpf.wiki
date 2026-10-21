@@ -64,8 +64,9 @@ The ways to show Markdown in WPF:
 - **A browser** shows any HTML and CSS and draws formulas and diagrams with JavaScript libraries. The
   price is the WebView2 Runtime with its own processes; WPF elements cannot be drawn over the ordinary
   WebView2 control, only over `WebView2CompositionControl`.
-- **This viewer** needs .NET 7 or later and has no code highlighting, formulas, diagrams or printing out
-  of the box: they are left to [extensions](Extensions).
+- **This viewer** needs .NET 7 or later and has no formulas, diagrams or printing out of the box: they
+  are left to [extensions](Extensions). Code is highlighted by the AvalonEdit highlighter from the editor
+  package or by a highlighter of yours.
 
 ## The project
 
@@ -159,7 +160,7 @@ The ways to show Markdown in WPF:
 
 | | HTML | Code highlighting | Formulas | Mermaid diagrams | Syntax of other programs |
 |---|---|---|---|---|---|
-| This viewer | the tags of READMEs: `<details>`, `<p align>`, `<img>` and more | no | shown as source | shown as code | [ready-made extensions](Kit-Sets) |
+| This viewer | the tags of READMEs: `<details>`, `<p align>`, `<img>` and more | yes: AvalonEdit or your own — [Code Blocks](Code-Blocks#syntax-highlighting) | shown as source | shown as code | [ready-made extensions](Kit-Sets) |
 | MarkdownViewer.Wpf | some | not stated | not stated | not stated | not stated |
 | MarkdownWPF | a separate package: tables, lists, images, inline tags | no | no | shown as code | not stated |
 | MdXaml | a separate package | yes | not stated | not stated | not stated |

@@ -79,6 +79,7 @@
 |---|---|---|
 | `ShowCodeCopyButton` — наследуется | `True` | `False` прячет кнопку копирования блоков кода — [Блоки кода](Code-Blocks-ru#кнопка-копирования) |
 | `ShowCodeLineNumbers` — наследуется | `False` | `True` нумерует строки внутри блоков кода — [Блоки кода](Code-Blocks-ru#номера-строк-в-коде) |
+| `CodeHighlighter` — наследуется | нет; в редакторе — `MdAvalonCodeHighlighter` | подсветчик блоков кода: AvalonEdit или свой — [Блоки кода](Code-Blocks-ru#подсветка-синтаксиса) |
 | `ShowSourceLineNumbers` | `False` | `True` показывает номера строк исходника на полях — [Номера строк](Line-Numbers-ru) |
 
 ## Прокрутка
@@ -106,6 +107,7 @@
 | `AutomationProperties.Name` | нет | имя документа для экранных дикторов — [Доступность](Accessibility-ru) |
 | оформления пометок `Md.Mark.<Имя>.Brush`, `.LineBrush` | `Found`, `Current`, `Added`, `Removed`, `Changed`, `Comment` | свои имена и цвета — [Пометки и поиск](Search-Highlighting-ru#оформление) |
 | `Md.Gap.Brush` | штриховка | вид пустых мест — [Строки исходника и две панели](Source-Lines-and-Two-Panes-ru#пустые-места) |
+| стили подсветки `Md.Code.<Вид>.Style`, `.Foreground` | `Keyword`, `Type`, `String`, `Number`, `Comment` и другие | свои виды и цвета — [Блоки кода](Code-Blocks-ru#свой-подсветчик) |
 
 ## Свой синтаксис
 
@@ -117,7 +119,8 @@
 | `CreateState`, `MdWidget.State`, `IMdClickableState` | состояние виджета, которое живёт дольше его контрола — [Расширения](Extensions-ru#состояние-виджета) |
 | `EditSource`, `MarkdownViewer.ActivateWidgetCommand` | что виджет пишет в исходник, когда его нажали или его состояние сменилось — [Расширения](Extensions-ru#запись-в-исходник) |
 | `DescribeSource`, `MdSourceLook` | как виджет выглядит в исходнике редактора — [Расширения](Extensions-ru#оформление-в-исходнике) |
-| `AllowsBackgroundParse`, `IMdBackgroundSafe` | можно ли звать расширение, резолвер или обработчик из фонового потока — [Живой предпросмотр](Live-Preview-ru#длинный-текст-в-фоне) |
+| `IMdCodeHighlighter`, `MdCodeSpan` | свой подсветчик кода — [Блоки кода](Code-Blocks-ru#свой-подсветчик) |
+| `AllowsBackgroundParse`, `IMdBackgroundSafe` | можно ли звать расширение, резолвер, обработчик или подсветчик кода из фонового потока — [Живой предпросмотр](Live-Preview-ru#длинный-текст-в-фоне) |
 
 ## Готовые расширения
 

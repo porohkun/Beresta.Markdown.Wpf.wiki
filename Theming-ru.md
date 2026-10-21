@@ -65,6 +65,16 @@
     <SolidColorBrush x:Key="Md.CodeBlock.Background" Color="#161B22" />
     <SolidColorBrush x:Key="Md.CodeBlock.Foreground" Color="#E6EDF3" />
     <SolidColorBrush x:Key="Md.CodeBlock.BorderBrush" Color="#3D444D" />
+    <SolidColorBrush x:Key="Md.Code.Keyword.Foreground" Color="#FF7B72" />
+    <SolidColorBrush x:Key="Md.Code.Type.Foreground" Color="#FFA657" />
+    <SolidColorBrush x:Key="Md.Code.String.Foreground" Color="#A5D6FF" />
+    <SolidColorBrush x:Key="Md.Code.Number.Foreground" Color="#79C0FF" />
+    <SolidColorBrush x:Key="Md.Code.Comment.Foreground" Color="#8B949E" />
+    <SolidColorBrush x:Key="Md.Code.Preprocessor.Foreground" Color="#D2A8FF" />
+    <SolidColorBrush x:Key="Md.Code.Tag.Foreground" Color="#7EE787" />
+    <SolidColorBrush x:Key="Md.Code.Attribute.Foreground" Color="#79C0FF" />
+    <SolidColorBrush x:Key="Md.Code.Inserted.Foreground" Color="#AFF5B4" />
+    <SolidColorBrush x:Key="Md.Code.Deleted.Foreground" Color="#FFDCD7" />
     <SolidColorBrush x:Key="Md.Kbd.Background" Color="#161B22" />
     <SolidColorBrush x:Key="Md.Kbd.Foreground" Color="#E6EDF3" />
     <SolidColorBrush x:Key="Md.Kbd.BorderBrush" Color="#3D444D" />
@@ -128,6 +138,7 @@
 | Блок кода | `Md.CodeBlock.FontFamily`, `.FontSize`, `.Foreground`, `.Background`, `.BorderBrush`, `.BorderThickness`, `.Padding`, `.CornerRadius`, `.LineNumberForeground`, `.LineNumberMargin` |
 | Шапка блока кода | `Md.CodeBlock.HeaderFontFamily`\*, `.HeaderForeground`, `.HeaderFontSize`, `.HeaderMargin` |
 | Кнопка копирования кода | `Md.CodeBlock.CopyToolTip`, `Md.CodeBlock.CopyIcon`, `Md.CodeBlock.CopiedIcon` (обе `Geometry`), `.CopyIconSize`, `.CopyButtonPadding`, `.CopyButtonMargin`; рамка — `.BorderThickness` и `.CornerRadius` блока |
+| Подсветка кода | `Md.Code.<Вид>.Foreground` и стили `Md.Code.<Вид>.Style` для видов `Keyword`, `Type`, `String`, `Number`, `Comment`, `Preprocessor`, `Tag`, `Attribute`, `Inserted`, `Deleted`; `Md.Code.Punctuation.Style` — см. [Блоки кода](Code-Blocks-ru#свой-подсветчик) |
 | Цитата | `Md.Quote.BorderBrush`, `.BorderThickness`, `.Padding`, `.Margin` |
 | Плашка | `Md.Callout.BorderThickness`, `.Padding`, `.Margin`, `.CornerRadius`, `.Background`, `.ChevronMargin`, `.ContentMargin`; стрелка сворачивания — `Md.Details.MarkerIcon` и `Md.Details.MarkerSize`; для видов `Note`, `Tip`, `Important`, `Warning`, `Caution` и, для [готовых расширений](Kit-Callouts-ru#виды), `Abstract`, `Info`, `Todo`, `Success`, `Question`, `Failure`, `Danger`, `Bug`, `Example`, `Quote` — `Md.Callout.<Вид>.Brush`, `.Icon` (`Geometry`), `.Title` |
 | Сворачиваемый блок | `Md.Details.Title`, `.Margin`, `.ContentMargin`, `.MarkerForeground`, `.MarkerIcon` (`Geometry`), `.MarkerSize`, `.MarkerMargin` |
