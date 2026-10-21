@@ -123,6 +123,12 @@ writes into the source the way the syntax marks it, the HTML `<details>` include
 
 The rest of the line stays as written: other attributes, the title, other parameters.
 
+## In the source of the editor
+
+In the [editor](Editor) the lines of a callout get a bar in the color of its kind,
+`Md.Callout.<Kind>.Brush`, and the kind in the title line — `[!note]`, the word after `!!!` or `:::` —
+the same color. A kind without its own brush is drawn as `note`, as in the drawing.
+
 ## Copy as Markdown
 
 The callouts of all three extensions are copied in the Obsidian syntax — `> [!KIND]` with the fold

@@ -89,6 +89,12 @@ this order and then the first one again — see [Ticking tasks](Task-Lists#ticki
 `FootnoteTips`: a footnote reference shows the footnote in a tooltip, and the definition is not drawn
 where it is written.
 
+## In the source of the editor
+
+In the [editor](Editor) chips, review marks and spoilers are drawn with their `Span` styles: the
+background, the color and the line of the drawing; their frames — `::`, `{++` and `++}`, `||` and the
+others — are markup, a comment `{>>…<<}` is markup as a whole. A spoiler is not covered in the source.
+
 ## Look
 
 | Key | What it is |

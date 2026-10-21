@@ -397,12 +397,11 @@ A look named `X` takes the theme keys `Md.X.*`:
 | `Md.X.Background`, `Md.X.BorderBrush`, `Md.X.BorderThickness` | the background of lines across the width and the bar on their left: its color and its left thickness |
 | `Md.X.Margin` | lines: the top margin before the first line and the bottom one after the last — the height the block has in the drawing |
 
-A look without any of these keys takes the colors and the font from the setters of the style `Md.X.Style`,
-if there is one: `Foreground`, `Background`, `FontFamily`, `FontWeight`, `FontStyle`, `FontSize` and
-`TextDecorations`.
+A property without its own key comes from the setter of the style `Md.X.Style`, if there is one:
+`Foreground`, `Background`, `FontFamily`, `FontWeight`, `FontStyle`, `FontSize` and `TextDecorations`.
 
-The built-in names are `Heading1`–`Heading6`, `InlineCode`, `CodeBlock`, `Quote`, `Code.<Look>` for
-highlighted code and `Source.Markup` for markup — see [Editor](Editor#the-look-of-the-source); `Bold`, `Italic`, `Strike` and `Link` have no keys
+The built-in names are `Heading1`–`Heading6`, `InlineCode`, `CodeBlock`, `Quote`, `Callout.<Kind>` for
+callouts, `Code.<Look>` for highlighted code and `Source.Markup` for markup — see [Editor](Editor#the-look-of-the-source); `Bold`, `Italic`, `Strike` and `Link` have no keys
 of their own: they are bold, italic, struck out and the color `Md.Paragraph.LinkForeground`.
 
 The note from [A block widget](#a-block-widget) writes its nested blocks into the text map, so in the
@@ -547,7 +546,9 @@ Not every syntax of yours needs a widget: a piece of text with a look of its own
 or a deletion of a review — can stay text. Then it is selected by pieces, found by search and wrapped
 like the rest of the text. A text piece `RunVm` carries the name of its look in `StyleName` and is drawn
 with the `Span` style under the theme key `Md.<StyleName>.Style`; `Markup` is the frame it gets in
-«Copy as Markdown».
+«Copy as Markdown». In the source of the [editor](Editor) the piece has the look of its `StyleName`,
+and the frame is markup where the source starts and ends with it — see
+[The look in the source](#the-look-in-the-source).
 
 One Markdig node often gives several pieces — plain and bold text in one chip — so return them from
 `ConvertInlines`. An empty list hides the node. A piece of text made from scratch takes the formatting

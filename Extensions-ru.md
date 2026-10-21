@@ -394,11 +394,11 @@ public sealed class SpoilerExtension : MdExtension
 | `Md.X.Background`, `Md.X.BorderBrush`, `Md.X.BorderThickness` | фон строк во всю ширину и полоса слева от них: её цвет и толщина слева |
 | `Md.X.Margin` | строки: верхнее поле перед первой строкой и нижнее после последней — высота, которая у блока в рисунке |
 
-Вид без единого из этих ключей берёт цвета и шрифт из сеттеров стиля `Md.X.Style`, если он есть:
-`Foreground`, `Background`, `FontFamily`, `FontWeight`, `FontStyle`, `FontSize` и `TextDecorations`.
+Свойство без своего ключа берётся из сеттера стиля `Md.X.Style`, если он есть: `Foreground`,
+`Background`, `FontFamily`, `FontWeight`, `FontStyle`, `FontSize` и `TextDecorations`.
 
-Встроенные имена — `Heading1`–`Heading6`, `InlineCode`, `CodeBlock`, `Quote`, `Code.<Вид>` для
-подсвеченного кода и `Source.Markup` для знаков разметки, см. [Редактор](Editor-ru#вид-исходника); у `Bold`, `Italic`, `Strike` и `Link` своих ключей
+Встроенные имена — `Heading1`–`Heading6`, `InlineCode`, `CodeBlock`, `Quote`, `Callout.<Вид>` для
+плашек, `Code.<Вид>` для подсвеченного кода и `Source.Markup` для знаков разметки, см. [Редактор](Editor-ru#вид-исходника); у `Bold`, `Italic`, `Strike` и `Link` своих ключей
 нет: это жирный, курсив, зачёркнутый и цвет `Md.Paragraph.LinkForeground`.
 
 Заметка из [блочного виджета](#блочный-виджет) пишет в текстовую карту свои вложенные блоки, поэтому в
@@ -542,7 +542,9 @@ public override BlockVm? ConvertBlock(Block block, MdConvertContext context)
 правки — может остаться текстом. Тогда он выделяется кусками, находится поиском и переносится, как
 остальной текст. Кусок текста `RunVm` несёт имя своего оформления в `StyleName` и рисуется стилем
 `Span` с ключом темы `Md.<StyleName>.Style`; `Markup` — обрамление, с которым он попадает в
-«Копировать как Markdown».
+«Копировать как Markdown». В исходнике [редактора](Editor-ru) кусок рисуется видом своего `StyleName`,
+а обрамление — знаками разметки там, где исходник им начинается и кончается, — см.
+[Оформление в исходнике](#оформление-в-исходнике).
 
 Один узел Markdig часто даёт несколько кусков — простой и жирный текст в одном чипе, — поэтому их
 возвращают из `ConvertInlines`. Пустой список прячет узел. Кусок текста, созданный с нуля, берёт

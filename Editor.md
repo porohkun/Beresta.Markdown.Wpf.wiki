@@ -160,10 +160,12 @@ stay quotes, a list stays a list — see [Media and Data](Kit-Media#editing-valu
 ## The look of the source
 
 The source is drawn with the keys of the viewer theme: headings take their size and weight, code — its
-font and colors, links — their color, quotes — their bar. Code is highlighted as in the drawing: the
-editor takes `MdAvalonCodeHighlighter` unless `CodeHighlighter` is set — see
-[Code Blocks](Code-Blocks#syntax-highlighting). A look without keys of its own takes the colors and the
-font from the setters of its style `Md.<look>.Style`. The editor theme adds two keys of its own:
+font and colors, links — their color, quotes — their bar, callouts — the bar and the kind in the title
+in the color of their kind. Code is highlighted as in the drawing: the editor takes
+`MdAvalonCodeHighlighter` unless `CodeHighlighter` is set — see
+[Code Blocks](Code-Blocks#syntax-highlighting). A property of a look without its own key comes from the
+setter of its style `Md.<look>.Style`: styled text of extensions looks in the source as in the drawing.
+The editor theme adds two keys of its own:
 
 | Key | What it is |
 |---|---|
