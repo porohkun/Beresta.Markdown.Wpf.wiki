@@ -115,7 +115,8 @@ Novosibirsk,1 633 595,502
 ```
 ````
 
-It is the usual table of the theme: selected by cells and copied as Markdown as a table.
+It is the usual table of the theme: selected by cells and copied as Markdown as a table. In the source of
+the [editor](Editor#the-look-of-the-source) the block stands in columns by its separators.
 
 ## Properties card
 

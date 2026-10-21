@@ -385,7 +385,9 @@ name: `look.Mark(start, length, name)` for a piece of the source, `look.MarkLine
 for source lines counting from zero. A later mark is drawn over an earlier one, and the marks of
 extensions over the built-in ones. `look.MarkIndent(line, length)` marks the first characters of a line
 as its marker: the wrapped lines of this line start after it — list items and quotes mark their markers
-themselves.
+themselves. `look.MarkColumns(rows, alignments)` marks a table whose columns the editor lines up: the rows
+are source lines with the places of the separators that end their cells. `look.Text` is the shown source
+the places are in: the extension finds its marks in it.
 
 A look named `X` takes the theme keys `Md.X.*`:
 

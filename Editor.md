@@ -179,12 +179,20 @@ look with the key `Md.<look>.Margin` take its top margin on the first line and t
 A blank line keeps the height of a line of text. A wrapped line of a list item or a quote starts after its
 marker, under the text.
 
+A table stands in columns without spaces in its text: before each `|` the editor leaves room up to the edge
+of the column — by the widest cell with its formatting. A column `---:` is aligned to the right, `:---:` —
+to the center. The room is not text: the caret skips it, and it does not get into the selection or a copy;
+a click in it puts the caret at the end of the cell. A table wider than the editor stays as typed, and a
+row the parse does not take for a row of the table yet is not aligned. Tables from
+[CSV](Kit-Media#tables-from-csv) stand in columns by their separators.
+
+![A table in its source](images/editor-table.png)
+
 The source of a widget of your extension looks by what the widget writes into the text map, and the
 extension can describe it over that — see [Extensions](Extensions#the-look-in-the-source).
 
 ## Good to know
 
-- Tables are edited as typed: the columns are not aligned.
 - The editor sets `AreControlsEditable`, `IsSelectionEnabled` and `IsFrontMatterEditable` of the viewer
   by its mode; set the mode, not them.
 - A long text may be parsed in the background, as in the viewer — see
