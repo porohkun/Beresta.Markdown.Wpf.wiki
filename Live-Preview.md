@@ -35,6 +35,8 @@ background — see [Long text in the background](#long-text-in-the-background). 
 place being edited, scroll the editor and the viewer together — see
 [Following an editor](Source-Lines-and-Two-Panes#following-an-editor).
 
+To edit the source right where it is drawn, without a second pane, take the [editor](Editor).
+
 ## A streamed answer
 
 An answer of a model or of the network that comes in chunks goes to the viewer through

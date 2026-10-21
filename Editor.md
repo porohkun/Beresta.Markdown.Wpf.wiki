@@ -1,0 +1,178 @@
+﻿**English** | [Русский](Editor-ru)
+
+`MarkdownEditor` from the second package edits the source of its document right where it is drawn. It is
+the viewer with everything the viewer can do, plus the source in [AvalonEdit](https://github.com/icsharpcode/AvalonEdit):
+the blocks under the caret show their Markdown, and the rest of the document stays drawn.
+
+![The block under the caret shows its source](images/editor-blocks.png)
+
+## Install
+
+**Terminal**, in the folder of your application project:
+
+```bash
+dotnet add package Beresta.Markdown.Wpf.Editor
+```
+
+The package brings the viewer of the same version and AvalonEdit. Merge the theme of the editor into the
+application resources **after** the theme of the viewer: it holds the keys of the source look.
+
+**`App.xaml`**, the application resources:
+
+```xml
+<Application.Resources>
+    <ResourceDictionary>
+        <ResourceDictionary.MergedDictionaries>
+            <ResourceDictionary Source="pack://application:,,,/Beresta.Markdown.Wpf;component/Themes/Generic.xaml" />
+            <ResourceDictionary Source="pack://application:,,,/Beresta.Markdown.Wpf.Editor;component/Themes/Generic.xaml" />
+        </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+</Application.Resources>
+```
+
+## Edit a document
+
+The editor lives in your scrolling like the viewer. The XAML namespace is the same:
+`xmlns:md="https://github.com/porohkun/Beresta.Markdown.Wpf"`.
+
+**`MainWindow.xaml`**, the window content; `Text` is a string property of your view model:
+
+```xml
+<ScrollViewer>
+    <md:MarkdownEditor x:Name="Editor"
+                       Markdown="{Binding Text, Mode=TwoWay}"
+                       EditMode="Blocks"
+                       Margin="24,16" />
+</ScrollViewer>
+```
+
+The source lives in the document of AvalonEdit. The edited text goes to `Markdown` a second after the
+last edit and at least every five seconds while typing goes on; a two-way binding hands it to your
+application. `CommitText()` hands it over at once — call it before saving.
+
+**`MainWindow.xaml.cs`**, before saving the file:
+
+```csharp
+Editor.CommitText();
+File.WriteAllText(path, Editor.Markdown);
+```
+
+A new `Markdown` from your application goes into AvalonEdit the way AvalonEdit takes a new text: the
+caret goes to the start, the undo history is cleared, the edited blocks are drawn again. Merging the
+edits of the user with a text from outside is up to the application.
+
+## Modes
+
+`EditMode` chooses how the editor edits:
+
+| Mode | What is seen | What is edited |
+|---|---|---|
+| `View` — by default | the drawing | nothing, like the viewer |
+| `Controls` | the drawing | task boxes and folding write into the source — see [Task Lists](Task-Lists#ticking-tasks) |
+| `Blocks` | the drawing; the blocks under the caret and the selection — their source | the edited blocks; outside them task boxes and folding, as in `Controls` |
+| `Full` | the whole source in place of the drawing | the whole source |
+
+![The whole source in place of the drawing](images/editor-full.png)
+
+In `Blocks`, the edited blocks are the top-level blocks under the caret and the selection, always whole:
+a list, a quote or a callout is edited as a whole. Lines the viewer does not draw — link definitions,
+comments, hidden front matter — are edited together with the neighbouring block. While you type the
+edited blocks only grow: a blank line that splits a paragraph does not cut them; when the caret leaves,
+the blocks it left are drawn again. An unclosed code fence turns everything below into code, and the
+edited blocks grow to cover it.
+
+Switching the mode keeps the caret and the scrolling. In `Blocks` nothing is edited until a click or a
+key; leaving to `View` hands the text over.
+
+## Keys and mouse
+
+| Action | What happens |
+|---|---|
+| a click on the drawing in `Blocks` | the caret goes to the start of the source line under the mouse, and its block becomes edited; dragging selects the source and makes the blocks under the mouse edited |
+| Ctrl+click on a link, an image, a card, a copy button | as in the viewer |
+| a click on a task box or a folding header | writes into the source; the caret does not move |
+| arrows, Ctrl+Home, Ctrl+End | across the whole document; the block the caret comes to becomes edited |
+| PageUp, PageDown | by the height of the screen, not of the edited blocks |
+| Ctrl+A | selects the whole source, and it all becomes edited |
+| Esc, the editor loses focus | the edited blocks are drawn again; the typed text stays and goes to `Markdown` at once |
+| Enter in a list item | a new item with the same marker: the next number, `- [ ] ` after a task; in an item with only a marker — leaves the list |
+| Tab, Shift+Tab in a list item | moves the item with all its lines under the text of the item above, or back to its parent |
+| typing ```` ``` ```` or `~~~` at the start of a line | the fence closes on the next line if nothing below closes it |
+| Ctrl+V | pastes plain text only |
+| Ctrl+Z, Ctrl+Y | undo and redo across the whole document; the caret goes to the undone place |
+
+When the edited blocks change, the line of the caret stays at its place on the screen.
+
+## Undo and the source from code
+
+| Members | What for |
+|---|---|
+| `Undo()`, `Redo()`, `CanUndo`, `CanRedo` | undo of AvalonEdit: typing, task boxes, folding and fields of the properties card are in it; the caret goes to the undone place |
+| `SourceCaretOffset`, `SourceSelectionStart`, `SourceSelectionLength`, `SelectSource(start, length)` | the caret and the selection in the source; in `Blocks` their blocks become edited. `SelectionStart` and `SelectionLength` of the viewer are the selection in the drawing |
+| `InsertText(text)` | text in place of the selection or at the caret |
+| `CommitText()` | the edited text goes to `Markdown` at once |
+| `SourceChanged` — event | every edit of the source: the place, how much went away, what came in |
+| `TextEditor` | AvalonEdit itself: its options and everything else |
+
+**`MainWindow.xaml.cs`**, a button that inserts a link:
+
+```csharp
+private void OnInsertLink(object sender, RoutedEventArgs e) => Editor.InsertText("[text](https://example.com)");
+```
+
+A click on a task box asks for the edit with the routed event `SourceEditRequested`, as in the viewer.
+The editor puts the edit into AvalonEdit with its undo, unless your handler of the event sets `Handled`.
+
+## Front matter
+
+With [`PropertiesCard`](Kit-Media#properties-card) front matter is drawn as a card. `FrontMatterEditing`
+chooses how it is edited:
+
+| Value | Where it is edited |
+|---|---|
+| `Text` — by default | in `Blocks` and `Full` — as text, like any other block; in `Controls` — in the fields of the card |
+| `Fields` | in the fields of the card in every mode that edits; in `Full` the source starts after front matter |
+| `None` | nowhere: the card only shows; in `Full` the source starts after front matter |
+
+![Fields of the properties card](images/editor-controls.png)
+
+A field writes its value the same way the value was written: plain stays plain while it is safe, quotes
+stay quotes, a list stays a list — see [Media and Data](Kit-Media#editing-values).
+
+**`MainWindow.xaml`**:
+
+```xml
+<md:MarkdownEditor Markdown="{Binding Text, Mode=TwoWay}" EditMode="Blocks" FrontMatterEditing="Fields">
+    <md:MarkdownEditor.Extensions>
+        <md:PropertiesCard />
+    </md:MarkdownEditor.Extensions>
+</md:MarkdownEditor>
+```
+
+## The look of the source
+
+The source is drawn with the keys of the viewer theme: headings take their size and weight, code — its
+font and colors, links — their color, quotes — their bar. The editor theme adds two keys of its own:
+
+| Key | What it is |
+|---|---|
+| `Md.Source.Markup.Foreground` | the color of markup: `#` of headings, `**`, backticks, list markers, link brackets and addresses, `\|` of tables |
+| `Md.Source.Background` | the background of the edited blocks |
+
+**`App.xaml`**, after the editor theme:
+
+```xml
+<SolidColorBrush x:Key="Md.Source.Markup.Foreground" Color="#999999" />
+```
+
+The source of a widget of your extension is plain text until the extension describes it — see
+[Extensions](Extensions#the-look-in-the-source).
+
+## Good to know
+
+- Tables are edited as typed: the columns are not aligned.
+- The editor sets `AreControlsEditable`, `IsSelectionEnabled` and `IsFrontMatterEditable` of the viewer
+  by its mode; set the mode, not them.
+- A long text may be parsed in the background, as in the viewer — see
+  [Live Preview](Live-Preview#long-text-in-the-background): until the new parse lands, the drawing
+  shows the previous text.

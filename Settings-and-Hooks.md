@@ -30,6 +30,8 @@ default and how to change it; the details and examples are on the linked pages. 
 |---|---|---|
 | `AreControlsEditable` — inherited | `False`: task boxes only show, whether a block is folded lives in the viewer | `True` — a click on a task box and folding write into the source — [Task Lists](Task-Lists#ticking-tasks), [Callouts](Kit-Callouts#folding-in-the-source) |
 | `SourceEditRequested` — bubbling routed event | not handled: the viewer applies the edit to `Markdown` | handle it to apply the edit yourself — say, in an editor, with its undo — [Task Lists](Task-Lists#ticking-tasks) |
+| `IsFrontMatterEditable` — inherited | `False`: the properties card only shows | `True` — while controls edit the source, values of the properties card are edited in input fields — [Media and Data](Kit-Media#editing-values) |
+| `MarkdownEditor` from the second package | — | the source is edited right where it is drawn: modes, undo, the source from code — [Editor](Editor) |
 
 ## Links
 
@@ -114,6 +116,7 @@ default and how to change it; the details and examples are on the linked pages. 
 | `IMdTextSource`, `IMdCopyText`, `IMdMarkdownText` | how a widget is selected and copied — [Extensions](Extensions#text-of-a-widget) |
 | `CreateState`, `MdWidget.State`, `IMdClickableState` | state of a widget that outlives its control — [Extensions](Extensions#widget-state) |
 | `EditSource`, `MarkdownViewer.ActivateWidgetCommand` | what a widget writes into the source when it is pressed or its state changes — [Extensions](Extensions#writing-to-the-source) |
+| `DescribeSource`, `MdSourceLook` | how a widget looks in the source of the editor — [Extensions](Extensions#the-look-in-the-source) |
 | `AllowsBackgroundParse`, `IMdBackgroundSafe` | whether an extension, a resolver or a handler may be called from a background thread — [Live Preview](Live-Preview#long-text-in-the-background) |
 
 ## Ready-made extensions
@@ -141,3 +144,70 @@ default and how to change it; the details and examples are on the linked pages. 
 | `GetMarksAt(point)`, `GetMarksAt(position)` | the marks under the mouse: a context menu, tooltips — [Marks and Search](Search-Highlighting#what-is-under-the-mouse) |
 | `TextMap.Track`, `TextMap.TrackSourceLines`, `TextMap.Find` | places that survive a new text — [Selection](Selection#places-that-survive-a-new-text) |
 | `TextMap.RangeOfSourceLines`, `TextMap.SourceLineOf`, `TextMap.Headings`, `MdTextMap.AnchorOf` | text map, source lines, headings — [Selection](Selection#positions-the-text-map), [Links and Anchors](Links-and-Anchors#table-of-contents) |
+
+## A control of your own
+
+A control derived from `MarkdownViewer` can put its own element into the document in place of blocks —
+the [editor](Editor) puts AvalonEdit there this way. Protected members:
+
+| Members | What for |
+|---|---|
+| `SetSourceWindow(firstLine, lastLine, element, rows)`, `ClearSourceWindow()` | puts your element in place of the top-level blocks on these source lines, counting from zero, and takes it out; a block that sticks out of the lines goes under the element as a whole |
+| `IMdSourceRows` | where the source lines are inside your element: line numbers, marks, scrolling to a line and `GetSourceLineOffset` of the viewer use it; `RowsChanged` tells the viewer the lines moved |
+| `HoldSourceWindow()` | keeps your element where it stands on the screen while heights in the document change, until someone else scrolls |
+| `TopBlockSpans` | places of the top-level blocks of the last parse, blank lines included |
+| `OnDocumentApplied()` | a new parse has been laid on the document |
+| `ShownMarkdown` | the text of the shown document: places of the model and of edits are in it; while a long text is parsed in the background, it lags behind `Markdown` |
+| `ApplySourceEdit(edit)` | applies an edit of the source that no handler of `SourceEditRequested` took; by default — to `Markdown` |
+| `GetSourceLook()` | how the source of the shown document looks — [Extensions](Extensions#the-look-in-the-source) |
+
+**`BlockSourceViewer.cs`**, a viewer that shows the source of the block on a line in place of the block:
+
+```csharp
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Media;
+using Beresta.Markdown.Wpf;
+using Beresta.Markdown.Wpf.Scrolling;
+
+public sealed class BlockSourceViewer : MarkdownViewer
+{
+    private const double Row = 20;
+
+    public void ShowSource(int line)
+    {
+        var span = TopBlockSpans.First(span => span.StartLine <= line && line <= span.EndLine);
+        var source = new TextBlock
+        {
+            Text = ShownMarkdown.Substring(span.Start, span.Length),
+            FontFamily = new FontFamily("Consolas"),
+            LineHeight = Row,
+            LineStackingStrategy = LineStackingStrategy.BlockLineHeight
+        };
+        SetSourceWindow(span.StartLine, span.EndLine, source, new FixedRows(span.StartLine, span.EndLine, Row));
+    }
+
+    public void HideSource() => ClearSourceWindow();
+}
+
+public sealed class FixedRows(int firstLine, int lastLine, double row) : IMdSourceRows
+{
+    public event EventHandler? RowsChanged
+    {
+        add { }
+        remove { }
+    }
+
+    public double? GetSourceLineOffset(double line) => (Math.Clamp(line, firstLine, lastLine + 1) - firstLine) * row;
+
+    public double? GetSourceLineAt(double offset) => firstLine + Math.Clamp(offset / row, 0, lastLine + 1 - firstLine);
+
+    public IReadOnlyList<(int Line, double Top, double Height)> VisibleRows()
+        => Enumerable.Range(firstLine, lastLine - firstLine + 1)
+            .Select(line => (line, (line - firstLine) * row, row))
+            .ToList();
+}
+```
+
+`ShowSource(2)` puts the source of the block on the third line in its place, `HideSource()` draws the
+block again.

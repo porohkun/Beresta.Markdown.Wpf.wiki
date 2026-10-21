@@ -20,6 +20,7 @@
 | `SelectTemplate(item, container)` | возвращает шаблон своей модели; `null` — не своя |
 | `CreateState(node)` | создаёт состояние виджета, которое переживает его контрол; `null` — состояния нет |
 | `EditSource(node, state, context)` | что записать в исходник, когда твой виджет нажали или его состояние сменилось; `null` — ничего |
+| `DescribeSource(node, look)` | как твой виджет выглядит в исходнике [редактора](Editor-ru); по умолчанию — простой текст |
 
 Вьюер опрашивает расширения по порядку, раньше своего разбора и раньше провайдера стилей, так что
 побеждает первое ответившее. `MdConvertContext` разбирает содержимое своего узла так же, как остальной
@@ -368,6 +369,50 @@ public sealed class SpoilerExtension : MdExtension
 <Button Content="Done"
         Command="{x:Static md:MarkdownViewer.ActivateWidgetCommand}"
         CommandParameter="{Binding}" />
+```
+
+## Оформление в исходнике
+
+В [редакторе](Editor-ru) правимые блоки показывают свой исходник, нарисованный ключами темы. Своя модель
+со всем, что в ней, там — простой текст, пока расширение не опишет её в `DescribeSource(node, look)`;
+встроенная модель, которую сделало расширение, рисуется как встроенная. Описание даёт виды по имени:
+`look.Mark(start, length, name)` — куску исходника, `look.MarkLines(firstLine, lastLine, name)` —
+строкам исходника, считая с нуля. Поздняя пометка рисуется поверх ранней, а пометки расширений — поверх
+встроенных.
+
+Вид с именем `X` берёт ключи темы `Md.X.*`:
+
+| Ключи | Что дают |
+|---|---|
+| `Md.X.Foreground`, `Md.X.Background`, `Md.X.FontFamily`, `Md.X.FontWeight`, `Md.X.FontStyle`, `Md.X.FontSize` | цвет текста, фон и шрифт куска |
+| `Md.X.Background`, `Md.X.BorderBrush`, `Md.X.BorderThickness` | фон строк во всю ширину и полоса слева от них: её цвет и толщина слева |
+
+Встроенные имена — `Heading1`–`Heading6`, `InlineCode`, `CodeBlock`, `Quote` и `Source.Markup` для знаков
+разметки, см. [Редактор](Editor-ru#вид-исходника); у `Bold`, `Italic`, `Strike` и `Link` своих ключей
+нет: это жирный, курсив, зачёркнутый и цвет `Md.Paragraph.LinkForeground`.
+
+Заметка из [блочного виджета](#блочный-виджет) получает в исходнике фон и полосу, а её `:::note` —
+знаки разметки.
+
+**`NoteExtension.cs`**, в расширении:
+
+```csharp
+public override void DescribeSource(NodeVm node, MdSourceLook look)
+{
+    if (node is NoteVm note)
+    {
+        look.MarkLines(note.Source.StartLine, note.Source.EndLine, "Note");
+        look.Mark(note.Source.Start, ":::note".Length, "Source.Markup");
+    }
+}
+```
+
+**`App.xaml`**, после темы редактора:
+
+```xml
+<SolidColorBrush x:Key="Md.Note.Background" Color="#F0F4FD" />
+<SolidColorBrush x:Key="Md.Note.BorderBrush" Color="#326CF3" />
+<Thickness x:Key="Md.Note.BorderThickness">4,0,0,0</Thickness>
 ```
 
 ## Перекрытие встроенного синтаксиса

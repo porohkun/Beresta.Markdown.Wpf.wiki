@@ -30,6 +30,8 @@
 |---|---|---|
 | `AreControlsEditable` — наследуется | `False`: флажки задач только показывают, свёрнутость блоков помнит вьюер | `True` — щелчок по флажку задачи и сворачивание пишут в исходник — [Списки задач](Task-Lists-ru#отметка-задач), [Плашки](Kit-Callouts-ru#свёрнутость-в-исходнике) |
 | `SourceEditRequested` — всплывающее маршрутизируемое событие | не обработано: вьюер применяет правку к `Markdown` | обработать, чтобы применить правку самому — например, в редакторе, с его отменой — [Списки задач](Task-Lists-ru#отметка-задач) |
+| `IsFrontMatterEditable` — наследуется | `False`: карточка свойств только показывает | `True` — пока контролы правят исходник, значения карточки свойств правятся в полях ввода — [Медиа и данные](Kit-Media-ru#правка-значений) |
+| `MarkdownEditor` из второго пакета | — | исходник правится прямо там, где нарисован: режимы, отмена, исходник из кода — [Редактор](Editor-ru) |
 
 ## Ссылки
 
@@ -114,6 +116,7 @@
 | `IMdTextSource`, `IMdCopyText`, `IMdMarkdownText` | как виджет выделяется и копируется — [Расширения](Extensions-ru#текст-виджета) |
 | `CreateState`, `MdWidget.State`, `IMdClickableState` | состояние виджета, которое живёт дольше его контрола — [Расширения](Extensions-ru#состояние-виджета) |
 | `EditSource`, `MarkdownViewer.ActivateWidgetCommand` | что виджет пишет в исходник, когда его нажали или его состояние сменилось — [Расширения](Extensions-ru#запись-в-исходник) |
+| `DescribeSource`, `MdSourceLook` | как виджет выглядит в исходнике редактора — [Расширения](Extensions-ru#оформление-в-исходнике) |
 | `AllowsBackgroundParse`, `IMdBackgroundSafe` | можно ли звать расширение, резолвер или обработчик из фонового потока — [Живой предпросмотр](Live-Preview-ru#длинный-текст-в-фоне) |
 
 ## Готовые расширения
@@ -141,3 +144,69 @@
 | `GetMarksAt(point)`, `GetMarksAt(position)` | пометки под мышью: контекстное меню, подсказки — [Пометки и поиск](Search-Highlighting-ru#что-под-мышью) |
 | `TextMap.Track`, `TextMap.TrackSourceLines`, `TextMap.Find` | места, которые переживают новый текст — [Выделение](Selection-ru#места-которые-переживают-новый-текст) |
 | `TextMap.RangeOfSourceLines`, `TextMap.SourceLineOf`, `TextMap.Headings`, `MdTextMap.AnchorOf` | текстовая карта, строки исходника, заголовки — [Выделение](Selection-ru#позиции-текстовая-карта), [Ссылки и якоря](Links-and-Anchors-ru#оглавление) |
+
+## Свой контрол
+
+Наследник `MarkdownViewer` может поставить в документ свой элемент вместо блоков — так
+[редактор](Editor-ru) ставит туда AvalonEdit. Защищённые члены:
+
+| Члены | Зачем |
+|---|---|
+| `SetSourceWindow(firstLine, lastLine, element, rows)`, `ClearSourceWindow()` | ставит твой элемент вместо блоков верхнего уровня на этих строках исходника, считая с нуля, и убирает его; блок, который вылезает за строки, уходит под элемент целиком |
+| `IMdSourceRows` | где строки исходника внутри твоего элемента: по нему работают номера строк, пометки, прокрутка к строке и `GetSourceLineOffset` вьюера; `RowsChanged` говорит вьюеру, что строки сдвинулись |
+| `HoldSourceWindow()` | держит твой элемент там, где он стоит на экране, пока высоты в документе меняются, — до прокрутки кем-то другим |
+| `TopBlockSpans` | места блоков верхнего уровня последнего разбора, пустые строки тоже |
+| `OnDocumentApplied()` | новый разбор лёг на документ |
+| `ShownMarkdown` | текст показанного документа: места модели и правок — в нём; пока длинный текст разбирается в фоне, он отстаёт от `Markdown` |
+| `ApplySourceEdit(edit)` | применяет правку исходника, которую не взял ни один обработчик `SourceEditRequested`; по умолчанию — к `Markdown` |
+| `GetSourceLook()` | как выглядит исходник показанного документа — [Расширения](Extensions-ru#оформление-в-исходнике) |
+
+**`BlockSourceViewer.cs`**, вьюер, который показывает исходник блока на строке вместо самого блока:
+
+```csharp
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Media;
+using Beresta.Markdown.Wpf;
+using Beresta.Markdown.Wpf.Scrolling;
+
+public sealed class BlockSourceViewer : MarkdownViewer
+{
+    private const double Row = 20;
+
+    public void ShowSource(int line)
+    {
+        var span = TopBlockSpans.First(span => span.StartLine <= line && line <= span.EndLine);
+        var source = new TextBlock
+        {
+            Text = ShownMarkdown.Substring(span.Start, span.Length),
+            FontFamily = new FontFamily("Consolas"),
+            LineHeight = Row,
+            LineStackingStrategy = LineStackingStrategy.BlockLineHeight
+        };
+        SetSourceWindow(span.StartLine, span.EndLine, source, new FixedRows(span.StartLine, span.EndLine, Row));
+    }
+
+    public void HideSource() => ClearSourceWindow();
+}
+
+public sealed class FixedRows(int firstLine, int lastLine, double row) : IMdSourceRows
+{
+    public event EventHandler? RowsChanged
+    {
+        add { }
+        remove { }
+    }
+
+    public double? GetSourceLineOffset(double line) => (Math.Clamp(line, firstLine, lastLine + 1) - firstLine) * row;
+
+    public double? GetSourceLineAt(double offset) => firstLine + Math.Clamp(offset / row, 0, lastLine + 1 - firstLine);
+
+    public IReadOnlyList<(int Line, double Top, double Height)> VisibleRows()
+        => Enumerable.Range(firstLine, lastLine - firstLine + 1)
+            .Select(line => (line, (line - firstLine) * row, row))
+            .ToList();
+}
+```
+
+`ShowSource(2)` ставит исходник блока на третьей строке на его место, `HideSource()` рисует блок снова.

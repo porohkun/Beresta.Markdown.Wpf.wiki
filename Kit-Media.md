@@ -120,10 +120,9 @@ It is the usual table of the theme: selected by cells and copied as Markdown as 
 ## Properties card
 
 `PropertiesCard`: the [front matter](How-It-Renders#front-matter-is-not-drawn) at the start of the document is a
-«key — value» table. Values are parsed only to be shown: `key: value` with or without quotes; lists
-`[a, b]` and `- a` lines become one line with commas; `|` and `>` text keeps its lines; anything nested
-is shown as text. The parsed data is not given out: the text of the block is still in `FrontMatter`,
-and parsing YAML is up to the application.
+«key — value» table: `key: value` with or without quotes; lists `[a, b]` and `- a` lines become one line
+with commas; `|` and `>` text keeps its lines; anything nested is shown as text. The text of the block is
+still in `FrontMatter`, and parsing YAML for your own needs is up to the application.
 
 **Any `.md` file**:
 
@@ -138,6 +137,38 @@ author:
 
 Copied as Markdown whole, the card gives back the front matter as it is written.
 
+### Editing values
+
+While `AreControlsEditable` and `IsFrontMatterEditable` are on, a flat value and a simple list are
+edited in an input field: Enter and losing focus write the value into the source, Esc returns the
+written one. The edit goes through `SourceEditRequested`, like a ticked task — see
+[Task Lists](Task-Lists#ticking-tasks); in the [editor](Editor#front-matter) it gets into its undo.
+Nested and multiline values, `{…}` maps, anchors, aliases and tags are only shown.
+
+**`MainWindow.xaml`**:
+
+```xml
+<md:MarkdownViewer Markdown="{Binding Text, Mode=TwoWay}" AreControlsEditable="True" IsFrontMatterEditable="True">
+    <md:MarkdownViewer.Extensions>
+        <md:PropertiesCard />
+    </md:MarkdownViewer.Extensions>
+</md:MarkdownViewer>
+```
+
+A new value is written the way the old one was:
+
+| Was | Written |
+|---|---|
+| `key: value` | plain while it is safe, otherwise in double quotes with `"` and `\` escaped; an empty field leaves the key without a value |
+| `key: 'value'` | in single quotes, `'` doubled |
+| `key: "value"` | in double quotes |
+| `key: [a, b]` | in brackets: the field is split into items by commas, each item is a plain value; brackets inside an item put it in quotes |
+| `- a` lines | lines with the same indent, each item is a plain value |
+
+A plain value is not safe when it starts or ends with a space, has `: ` or ` #` inside, ends with `:`,
+starts with one of `-?:,[]{}#&*!|>'"%@` or a backtick, or looks like `true`, `false`, `null`, `~`,
+`yes`, `no`, `on`, `off` or a number while the old value did not. A comment after the value stays.
+
 ## Look
 
 | Key | What it is |
@@ -146,7 +177,7 @@ Copied as Markdown whole, the card gives back the front matter as it is written.
 | `Md.VideoCard.PreviewStyle` | `MdImage` style of the preview |
 | `Md.LinkCard.Template` | the template of a link card; `Md.LinkCard.Padding`, `.Icon`, `.IconStrokeThickness`, the size and the margin of the icon `Md.Icon.Size`, `Md.Icon.Margin`; the address looks like a figure caption: `Md.Figure.CaptionForeground`, `Md.Figure.CaptionFontSize` |
 | `Md.Card.CornerRadius` | the rounding of the video card and the link card |
-| `Md.Properties.Template` | the template of the properties card; `Md.Properties.KeyStyle` is the `MdTextBlock` style of a key |
+| `Md.Properties.Template` | the template of the properties card; `Md.Properties.KeyStyle` is the `MdTextBlock` style of a key; the input field of a value is `md:MdPropertyBox`, shown in place of the value while its `IsActive` is on |
 
 The borders of the cards are the ones of a table, `Md.Table.BorderBrush` and `Md.Table.BorderThickness`; the
 key column of the properties card is `Md.Table.HeaderBackground`.

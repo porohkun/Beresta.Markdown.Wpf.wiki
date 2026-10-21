@@ -20,6 +20,7 @@ An extension derives from `MdExtension` and overrides what it needs:
 | `SelectTemplate(item, container)` | returns the template of your model; `null` — not yours |
 | `CreateState(node)` | creates the state of a widget that outlives its control; `null` — no state |
 | `EditSource(node, state, context)` | what to write into the source when your widget is pressed or its state changes; `null` — nothing |
+| `DescribeSource(node, look)` | how your widget looks in the source of the [editor](Editor); by default — plain text |
 
 The viewer asks its extensions in order, before its own conversion and before the style provider, so
 the first extension that answers wins. `MdConvertContext` converts the content of your node like the
@@ -371,6 +372,50 @@ model as its parameter; while controls do not edit the source, the command is un
 <Button Content="Done"
         Command="{x:Static md:MarkdownViewer.ActivateWidgetCommand}"
         CommandParameter="{Binding}" />
+```
+
+## The look in the source
+
+In the [editor](Editor) the edited blocks show their source, drawn with the keys of the theme. A model
+of your own, with everything inside it, is plain text there until your extension describes it in
+`DescribeSource(node, look)`; a built-in model your extension makes is drawn like a built-in one. The
+description gives looks by name: `look.Mark(start, length, name)` to a piece of the source,
+`look.MarkLines(firstLine, lastLine, name)` to source lines counting from zero. A later mark is drawn
+over an earlier one, and the marks of extensions over the built-in ones.
+
+A look named `X` takes the theme keys `Md.X.*`:
+
+| Keys | What they give |
+|---|---|
+| `Md.X.Foreground`, `Md.X.Background`, `Md.X.FontFamily`, `Md.X.FontWeight`, `Md.X.FontStyle`, `Md.X.FontSize` | the text color, the background and the font of a piece |
+| `Md.X.Background`, `Md.X.BorderBrush`, `Md.X.BorderThickness` | the background of lines across the width and the bar on their left: its color and its left thickness |
+
+The built-in names are `Heading1`–`Heading6`, `InlineCode`, `CodeBlock`, `Quote` and `Source.Markup` for
+markup — see [Editor](Editor#the-look-of-the-source); `Bold`, `Italic`, `Strike` and `Link` have no keys
+of their own: they are bold, italic, struck out and the color `Md.Paragraph.LinkForeground`.
+
+The note from [A block widget](#a-block-widget) gets a background and a bar in the source, and its
+`:::note` is markup.
+
+**`NoteExtension.cs`**, in the extension:
+
+```csharp
+public override void DescribeSource(NodeVm node, MdSourceLook look)
+{
+    if (node is NoteVm note)
+    {
+        look.MarkLines(note.Source.StartLine, note.Source.EndLine, "Note");
+        look.Mark(note.Source.Start, ":::note".Length, "Source.Markup");
+    }
+}
+```
+
+**`App.xaml`**, after the theme of the editor:
+
+```xml
+<SolidColorBrush x:Key="Md.Note.Background" Color="#F0F4FD" />
+<SolidColorBrush x:Key="Md.Note.BorderBrush" Color="#326CF3" />
+<Thickness x:Key="Md.Note.BorderThickness">4,0,0,0</Thickness>
 ```
 
 ## Overriding built-in syntax
