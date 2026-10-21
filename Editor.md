@@ -74,9 +74,16 @@ edits of the user with a text from outside is up to the application.
 
 ![The whole source in place of the drawing](images/editor-full.png)
 
-In `Blocks`, the edited blocks are the top-level blocks under the caret and the selection, always whole:
-a list, a quote or a callout is edited as a whole. Lines the viewer does not draw — link definitions,
-comments, hidden front matter — are edited together with the neighbouring block. While you type the
+In `Blocks`, the edited blocks are the blocks under the caret and the selection, always whole. In a list
+it is the item, and the rest of the list stays drawn; in a quote, a callout or a collapsible block — the
+block inside, and the container stays drawn around it. The line of a marker belongs to its item and the
+title line to its callout: the caret there makes the whole item or callout edited, and so does a collapsed
+callout. A selection across containers makes their common parent edited. Lines the viewer does not draw —
+link definitions, comments, hidden front matter — are edited together with the neighbouring block.
+
+![A list item as its source](images/editor-item.png)
+
+ While you type the
 edited blocks only grow: a blank line that splits a paragraph does not cut them; when the caret leaves,
 the blocks it left are drawn again. An unclosed code fence turns everything below into code, and the
 edited blocks grow to cover it.

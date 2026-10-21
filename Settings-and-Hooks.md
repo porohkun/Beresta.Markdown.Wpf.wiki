@@ -152,7 +152,8 @@ the [editor](Editor) puts AvalonEdit there this way. Protected members:
 
 | Members | What for |
 |---|---|
-| `SetSourceWindow(firstLine, lastLine, element, rows)`, `ClearSourceWindow()` | puts your element in place of the top-level blocks on these source lines, counting from zero, and takes it out; a block that sticks out of the lines goes under the element as a whole |
+| `SetSourceWindow(firstLine, lastLine, element, rows)`, `ClearSourceWindow()` | puts your element in place of the blocks on these source lines, counting from zero, and takes it out: at the top or inside a quote, a callout, a list item, when the lines lie on its blocks; a block that sticks out of the lines goes under the element as a whole |
+| `SourceLevelsAt(line)`, `MdSourceLevel` | levels of editable units around a source line, from the top one to the deepest: the place of the container, the places of its units — blocks or list items — and how many characters at the start of their lines the container draws itself |
 | `IMdSourceRows` | where the source lines are inside your element: line numbers, marks, scrolling to a line and `GetSourceLineOffset` of the viewer use it; `RowsChanged` tells the viewer the lines moved |
 | `HoldSourceWindow()` | keeps your element where it stands on the screen while heights in the document change, until someone else scrolls |
 | `TopBlockSpans` | places of the top-level blocks of the last parse, blank lines included |
