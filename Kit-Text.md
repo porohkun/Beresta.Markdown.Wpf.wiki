@@ -81,7 +81,8 @@ no spoiler there.
 
 `TaskStatuses`: `- [/]` in progress, `- [-]` cancelled, `- [>]` moved, `- [?]` in question, `- [!]`
 important — a sign in the same box as a [task](Task-Lists) has, in its color `Md.Task.Brush`;
-`Task.Status` is the status character.
+`Task.Status` is the status character. While controls edit the source, a click writes the next status in
+this order and then the first one again — see [Ticking tasks](Task-Lists#ticking-tasks).
 
 ## Footnotes as tooltips
 

@@ -19,6 +19,7 @@
 | `ConvertInlines(inline, context)` | превращает инлайн Markdig в несколько строчных моделей — текст, [оформленный текст](#оформленный-текст), виджеты; `null` — не свой |
 | `SelectTemplate(item, container)` | возвращает шаблон своей модели; `null` — не своя |
 | `CreateState(node)` | создаёт состояние виджета, которое переживает его контрол; `null` — состояния нет |
+| `EditSource(node, state, context)` | что записать в исходник, когда твой виджет нажали или его состояние сменилось; `null` — ничего |
 
 Вьюер опрашивает расширения по порядку, раньше своего разбора и раньше провайдера стилей, так что
 побеждает первое ответившее. `MdConvertContext` разбирает содержимое своего узла так же, как остальной
@@ -313,6 +314,62 @@ The butler did it.
 
 Сворачиваемая плашка — `CalloutVm` с `IsFoldable = true`; с `IsFolded = true` она сначала свёрнута.
 
+## Запись в исходник
+
+Пока контролы правят исходник — `AreControlsEditable`, см. [Отметка задач](Task-Lists-ru#отметка-задач), —
+виджет может менять свой кусок исходника. Вьюер спрашивает расширение, создавшее модель:
+`EditSource(node, state, context)` возвращает `MdSourceEdit` — начало и длину заменяемого куска и новый
+текст — или `null`. `state` — новое состояние, когда состояние от `CreateState` или свёрнутость
+встроенного блока сообщает о смене через `INotifyPropertyChanged`, и `null`, когда виджет нажали.
+`context.Text` — показанный текст исходника, `node.Source` — место узла в нём. Правка проходит через
+`SourceEditRequested`, как отметка задачи.
+
+Спойлер из раздела выше помнит в исходнике, развёрнут ли он: `:::spoiler+`.
+
+**`SpoilerExtension.cs`**:
+
+```csharp
+using Markdig.Extensions.CustomContainers;
+using Markdig.Syntax;
+using Beresta.Markdown.Wpf;
+using Beresta.Markdown.Wpf.Extensions;
+using Beresta.Markdown.Wpf.ViewModels;
+
+public sealed class SpoilerExtension : MdExtension
+{
+    public override BlockVm? ConvertBlock(Block block, MdConvertContext context)
+        => block is CustomContainer { Info: "spoiler" or "spoiler+" } container
+            ? new DetailsVm([new RunVm(container.Arguments ?? "Spoiler")], context.ConvertChildren(container))
+            {
+                IsOpen = container.Info == "spoiler+"
+            }
+            : null;
+
+    public override MdSourceEdit? EditSource(NodeVm node, object? state, MdSourceContext context)
+    {
+        if (node is not DetailsVm details || state is not MdFoldState fold)
+        {
+            return null;
+        }
+
+        var mark = context.Text.IndexOf("spoiler", details.Source.Start, StringComparison.Ordinal) + "spoiler".Length;
+        var open = mark < context.Text.Length && context.Text[mark] == '+';
+        return open == fold.IsExpanded ? null : new MdSourceEdit(mark, open ? 1 : 0, open ? "" : "+");
+    }
+}
+```
+
+Контрол своего шаблона нажимается командой `MarkdownViewer.ActivateWidgetCommand` с моделью в
+параметре; пока контролы не правят исходник, команда недоступна.
+
+**`MainWindow.xaml`**, в шаблоне своего виджета:
+
+```xml
+<Button Content="Done"
+        Command="{x:Static md:MarkdownViewer.ActivateWidgetCommand}"
+        CommandParameter="{Binding}" />
+```
+
 ## Перекрытие встроенного синтаксиса
 
 Расширения видят узлы Markdig раньше вьюера, поэтому могут взять на себя любую встроенную
@@ -557,6 +614,7 @@ Viewer.Extensions.Add(new ReviewSet());
   потом встроенному разбору;
 - `SetupPipeline`, который бросил, не оставляет ни одного своего расширения Markdig;
 - `SelectTemplate`, который бросил, уступает шаблону темы, `CreateState` — следующему расширению;
+- `EditSource`, который бросил, оставляет исходник как был;
 - виджет, у которого бросил `WriteText`, становится неделимым; в скопированной разметке виджет, у
   которого бросил текст, пишется своим исходником.
 

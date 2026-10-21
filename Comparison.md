@@ -114,7 +114,7 @@ The ways to show Markdown in WPF:
 
 | | Source lines and two panes | Where the text is on the screen | Link clicks | Ticking tasks | Editing |
 |---|---|---|---|---|---|
-| This viewer | yes; two panes scroll together or line up — [Source Lines and Two Panes](Source-Lines-and-Two-Panes#two-panes) | rectangles of text and source lines, relative to any element — [Coordinates](Coordinates) | an event, a command, its own opener | no: a task is a picture of its state | no, see [Editing](#editing) |
+| This viewer | yes; two panes scroll together or line up — [Source Lines and Two Panes](Source-Lines-and-Two-Panes#two-panes) | rectangles of text and source lines, relative to any element — [Coordinates](Coordinates) | an event, a command, its own opener | yes, when switched on: the click is written into the source — [Task Lists](Task-Lists#ticking-tasks) | point edits, see [Editing](#editing) |
 | MarkdownViewer.Wpf | not stated | not stated | its own navigator | not stated | not stated; its sample has an editor beside it |
 | MarkdownWPF | not stated | not stated | no: it opens web and mail links itself | no: the check box is disabled | not stated; its sample has an editor beside it |
 | MdXaml | not stated | character positions via `GetCharacterRect` of WPF | a command | not stated | not stated |
@@ -177,7 +177,7 @@ Editing Markdown comes in four forms:
 | Form | What it is | Where it is |
 |---|---|---|
 | A preview next to a source editor | the source in a text editor, the drawn document next to it | components: AvalonEdit, which has Markdown highlighting, and Rhizine.AvalonEdit.MarkdownEditor built on it — with any viewer here next to them; RichMarkdownPad — an editor with a WebView2 preview. An application on WPF: Markdown Monster, with its editor and preview in WebView2. This viewer applies every change as edits, so the preview does not jump — see [Live Preview](Live-Preview) |
-| Point edits | a control inside the document changes its own piece of the source | not in this viewer: [tasks](Task-Lists) and [review changes](Kit-Text#criticmarkup) are only shown |
+| Point edits | a control inside the document changes its own piece of the source | this viewer: a task box, folding and the widgets of extensions write into the source once switched on — [Task Lists](Task-Lists#ticking-tasks); [review changes](Kit-Text#criticmarkup) are only shown |
 | Editing the rendered document | text is edited the way it looks, as in a word processor | WPF edits a `FlowDocument` in a `RichTextBox`, but MdXaml, Markdig.Wpf, WpfMarkdown and DotNetElements.Wpf.Markdown do not say they turn an edited document back into Markdown |
 | Editing block by block | the block under the cursor shows its Markdown, the rest stays rendered | applications: the live preview of Obsidian, Typora. A WPF component that does it was not found |
 

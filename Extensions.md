@@ -19,6 +19,7 @@ An extension derives from `MdExtension` and overrides what it needs:
 | `ConvertInlines(inline, context)` | turns a Markdig inline into several inline models — text, [styled text](#styled-text), widgets; `null` — not yours |
 | `SelectTemplate(item, container)` | returns the template of your model; `null` — not yours |
 | `CreateState(node)` | creates the state of a widget that outlives its control; `null` — no state |
+| `EditSource(node, state, context)` | what to write into the source when your widget is pressed or its state changes; `null` — nothing |
 
 The viewer asks its extensions in order, before its own conversion and before the style provider, so
 the first extension that answers wins. `MdConvertContext` converts the content of your node like the
@@ -316,6 +317,62 @@ The butler did it.
 
 A foldable callout is a `CalloutVm` with `IsFoldable = true`; `IsFolded = true` makes it start folded.
 
+## Writing to the source
+
+While controls edit the source — `AreControlsEditable`, see [Ticking tasks](Task-Lists#ticking-tasks) —
+a widget may change its own piece of the source. The viewer asks the extension that made the model:
+`EditSource(node, state, context)` returns an `MdSourceEdit` — the start and length of the replaced piece
+and the new text — or `null`. `state` is the new state when a state from `CreateState`, or the fold of a
+built-in block, reports a change through `INotifyPropertyChanged`, and `null` when the widget is pressed.
+`context.Text` is the shown source text, `node.Source` — the place of the node in it. The edit goes
+through `SourceEditRequested` like a ticked task.
+
+The spoiler from the section above remembers in the source whether it is expanded: `:::spoiler+`.
+
+**`SpoilerExtension.cs`**:
+
+```csharp
+using Markdig.Extensions.CustomContainers;
+using Markdig.Syntax;
+using Beresta.Markdown.Wpf;
+using Beresta.Markdown.Wpf.Extensions;
+using Beresta.Markdown.Wpf.ViewModels;
+
+public sealed class SpoilerExtension : MdExtension
+{
+    public override BlockVm? ConvertBlock(Block block, MdConvertContext context)
+        => block is CustomContainer { Info: "spoiler" or "spoiler+" } container
+            ? new DetailsVm([new RunVm(container.Arguments ?? "Spoiler")], context.ConvertChildren(container))
+            {
+                IsOpen = container.Info == "spoiler+"
+            }
+            : null;
+
+    public override MdSourceEdit? EditSource(NodeVm node, object? state, MdSourceContext context)
+    {
+        if (node is not DetailsVm details || state is not MdFoldState fold)
+        {
+            return null;
+        }
+
+        var mark = context.Text.IndexOf("spoiler", details.Source.Start, StringComparison.Ordinal) + "spoiler".Length;
+        var open = mark < context.Text.Length && context.Text[mark] == '+';
+        return open == fold.IsExpanded ? null : new MdSourceEdit(mark, open ? 1 : 0, open ? "" : "+");
+    }
+}
+```
+
+A control of your template is pressed with the command `MarkdownViewer.ActivateWidgetCommand` and the
+model as its parameter; while controls do not edit the source, the command is unavailable.
+
+**`MainWindow.xaml`**, in the template of your widget:
+
+```xml
+<Button Content="Done"
+        Command="{x:Static md:MarkdownViewer.ActivateWidgetCommand}"
+        CommandParameter="{Binding}" />
+```
+
 ## Overriding built-in syntax
 
 Extensions see the Markdig nodes before the viewer, so they can take over any built-in construct.
@@ -563,6 +620,7 @@ down:
 - a `SetupPipeline` that threw leaves none of its Markdig extensions behind;
 - a `SelectTemplate` that threw gives way to the template of the theme, a `CreateState` — to the next
   extension;
+- an `EditSource` that threw leaves the source as it was;
 - a widget whose `WriteText` threw becomes indivisible; in copied Markdown a widget whose text threw is
   written as its source.
 

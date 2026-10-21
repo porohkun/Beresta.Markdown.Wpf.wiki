@@ -108,6 +108,21 @@ Hidden text.
 :::
 ```
 
+## Folding in the source
+
+By default whether a block is expanded lives in the viewer only. While controls edit the source —
+`AreControlsEditable`, see [Ticking tasks](Task-Lists#ticking-tasks) — expanding and collapsing
+writes into the source the way the syntax marks it, the HTML `<details>` included:
+
+| Block | Expanded | Collapsed |
+|---|---|---|
+| `<details>` | `<details open>` | the `open` attribute is removed in any spelling: `open`, `open=""`, `open="open"` |
+| Obsidian callout | `> [!faq]+` | `> [!faq]-` |
+| MkDocs admonition | `???+ tip` | `??? tip` |
+| container `:::details`, `:::spoiler` | `state="open"` in the braces after the name: `:::details {state="open"} Title` | the parameters with `open` are removed, and empty braces with them |
+
+The rest of the line stays as written: other attributes, the title, other parameters.
+
 ## Copy as Markdown
 
 The callouts of all three extensions are copied in the Obsidian syntax — `> [!KIND]` with the fold

@@ -24,6 +24,13 @@ default and how to change it; the details and examples are on the linked pages. 
 | `TextMap` | read only | the text of the document, its headings and anchors — [Selection](Selection#positions-the-text-map) |
 | `Gaps` | none | empty places before source lines — [Source Lines and Two Panes](Source-Lines-and-Two-Panes#empty-places) |
 
+## Editing the source
+
+| What | By default | How to change it |
+|---|---|---|
+| `AreControlsEditable` — inherited | `False`: task boxes only show, whether a block is folded lives in the viewer | `True` — a click on a task box and folding write into the source — [Task Lists](Task-Lists#ticking-tasks), [Callouts](Kit-Callouts#folding-in-the-source) |
+| `SourceEditRequested` — bubbling routed event | not handled: the viewer applies the edit to `Markdown` | handle it to apply the edit yourself — say, in an editor, with its undo — [Task Lists](Task-Lists#ticking-tasks) |
+
 ## Links
 
 | What | By default | How to change it |
@@ -106,6 +113,7 @@ default and how to change it; the details and examples are on the linked pages. 
 | `MdExtensionSet` | several extensions as one — [Extensions](Extensions#extension-sets) |
 | `IMdTextSource`, `IMdCopyText`, `IMdMarkdownText` | how a widget is selected and copied — [Extensions](Extensions#text-of-a-widget) |
 | `CreateState`, `MdWidget.State`, `IMdClickableState` | state of a widget that outlives its control — [Extensions](Extensions#widget-state) |
+| `EditSource`, `MarkdownViewer.ActivateWidgetCommand` | what a widget writes into the source when it is pressed or its state changes — [Extensions](Extensions#writing-to-the-source) |
 | `AllowsBackgroundParse`, `IMdBackgroundSafe` | whether an extension, a resolver or a handler may be called from a background thread — [Live Preview](Live-Preview#long-text-in-the-background) |
 
 ## Ready-made extensions
