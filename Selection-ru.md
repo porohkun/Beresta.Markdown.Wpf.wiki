@@ -34,6 +34,19 @@
 `MdTextMap.ObjectMark`. Карта покрывает и несозданные блоки, поэтому искать в ней можно обычными
 строковыми методами. Каждое новое значение `Markdown` строит новую карту.
 
+Позиция карты ведёт обратно в исходник: `TextMap.SourceLineOf(position)` — её строка исходника,
+`TextMap.SourceOffsetOf(position)` — её место в тексте исходника. В тексте, который исходник хранит как
+есть, место — тот же знак; где отрисовка расходится с исходником — экранирование, сущности, ссылка без
+адреса, — начало этого куска; в блоке кода — та же строка и столбец.
+
+**`MainWindow.xaml.cs`**, место исходника под мышью:
+
+```csharp
+var place = Viewer.GetPositionFromPoint(e.GetPosition(Viewer), snapToText: true) is { } position
+    ? Viewer.TextMap.SourceOffsetOf(position)
+    : null;
+```
+
 ## Выделение из кода
 
 `Select(start, length)`, `SelectAll()` и `ClearSelection()` меняют выделение, `ScrollToRange`

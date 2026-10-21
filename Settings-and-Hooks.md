@@ -143,7 +143,7 @@ default and how to change it; the details and examples are on the linked pages. 
 | `GetCoordinates(element)` | the geometry of the document in the coordinates of your element — [Coordinates](Coordinates) |
 | `GetMarksAt(point)`, `GetMarksAt(position)` | the marks under the mouse: a context menu, tooltips — [Marks and Search](Search-Highlighting#what-is-under-the-mouse) |
 | `TextMap.Track`, `TextMap.TrackSourceLines`, `TextMap.Find` | places that survive a new text — [Selection](Selection#places-that-survive-a-new-text) |
-| `TextMap.RangeOfSourceLines`, `TextMap.SourceLineOf`, `TextMap.Headings`, `MdTextMap.AnchorOf` | text map, source lines, headings — [Selection](Selection#positions-the-text-map), [Links and Anchors](Links-and-Anchors#table-of-contents) |
+| `TextMap.RangeOfSourceLines`, `TextMap.SourceLineOf`, `TextMap.SourceOffsetOf`, `TextMap.Headings`, `MdTextMap.AnchorOf` | text map, source lines and places, headings — [Selection](Selection#positions-the-text-map), [Links and Anchors](Links-and-Anchors#table-of-contents) |
 
 ## A control of your own
 

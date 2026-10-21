@@ -88,7 +88,8 @@ key; leaving to `View` hands the text over.
 
 | Action | What happens |
 |---|---|
-| a click on the drawing in `Blocks` | the caret goes to the start of the source line under the mouse, and its block becomes edited; dragging selects the source and makes the blocks under the mouse edited |
+| a click on the drawing in `Blocks` | the caret goes to the character of the source under the mouse — where the drawing differs from the source, to the start of that piece; off the text, to the start of the source line — and its block becomes edited; dragging selects the source and makes the blocks under the mouse edited |
+| a double click on the drawing in `Blocks` | the block becomes edited, and the word under the mouse is selected in the source |
 | Ctrl+click on a link, an image, a card, a copy button | as in the viewer |
 | a click on a task box or a folding header | writes into the source; the caret does not move |
 | arrows, Ctrl+Home, Ctrl+End | across the whole document; the block the caret comes to becomes edited |
