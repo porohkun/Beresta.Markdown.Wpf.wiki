@@ -137,11 +137,25 @@ author:
 
 ### Правка значений
 
-Пока включены `AreControlsEditable` и `IsFrontMatterEditable`, плоское значение и простой список
-правятся в поле ввода: Enter и уход фокуса пишут значение в исходник, Esc возвращает записанное. Правка
-идёт через `SourceEditRequested`, как отметка задачи, — см. [Списки задач](Task-Lists-ru#отметка-задач);
-в [редакторе](Editor-ru#front-matter) она попадает в его отмену. Вложенные и многострочные значения,
-словари `{…}`, якоря, ссылки на якоря и теги только показываются.
+Пока включены `AreControlsEditable` и `IsFrontMatterEditable`, значение правится по своему типу, крестик
+удаляет свойство, а последняя строка добавляет новое. Каждая правка идёт через `SourceEditRequested`, как
+отметка задачи, — см. [Списки задач](Task-Lists-ru#отметка-задач); в [редакторе](Editor-ru#front-matter)
+она попадает в его отмену. Вложенные и многострочные значения, словари `{…}`, якоря, ссылки на якоря и
+теги только показываются.
+
+![Карточка свойств по типам](images/properties-types-ru.png)
+
+| Тип | Какие значения | Чем правится | Как пишется |
+|---|---|---|---|
+| `Text` | остальные | поле ввода: Enter и уход фокуса пишут значение, Esc возвращает записанное | так, как было записано прежнее значение, — см. ниже |
+| `Bool` | `true`, `false`, `yes`, `no`, `on`, `off` без кавычек | флажок | `true` или `false`; значение, записанное `yes` или `on`, — своим словом в том же регистре |
+| `Date` | дата `yyyy-MM-dd` | `DatePicker` | `yyyy-MM-dd` без кавычек |
+| `List` | `[a, b]` и строки `- a` | чипы с крестиком и поле для нового пункта: Enter его добавляет | списком того же вида, каждый пункт — простым значением |
+
+Крестик строки удаляет все строки её свойства. Строка добавления принимает ключ и пишет строку `ключ: `
+перед закрывающей `---`; ключ с `: ` или ` #` внутри или знаком разметки YAML в начале встаёт в двойные
+кавычки, а ключ, который в карточке уже есть, не добавляется. Markdig читает `---` сразу после `---` как
+две черты, поэтому в пустом front matter между ними остаётся строка: пустая или комментарий.
 
 **`MainWindow.xaml`**:
 
@@ -153,15 +167,37 @@ author:
 </md:MarkdownViewer>
 ```
 
-Новое значение пишется так, как было записано прежнее:
+### Поля приложения
+
+`Fields` перечисляет свойства, которые знает приложение. Тип поля сильнее догадки по значению: поле
+`List` показывает простое значение списком из одного пункта и после первой правки пишет его в скобках;
+поле без типа даёт только ключ. Ключи полей, которых в карточке ещё нет, предлагает строка добавления.
+Свой тип `X` рисуется шаблоном `Md.Properties.X.Template` — см. [Вид](#вид); без шаблона — текстом.
+
+**`MainWindow.xaml`**:
+
+```xml
+<md:MarkdownViewer Markdown="{Binding Text, Mode=TwoWay}" AreControlsEditable="True" IsFrontMatterEditable="True">
+    <md:MarkdownViewer.Extensions>
+        <md:PropertiesCard>
+            <md:PropertiesCard.Fields>
+                <md:MdPropertyField Key="tags" Type="List" />
+                <md:MdPropertyField Key="draft" Type="Bool" />
+                <md:MdPropertyField Key="date" Type="Date" />
+                <md:MdPropertyField Key="author" />
+            </md:PropertiesCard.Fields>
+        </md:PropertiesCard>
+    </md:MarkdownViewer.Extensions>
+</md:MarkdownViewer>
+```
+
+Текстовое значение пишется так, как было записано прежнее:
 
 | Было | Пишется |
 |---|---|
 | `ключ: значение` | простым, пока это безопасно, иначе в двойных кавычках с экранированными `"` и `\`; пустое поле оставляет ключ без значения |
 | `ключ: 'значение'` | в одинарных кавычках, `'` удваивается |
 | `ключ: "значение"` | в двойных кавычках |
-| `ключ: [a, b]` | в скобках: поле делится на пункты по запятым, каждый пункт — простое значение; скобки внутри пункта ставят его в кавычки |
-| строки `- a` | строками с тем же отступом, каждый пункт — простое значение |
 
 Простое значение небезопасно, если начинается или кончается пробелом, содержит `: ` или ` #`,
 кончается `:`, начинается с одного из `-?:,[]{}#&*!|>'"%@` или обратной кавычки либо похоже на `true`,
@@ -176,7 +212,11 @@ author:
 | `Md.VideoCard.PreviewStyle` | стиль `MdImage` для превью |
 | `Md.LinkCard.Template` | шаблон карточки-ссылки; `Md.LinkCard.Padding`, `.Icon`, `.IconStrokeThickness`, размер и отступ значка `Md.Icon.Size`, `Md.Icon.Margin`; адрес — видом подписи фигуры: `Md.Figure.CaptionForeground`, `Md.Figure.CaptionFontSize` |
 | `Md.Card.CornerRadius` | скругление карточки видео и карточки-ссылки |
-| `Md.Properties.Template` | шаблон карточки свойств; `Md.Properties.KeyStyle` — стиль `MdTextBlock` для ключа; поле ввода значения — `md:MdPropertyBox`, оно показывается вместо значения, пока включено его `IsActive` |
+| `Md.Properties.Template` | шаблон карточки свойств: `md:MdPropertiesPresenter` со строками и строкой добавления; `Md.Properties.KeyStyle` — стиль `MdTextBlock` для ключа |
+| `Md.Properties.Text.Template`, `.Bool.Template`, `.Date.Template`, `.List.Template` | шаблоны значения по типу, их выбирает `md:MdPropertyValue`; поле ввода — `md:MdPropertyBox`, оно показывается вместо значения, пока включено его `IsActive`, дата — `md:MdPropertyDatePicker`. Шаблон своего типа пишет командами `MdPropertiesPresenter`: `SetValueCommand`, `AddItemCommand`, `RemoveItemCommand`, `RemoveCommand`, `AddCommand` |
+| `Md.Properties.ChipPadding`, `.ChipMargin`, `.ChipCornerRadius` | чипы списка; фон — фон чипа, `Md.Chip.Background` |
+| `Md.Properties.RemoveTemplate`, `.RemoveIcon` (`Geometry`), `.RemoveIconSize`, `.RemoveIconStrokeThickness`, `.RemovePadding` | крестик строки и чипа |
+| `Md.Properties.Remove`, `.Add`, `.AddItem` | подписи крестика, строки добавления и поля для нового пункта |
 
 Рамки карточек — как у таблицы, `Md.Table.BorderBrush` и `Md.Table.BorderThickness`; столбец ключей
 карточки свойств — `Md.Table.HeaderBackground`.

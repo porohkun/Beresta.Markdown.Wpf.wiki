@@ -140,11 +140,24 @@ Copied as Markdown whole, the card gives back the front matter as it is written.
 
 ### Editing values
 
-While `AreControlsEditable` and `IsFrontMatterEditable` are on, a flat value and a simple list are
-edited in an input field: Enter and losing focus write the value into the source, Esc returns the
-written one. The edit goes through `SourceEditRequested`, like a ticked task — see
-[Task Lists](Task-Lists#ticking-tasks); in the [editor](Editor#front-matter) it gets into its undo.
-Nested and multiline values, `{…}` maps, anchors, aliases and tags are only shown.
+While `AreControlsEditable` and `IsFrontMatterEditable` are on, a value is edited by its type, a cross
+removes a property, and the last row adds one. Every edit goes through `SourceEditRequested`, like a
+ticked task — see [Task Lists](Task-Lists#ticking-tasks); in the [editor](Editor#front-matter) it gets
+into its undo. Nested and multiline values, `{…}` maps, anchors, aliases and tags are only shown.
+
+![The properties card by types](images/properties-types.png)
+
+| Type | Which values | Edited with | Written |
+|---|---|---|---|
+| `Text` | the rest | an input field: Enter and losing focus write the value, Esc returns the written one | the way the old value was written — see below |
+| `Bool` | `true`, `false`, `yes`, `no`, `on`, `off` without quotes | a check box | `true` or `false`; a value written `yes` or `on` — with its own word, in the same case |
+| `Date` | a date `yyyy-MM-dd` | `DatePicker` | `yyyy-MM-dd` without quotes |
+| `List` | `[a, b]` and `- a` lines | chips with a cross and a field for a new item: Enter adds it | the list the way it was written, each item as a plain value |
+
+The cross of a row removes all the lines of its property. The row that adds a property takes a key and
+writes a line `key: ` before the closing `---`; a key with `: ` or ` #` inside or a YAML sign at its start
+goes into double quotes, and a key that is already in the card is not added. Markdig reads `---` right
+after `---` as two rules, so an empty front matter keeps a line between them: an empty one or a comment.
 
 **`MainWindow.xaml`**:
 
@@ -156,15 +169,38 @@ Nested and multiline values, `{…}` maps, anchors, aliases and tags are only sh
 </md:MarkdownViewer>
 ```
 
-A new value is written the way the old one was:
+### Fields of the application
+
+`Fields` lists the properties the application knows. The type of a field is stronger than the guess by
+the value: a `List` field shows a plain value as a list of one item and writes it in brackets after the
+first change; a field without a type only gives its key. The keys of the fields that are not in the card
+yet are suggested by the row that adds a property. A type of your own `X` is drawn with the template
+`Md.Properties.X.Template` — see [Look](#look); without it — as text.
+
+**`MainWindow.xaml`**:
+
+```xml
+<md:MarkdownViewer Markdown="{Binding Text, Mode=TwoWay}" AreControlsEditable="True" IsFrontMatterEditable="True">
+    <md:MarkdownViewer.Extensions>
+        <md:PropertiesCard>
+            <md:PropertiesCard.Fields>
+                <md:MdPropertyField Key="tags" Type="List" />
+                <md:MdPropertyField Key="draft" Type="Bool" />
+                <md:MdPropertyField Key="date" Type="Date" />
+                <md:MdPropertyField Key="author" />
+            </md:PropertiesCard.Fields>
+        </md:PropertiesCard>
+    </md:MarkdownViewer.Extensions>
+</md:MarkdownViewer>
+```
+
+A text value is written the way the old one was:
 
 | Was | Written |
 |---|---|
 | `key: value` | plain while it is safe, otherwise in double quotes with `"` and `\` escaped; an empty field leaves the key without a value |
 | `key: 'value'` | in single quotes, `'` doubled |
 | `key: "value"` | in double quotes |
-| `key: [a, b]` | in brackets: the field is split into items by commas, each item is a plain value; brackets inside an item put it in quotes |
-| `- a` lines | lines with the same indent, each item is a plain value |
 
 A plain value is not safe when it starts or ends with a space, has `: ` or ` #` inside, ends with `:`,
 starts with one of `-?:,[]{}#&*!|>'"%@` or a backtick, or looks like `true`, `false`, `null`, `~`,
@@ -178,7 +214,11 @@ starts with one of `-?:,[]{}#&*!|>'"%@` or a backtick, or looks like `true`, `fa
 | `Md.VideoCard.PreviewStyle` | `MdImage` style of the preview |
 | `Md.LinkCard.Template` | the template of a link card; `Md.LinkCard.Padding`, `.Icon`, `.IconStrokeThickness`, the size and the margin of the icon `Md.Icon.Size`, `Md.Icon.Margin`; the address looks like a figure caption: `Md.Figure.CaptionForeground`, `Md.Figure.CaptionFontSize` |
 | `Md.Card.CornerRadius` | the rounding of the video card and the link card |
-| `Md.Properties.Template` | the template of the properties card; `Md.Properties.KeyStyle` is the `MdTextBlock` style of a key; the input field of a value is `md:MdPropertyBox`, shown in place of the value while its `IsActive` is on |
+| `Md.Properties.Template` | the template of the properties card: `md:MdPropertiesPresenter` with the rows and the row that adds a property; `Md.Properties.KeyStyle` is the `MdTextBlock` style of a key |
+| `Md.Properties.Text.Template`, `.Bool.Template`, `.Date.Template`, `.List.Template` | the templates of a value by its type, chosen by `md:MdPropertyValue`; the input field is `md:MdPropertyBox`, shown in place of the value while its `IsActive` is on, the date — `md:MdPropertyDatePicker`. A template of your own type writes through the commands of `MdPropertiesPresenter`: `SetValueCommand`, `AddItemCommand`, `RemoveItemCommand`, `RemoveCommand`, `AddCommand` |
+| `Md.Properties.ChipPadding`, `.ChipMargin`, `.ChipCornerRadius` | the chips of a list; the background is the one of a chip, `Md.Chip.Background` |
+| `Md.Properties.RemoveTemplate`, `.RemoveIcon` (`Geometry`), `.RemoveIconSize`, `.RemoveIconStrokeThickness`, `.RemovePadding` | the cross of a row and of a chip |
+| `Md.Properties.Remove`, `.Add`, `.AddItem` | the captions of a cross, of the row that adds a property and of the field for a new item |
 
 The borders of the cards are the ones of a table, `Md.Table.BorderBrush` and `Md.Table.BorderThickness`; the
 key column of the properties card is `Md.Table.HeaderBackground`.

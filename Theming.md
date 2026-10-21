@@ -93,7 +93,8 @@ removed to go back. The text color and the background come from your window, so 
 ## Interface strings
 
 The captions of the context menu, the name of the code copy button, the titles of callout kinds and
-of a collapsible block without its own title are keys too, English by default. Translate them in the
+of a collapsible block without its own title, the captions of the properties card are keys too, English
+by default. Translate them in the
 application resources.
 
 **`App.xaml`**, the application resources:
@@ -109,6 +110,9 @@ application resources.
 <sys:String x:Key="Md.Callout.Warning.Title">Предупреждение</sys:String>
 <sys:String x:Key="Md.Callout.Caution.Title">Осторожно</sys:String>
 <sys:String x:Key="Md.Details.Title">Подробности</sys:String>
+<sys:String x:Key="Md.Properties.Remove">Убрать</sys:String>
+<sys:String x:Key="Md.Properties.Add">Добавить свойство</sys:String>
+<sys:String x:Key="Md.Properties.AddItem">Добавить пункт</sys:String>
 ```
 
 ## Callout kinds

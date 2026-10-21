@@ -146,8 +146,10 @@ chooses how it is edited:
 
 ![Fields of the properties card](images/editor-controls.png)
 
-A field writes its value the same way the value was written: plain stays plain while it is safe, quotes
-stay quotes, a list stays a list — see [Media and Data](Kit-Media#editing-values).
+The card edits a value by its type: text in a field, a flag with a check box, a date with `DatePicker`,
+a list with chips; a cross removes a property, and the last row adds one. A value is written the same way
+it was written: plain stays plain while it is safe, quotes stay quotes, a list stays a list — see
+[Media and Data](Kit-Media#editing-values).
 
 **`MainWindow.xaml`**:
 

@@ -30,7 +30,7 @@ default and how to change it; the details and examples are on the linked pages. 
 |---|---|---|
 | `AreControlsEditable` — inherited | `False`: task boxes only show, whether a block is folded lives in the viewer | `True` — a click on a task box and folding write into the source — [Task Lists](Task-Lists#ticking-tasks), [Callouts](Kit-Callouts#folding-in-the-source) |
 | `SourceEditRequested` — bubbling routed event | not handled: the viewer applies the edit to `Markdown` | handle it to apply the edit yourself — say, in an editor, with its undo — [Task Lists](Task-Lists#ticking-tasks) |
-| `IsFrontMatterEditable` — inherited | `False`: the properties card only shows | `True` — while controls edit the source, values of the properties card are edited in input fields — [Media and Data](Kit-Media#editing-values) |
+| `IsFrontMatterEditable` — inherited | `False`: the properties card only shows | `True` — while controls edit the source, values of the properties card are edited by their types, and properties are added and removed — [Media and Data](Kit-Media#editing-values) |
 | `MarkdownEditor` from the second package | — | the source is edited right where it is drawn: modes, undo, the source from code — [Editor](Editor) |
 
 ## Links
@@ -101,7 +101,7 @@ default and how to change it; the details and examples are on the linked pages. 
 | What | By default | How to change it |
 |---|---|---|
 | theme keys `Md.<Block>.<Property>` | the theme of the viewer | override them in resources: colors, sizes, margins — [Theming](Theming) |
-| interface strings: `Md.ContextMenu.*`, `Md.CodeBlock.CopyToolTip`, `Md.Callout.<Kind>.Title`, `Md.Details.Title` | English | translate them in resources — [Theming](Theming#interface-strings) |
+| interface strings: `Md.ContextMenu.*`, `Md.CodeBlock.CopyToolTip`, `Md.Callout.<Kind>.Title`, `Md.Details.Title`, `Md.Properties.Remove`, `.Add`, `.AddItem` | English | translate them in resources — [Theming](Theming#interface-strings) |
 | styles `Md.<Block>.Style` | the theme of the viewer | your control template of a block — [Styles and Templates](Styles-and-Templates#block-styles) |
 | `StyleProvider` | `Md.DefaultStyleProvider` | `MdStyleProvider` with `BasedOn` and your templates of blocks — [Styles and Templates](Styles-and-Templates#block-templates) |
 | `AutomationProperties.Name` | none | the name of the document for screen readers — [Accessibility](Accessibility) |
@@ -131,6 +131,7 @@ default and how to change it; the details and examples are on the linked pages. 
 | `Templates`, `IssueTemplates` | `IssueLinks`; `GitHubSet`, `GitLabSet` | no templates: `#123` stays text | a prefix and an address with `{0}` — [Links and References](Kit-Links#issue-links) |
 | `LoadThumbnails` | `VideoCards`, `Shortcodes`, `HackMDSet` | `True` | `False` — no previews from the network — [Media and Data](Kit-Media#video-cards) |
 | `Handlers`, `ShortcodeHandlers` | `Shortcodes`; `HackMDSet` | `youtube`, `vimeo`, `gist`, `pdf`, `toc` | your names with your widgets — [Media and Data](Kit-Media#shortcodes) |
+| `Fields` | `PropertiesCard` | none: the type is guessed by the value | `MdPropertyField` with a key and a type, its key suggested by the row that adds a property — [Media and Data](Kit-Media#fields-of-the-application) |
 
 ## What you can call
 
