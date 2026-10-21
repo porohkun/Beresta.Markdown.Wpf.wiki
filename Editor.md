@@ -165,8 +165,8 @@ font and colors, links — their color, quotes — their bar. The editor theme a
 <SolidColorBrush x:Key="Md.Source.Markup.Foreground" Color="#999999" />
 ```
 
-The source of a widget of your extension is plain text until the extension describes it — see
-[Extensions](Extensions#the-look-in-the-source).
+The source of a widget of your extension looks by what the widget writes into the text map, and the
+extension can describe it over that — see [Extensions](Extensions#the-look-in-the-source).
 
 ## Good to know
 

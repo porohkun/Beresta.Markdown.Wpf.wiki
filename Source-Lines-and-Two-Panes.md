@@ -221,7 +221,7 @@ code, under its last line. Elements are not cut. If nothing starts at the line â
 underline `===` of a heading, a delimiter of a table â€” the place stands at the nearest boundary of the
 block. A place is not text: it is not selected or copied and has no number in the margin. Its look is the
 theme key `Md.Gap.Brush`, a hatching by default. A place inside a block that is not created yet counts in
-the estimate of its height. With [`JoinSoftLineBreaks`](How-It-Renders#the-document-keeps-the-shape-of-the-source)
+the estimate of its height. With [`JoinSoftLineBreaks`](How-It-Renders#the-document-keeps-the-shape-of-its-source)
 a place at a line inside a paragraph stands at the boundary of the paragraph.
 
 **`MainWindow.xaml.cs`** (`using Beresta.Markdown.Wpf.Scrolling;`):

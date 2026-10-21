@@ -20,7 +20,7 @@ An extension derives from `MdExtension` and overrides what it needs:
 | `SelectTemplate(item, container)` | returns the template of your model; `null` — not yours |
 | `CreateState(node)` | creates the state of a widget that outlives its control; `null` — no state |
 | `EditSource(node, state, context)` | what to write into the source when your widget is pressed or its state changes; `null` — nothing |
-| `DescribeSource(node, look)` | how your widget looks in the source of the [editor](Editor); by default — plain text |
+| `DescribeSource(node, look)` | how your widget looks in the source of the [editor](Editor), over the default look |
 
 The viewer asks its extensions in order, before its own conversion and before the style provider, so
 the first extension that answers wins. `MdConvertContext` converts the content of your node like the
@@ -376,12 +376,14 @@ model as its parameter; while controls do not edit the source, the command is un
 
 ## The look in the source
 
-In the [editor](Editor) the edited blocks show their source, drawn with the keys of the theme. A model
-of your own, with everything inside it, is plain text there until your extension describes it in
-`DescribeSource(node, look)`; a built-in model your extension makes is drawn like a built-in one. The
-description gives looks by name: `look.Mark(start, length, name)` to a piece of the source,
-`look.MarkLines(firstLine, lastLine, name)` to source lines counting from zero. A later mark is drawn
-over an earlier one, and the marks of extensions over the built-in ones.
+In the [editor](Editor) the edited blocks show their source, drawn with the keys of the theme. A
+built-in model your extension makes is drawn like a built-in one. A model of your own is drawn by what
+it writes into the text map — see [Text of a widget](#text-of-a-widget): the inlines and blocks it writes
+look as everywhere in the document, and the text around them is markup; a model that writes neither is
+plain text. Over that, your extension describes its widget in `DescribeSource(node, look)` with looks by
+name: `look.Mark(start, length, name)` for a piece of the source, `look.MarkLines(firstLine, lastLine, name)`
+for source lines counting from zero. A later mark is drawn over an earlier one, and the marks of
+extensions over the built-in ones.
 
 A look named `X` takes the theme keys `Md.X.*`:
 
@@ -394,8 +396,9 @@ The built-in names are `Heading1`–`Heading6`, `InlineCode`, `CodeBlock`, `Quot
 markup — see [Editor](Editor#the-look-of-the-source); `Bold`, `Italic`, `Strike` and `Link` have no keys
 of their own: they are bold, italic, struck out and the color `Md.Paragraph.LinkForeground`.
 
-The note from [A block widget](#a-block-widget) gets a background and a bar in the source, and its
-`:::note` is markup.
+The note from [A block widget](#a-block-widget) writes its nested blocks into the text map, so in the
+source they look as everywhere, and its `:::note` lines are markup. The extension adds a background and
+a bar.
 
 **`NoteExtension.cs`**, in the extension:
 
@@ -405,7 +408,6 @@ public override void DescribeSource(NodeVm node, MdSourceLook look)
     if (node is NoteVm note)
     {
         look.MarkLines(note.Source.StartLine, note.Source.EndLine, "Note");
-        look.Mark(note.Source.Start, ":::note".Length, "Source.Markup");
     }
 }
 ```

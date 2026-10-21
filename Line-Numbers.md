@@ -23,7 +23,7 @@ lines, the header of a code block and its lines of code. The closing fence of a 
 delimiter row of a table and the `===` or `---` under a heading have no place of their own and get no
 number. The width of the margin is one for the whole document, so it does not jump while you scroll.
 
-With [`JoinSoftLineBreaks`](How-It-Renders#the-document-keeps-the-shape-of-the-source) the lines of a
+With [`JoinSoftLineBreaks`](How-It-Renders#the-document-keeps-the-shape-of-its-source) the lines of a
 paragraph share the lines of the screen: a number stands at the line of the screen where its source line
 starts, and of several numbers on one line of the screen only the first stays.
 

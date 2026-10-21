@@ -9,7 +9,7 @@ default and how to change it; the details and examples are on the linked pages. 
 | What | By default | How to change it |
 |---|---|---|
 | `Markdown` | empty | the text of the document; a new value is applied as edits — [Live Preview](Live-Preview) |
-| `JoinSoftLineBreaks` — inherited | `False`: every source line starts a new line on the screen | `True` joins the lines of a paragraph with a space, as GitHub does — [How It Renders](How-It-Renders#the-document-keeps-the-shape-of-the-source) |
+| `JoinSoftLineBreaks` — inherited | `False`: every source line starts a new line on the screen | `True` joins the lines of a paragraph with a space, as GitHub does — [How It Renders](How-It-Renders#the-document-keeps-the-shape-of-its-source) |
 | `BackgroundParseThreshold` | `0`: every text is parsed on the interface thread | the length from which a text is parsed in the background — [Live Preview](Live-Preview#long-text-in-the-background) |
 | `DocumentKey` | none | a new key — the text is another document: the selection and widget states do not move into it — [Live Preview](Live-Preview#another-document) |
 | `MdMarkdownStream` | — | a text that comes in chunks: from any thread, to the viewer in batches — [Live Preview](Live-Preview#a-streamed-answer) |
