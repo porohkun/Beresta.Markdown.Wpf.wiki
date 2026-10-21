@@ -105,9 +105,11 @@ key; leaving to `View` hands the text over.
 | Esc, the editor loses focus | the edited blocks are drawn again; the typed text stays and goes to `Markdown` at once |
 | Enter in a list item | a new item with the same marker: the next number, `- [ ] ` after a task; in an item with only a marker — leaves the list |
 | Tab, Shift+Tab in a list item | moves the item with all its lines under the text of the item above, or back to its parent |
+| Enter, Tab, Shift+Tab, and Backspace or Delete that remove a line of an item | the items of the numbered list below get numbers in a row after the item above; the delimiter `.` or `)` and the column of the text stay; a list where every item has the same number, `1.`, `1.`, `1.`, is left as it is |
+| Ctrl+B, Ctrl+I | `**` or `*` around the selection, or around the word under the caret; outside a word — a pair with the caret between. A selection already framed by them, outside or inside, loses them. A selection across lines is framed line by line, without the markers of items, quotes and headings and without blank lines. The caret and the selection stay on the same text; `EditingCommands.ToggleBold` and `ToggleItalic` do the same from a button |
 | typing ```` ``` ```` or `~~~` at the start of a line | the fence closes on the next line if nothing below closes it |
 | Ctrl+V | pastes plain text only |
-| Ctrl+Z, Ctrl+Y | undo and redo across the whole document; the caret goes to the undone place |
+| Ctrl+Z, Ctrl+Y | undo and redo across the whole document; the caret goes to the undone place; a key and the renumbering it caused are one step |
 
 When the edited blocks change, the line of the caret stays at its place on the screen.
 
