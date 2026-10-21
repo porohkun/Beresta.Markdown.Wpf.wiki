@@ -109,9 +109,23 @@ key; leaving to `View` hands the text over.
 | Ctrl+B, Ctrl+I | `**` or `*` around the selection, or around the word under the caret; outside a word — a pair with the caret between. A selection already framed by them, outside or inside, loses them. A selection across lines is framed line by line, without the markers of items, quotes and headings and without blank lines. The caret and the selection stay on the same text; `EditingCommands.ToggleBold` and `ToggleItalic` do the same from a button |
 | typing ```` ``` ```` or `~~~` at the start of a line | the fence closes on the next line if nothing below closes it |
 | Ctrl+V | pastes plain text only |
+| Ctrl+Shift+V | pastes the HTML from the clipboard as Markdown in place of the selection — see [Paste with formatting](#paste-with-formatting) |
 | Ctrl+Z, Ctrl+Y | undo and redo across the whole document; the caret goes to the undone place; a key and the renumbering it caused are one step |
 
 When the edited blocks change, the line of the caret stays at its place on the screen.
+
+## Paste with formatting
+
+Ctrl+Shift+V and «Paste with formatting» in the menu of the source turn the HTML a browser or an office
+program puts into the clipboard into Markdown: headings, bold and italic, links, lists, tables, code with
+its language, images, quotes; an unknown tag gives its text. Without HTML in the clipboard the text is
+pasted as by Ctrl+V. The paste is one step of undo; from a button of yours it is
+`MarkdownEditor.PasteFormattedCommand`.
+
+A right click on the source opens its menu — Cut, Copy, Paste, Paste with formatting, Select all; the drawing
+keeps the menu of the viewer. The menu is the resource `Md.Source.ContextMenu` of the editor theme, its
+captions are the keys `Md.Source.ContextMenu.Cut`, `.Copy`, `.Paste`, `.PasteFormatted` and `.SelectAll`,
+English by default — see [Theming](Theming#interface-strings).
 
 ## Undo and the source from code
 

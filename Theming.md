@@ -94,7 +94,7 @@ removed to go back. The text color and the background come from your window, so 
 
 The captions of the context menu, the name of the code copy button, the titles of callout kinds and
 of a collapsible block without its own title, the captions of the properties card are keys too, English
-by default. Translate them in the
+by default; the editor adds the captions of the menu of its source, `Md.Source.ContextMenu.*`. Translate them in the
 application resources.
 
 **`App.xaml`**, the application resources:

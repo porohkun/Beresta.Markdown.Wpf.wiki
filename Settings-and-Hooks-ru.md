@@ -101,7 +101,7 @@
 | Что | По умолчанию | Как поменять |
 |---|---|---|
 | ключи темы `Md.<Блок>.<Свойство>` | тема вьюера | перекрыть в ресурсах: цвета, размеры, отступы — [Тема](Theming-ru) |
-| подписи интерфейса: `Md.ContextMenu.*`, `Md.CodeBlock.CopyToolTip`, `Md.Callout.<Вид>.Title`, `Md.Details.Title`, `Md.Properties.Remove`, `.Add`, `.AddItem` | по-английски | перевести в ресурсах — [Тема](Theming-ru#подписи-интерфейса) |
+| подписи интерфейса: `Md.ContextMenu.*`, `Md.CodeBlock.CopyToolTip`, `Md.Callout.<Вид>.Title`, `Md.Details.Title`, `Md.Properties.Remove`, `.Add`, `.AddItem`; в редакторе `Md.Source.ContextMenu.*` | по-английски | перевести в ресурсах — [Тема](Theming-ru#подписи-интерфейса) |
 | стили `Md.<Блок>.Style` | тема вьюера | свой шаблон контрола блока — [Стили и шаблоны](Styles-and-Templates-ru#стили-блоков) |
 | `StyleProvider` | `Md.DefaultStyleProvider` | `MdStyleProvider` с `BasedOn` и своими шаблонами блоков — [Стили и шаблоны](Styles-and-Templates-ru#шаблоны-блоков) |
 | `AutomationProperties.Name` | нет | имя документа для экранных дикторов — [Доступность](Accessibility-ru) |

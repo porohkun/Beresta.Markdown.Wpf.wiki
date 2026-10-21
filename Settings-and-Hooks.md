@@ -101,7 +101,7 @@ default and how to change it; the details and examples are on the linked pages. 
 | What | By default | How to change it |
 |---|---|---|
 | theme keys `Md.<Block>.<Property>` | the theme of the viewer | override them in resources: colors, sizes, margins — [Theming](Theming) |
-| interface strings: `Md.ContextMenu.*`, `Md.CodeBlock.CopyToolTip`, `Md.Callout.<Kind>.Title`, `Md.Details.Title`, `Md.Properties.Remove`, `.Add`, `.AddItem` | English | translate them in resources — [Theming](Theming#interface-strings) |
+| interface strings: `Md.ContextMenu.*`, `Md.CodeBlock.CopyToolTip`, `Md.Callout.<Kind>.Title`, `Md.Details.Title`, `Md.Properties.Remove`, `.Add`, `.AddItem`; in the editor `Md.Source.ContextMenu.*` | English | translate them in resources — [Theming](Theming#interface-strings) |
 | styles `Md.<Block>.Style` | the theme of the viewer | your control template of a block — [Styles and Templates](Styles-and-Templates#block-styles) |
 | `StyleProvider` | `Md.DefaultStyleProvider` | `MdStyleProvider` with `BasedOn` and your templates of blocks — [Styles and Templates](Styles-and-Templates#block-templates) |
 | `AutomationProperties.Name` | none | the name of the document for screen readers — [Accessibility](Accessibility) |
