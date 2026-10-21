@@ -173,6 +173,12 @@ font and colors, links — their color, quotes — their bar. The editor theme a
 <SolidColorBrush x:Key="Md.Source.Markup.Foreground" Color="#999999" />
 ```
 
+An edited block keeps the height of its drawing, so the text below does not move when the block turns
+into its source: a heading line takes the margins of the heading, `Md.Heading{N}.Margin`; the lines of a
+look with the key `Md.<look>.Margin` take its top margin on the first line and the bottom one on the last.
+A blank line keeps the height of a line of text. A wrapped line of a list item or a quote starts after its
+marker, under the text.
+
 The source of a widget of your extension looks by what the widget writes into the text map, and the
 extension can describe it over that — see [Extensions](Extensions#the-look-in-the-source).
 

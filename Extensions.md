@@ -383,7 +383,9 @@ look as everywhere in the document, and the text around them is markup; a model 
 plain text. Over that, your extension describes its widget in `DescribeSource(node, look)` with looks by
 name: `look.Mark(start, length, name)` for a piece of the source, `look.MarkLines(firstLine, lastLine, name)`
 for source lines counting from zero. A later mark is drawn over an earlier one, and the marks of
-extensions over the built-in ones.
+extensions over the built-in ones. `look.MarkIndent(line, length)` marks the first characters of a line
+as its marker: the wrapped lines of this line start after it — list items and quotes mark their markers
+themselves.
 
 A look named `X` takes the theme keys `Md.X.*`:
 
@@ -391,6 +393,7 @@ A look named `X` takes the theme keys `Md.X.*`:
 |---|---|
 | `Md.X.Foreground`, `Md.X.Background`, `Md.X.FontFamily`, `Md.X.FontWeight`, `Md.X.FontStyle`, `Md.X.FontSize` | the text color, the background and the font of a piece |
 | `Md.X.Background`, `Md.X.BorderBrush`, `Md.X.BorderThickness` | the background of lines across the width and the bar on their left: its color and its left thickness |
+| `Md.X.Margin` | lines: the top margin before the first line and the bottom one after the last — the height the block has in the drawing |
 
 The built-in names are `Heading1`–`Heading6`, `InlineCode`, `CodeBlock`, `Quote` and `Source.Markup` for
 markup — see [Editor](Editor#the-look-of-the-source); `Bold`, `Italic`, `Strike` and `Link` have no keys

@@ -380,7 +380,9 @@ public sealed class SpoilerExtension : MdExtension
 остаётся простым текстом. Поверх этого расширение описывает свой виджет в `DescribeSource(node, look)`
 видами по имени: `look.Mark(start, length, name)` — для куска исходника,
 `look.MarkLines(firstLine, lastLine, name)` — для строк исходника, считая с нуля. Поздняя пометка
-рисуется поверх ранней, а пометки расширений — поверх встроенных.
+рисуется поверх ранней, а пометки расширений — поверх встроенных. `look.MarkIndent(line, length)`
+отмечает первые знаки строки её маркером: перенесённые строки этой строки начинаются после него — пункты
+списков и цитаты отмечают свои маркеры сами.
 
 Вид с именем `X` берёт ключи темы `Md.X.*`:
 
@@ -388,6 +390,7 @@ public sealed class SpoilerExtension : MdExtension
 |---|---|
 | `Md.X.Foreground`, `Md.X.Background`, `Md.X.FontFamily`, `Md.X.FontWeight`, `Md.X.FontStyle`, `Md.X.FontSize` | цвет текста, фон и шрифт куска |
 | `Md.X.Background`, `Md.X.BorderBrush`, `Md.X.BorderThickness` | фон строк во всю ширину и полоса слева от них: её цвет и толщина слева |
+| `Md.X.Margin` | строки: верхнее поле перед первой строкой и нижнее после последней — высота, которая у блока в рисунке |
 
 Встроенные имена — `Heading1`–`Heading6`, `InlineCode`, `CodeBlock`, `Quote` и `Source.Markup` для знаков
 разметки, см. [Редактор](Editor-ru#вид-исходника); у `Bold`, `Italic`, `Strike` и `Link` своих ключей
