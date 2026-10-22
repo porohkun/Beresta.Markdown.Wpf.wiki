@@ -396,12 +396,13 @@ A look named `X` takes the theme keys `Md.X.*`:
 | `Md.X.Foreground`, `Md.X.Background`, `Md.X.FontFamily`, `Md.X.FontWeight`, `Md.X.FontStyle`, `Md.X.FontSize` | the text color, the background and the font of a piece |
 | `Md.X.Background`, `Md.X.BorderBrush`, `Md.X.BorderThickness` | the background of lines across the width and the bar on their left: its color and its left thickness |
 | `Md.X.Margin` | lines: the top margin before the first line and the bottom one after the last — the height the block has in the drawing |
+| `Md.X.Height` | lines: the height of a blank line — an empty line of the look or a line of spaces takes it |
 
 A property without its own key comes from the setter of the style `Md.X.Style`, if there is one:
 `Foreground`, `Background`, `FontFamily`, `FontWeight`, `FontStyle`, `FontSize` and `TextDecorations`.
 
 The built-in names are `Heading1`–`Heading6`, `InlineCode`, `CodeBlock`, `Quote`, `Callout.<Kind>` for
-callouts, `Code.<Look>` for highlighted code and `Source.Markup` for markup — see [Editor](Editor#the-look-of-the-source); `Bold`, `Italic`, `Strike` and `Link` have no keys
+callouts, `BlankLine` for blank lines between blocks, `Code.<Look>` for highlighted code and `Source.Markup` for markup — see [Editor](Editor#the-look-of-the-source); `Bold`, `Italic`, `Strike` and `Link` have no keys
 of their own: they are bold, italic, struck out and the color `Md.Paragraph.LinkForeground`.
 
 The note from [A block widget](#a-block-widget) writes its nested blocks into the text map, so in the

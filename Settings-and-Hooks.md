@@ -161,6 +161,7 @@ the [editor](Editor) puts AvalonEdit there this way. Protected members:
 | `SourceLevelsAt(line)`, `MdSourceLevel` | levels of editable units around a source line, from the top one to the deepest: the place of the container, the places of its units — blocks or list items — and how many characters at the start of their lines the container draws itself |
 | `IMdSourceRows` | where the source lines are inside your element: line numbers, marks, scrolling to a line and `GetSourceLineOffset` of the viewer use it; `RowsChanged` tells the viewer the lines moved |
 | `HoldSourceWindow()` | keeps your element where it stands on the screen while heights in the document change, until someone else scrolls |
+| `ReleaseSourceWindow()` | lets your element go before it moves to other lines: the document does not scroll after it; `HoldSourceWindow()` keeps it again at the new place |
 | `TopBlockSpans` | places of the top-level blocks of the last parse, blank lines included |
 | `OnDocumentApplied()` | a new parse has been laid on the document |
 | `ShownMarkdown` | the text of the shown document: places of the model and of edits are in it; while a long text is parsed in the background, it lags behind `Markdown` |

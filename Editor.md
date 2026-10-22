@@ -112,7 +112,8 @@ key; leaving to `View` hands the text over.
 | Ctrl+Shift+V | pastes the HTML from the clipboard as Markdown in place of the selection — see [Paste with formatting](#paste-with-formatting) |
 | Ctrl+Z, Ctrl+Y | undo and redo across the whole document; the caret goes to the undone place; a key and the renumbering it caused are one step |
 
-When the edited blocks change, the line of the caret stays at its place on the screen.
+When the edited blocks change, the page does not move: the line nearest to the caret that is shown the
+same way before and after — drawn both times or edited both times — keeps its place on the screen.
 
 ## Paste with formatting
 
@@ -183,7 +184,8 @@ in the color of their kind. Code is highlighted as in the drawing: the editor ta
 `MdAvalonCodeHighlighter` unless `CodeHighlighter` is set — see
 [Code Blocks](Code-Blocks#syntax-highlighting). A property of a look without its own key comes from the
 setter of its style `Md.<look>.Style`: styled text of extensions looks in the source as in the drawing.
-The editor theme adds two keys of its own:
+Selected text takes the selection colors of AvalonEdit, `TextArea.SelectionBrush` and
+`SelectionForeground`, without the background of its look. The editor theme adds two keys of its own:
 
 | Key | What it is |
 |---|---|
@@ -199,8 +201,16 @@ The editor theme adds two keys of its own:
 An edited block keeps the height of its drawing, so the text below does not move when the block turns
 into its source: a heading line takes the margins of the heading, `Md.Heading{N}.Margin`; the lines of a
 look with the key `Md.<look>.Margin` take its top margin on the first line and the bottom one on the last.
-A blank line keeps the height of a line of text. A wrapped line of a list item or a quote starts after its
-marker, under the text.
+A callout takes its margin, border and padding the same way, its title line is at least as tall as the
+icon, `Md.Icon.Size` with `Md.Icon.Margin`, and the first line of its body takes `Md.Callout.ContentMargin`;
+a folded callout grows by its body, which the source shows. A code block takes its border and padding,
+`Md.CodeBlock.BorderThickness` and `Md.CodeBlock.Padding`, and a fenced one also the header with its
+language, `Md.CodeBlock.HeaderFontSize` and `Md.CodeBlock.HeaderMargin`; a table takes its border and
+the padding of its cells, `Md.Table.BorderThickness` and `Md.Table.CellPadding`. The drawing has no fences
+and no delimiter row: fences take the room of these margins, so the lines of code stand a little higher
+than in the drawing, and the rows of a table share their margins with the delimiter row evenly. A blank line between blocks, empty or of spaces, takes the height of its space in the
+drawing, `Md.BlankLine.Height`, and an empty line of code — the height of a line of code. A wrapped line of
+a list item or a quote starts after its marker, under the text.
 
 A table stands in columns without spaces in its text: before each `|` the editor leaves room up to the edge
 of the column — by the widest cell with its formatting. A column `---:` is aligned to the right, `:---:` —
