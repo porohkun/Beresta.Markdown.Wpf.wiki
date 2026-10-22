@@ -217,3 +217,5 @@ private void OnInsertLink(object sender, RoutedEventArgs e) => Editor.InsertText
 - Длинный текст может разбираться в фоне, как во вьюере, — см.
   [Живой предпросмотр](Live-Preview-ru#длинный-текст-в-фоне): пока новый разбор не лёг, рисунок
   показывает прежний текст.
+- Поиск и замена в исходнике — `MdSourceSearch`, см.
+  [Пометки и поиск](Search-Highlighting-ru#поиск-и-замена-в-редакторе).

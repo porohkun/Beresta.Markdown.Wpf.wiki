@@ -72,6 +72,7 @@ default and how to change it; the details and examples are on the linked pages. 
 | `Decorations` | none | filled ranges, the lowest layer of marks — [Marks and Search](Search-Highlighting#decorations) |
 | `MdSearch` | — | a search in a viewer: matches, the current one, next and previous — [Marks and Search](Search-Highlighting#search) |
 | `MdFeedSearch.Query`, `.MatchCase`, `.WholeWord` — attached properties, inherited | none | a search in every viewer of a list — [Marks and Search](Search-Highlighting#search-in-a-feed) |
+| `MdSourceSearch` | — | search and replace in the source of the editor — [Marks and Search](Search-Highlighting#search-and-replace-in-the-editor) |
 
 ## Code, line numbers
 
@@ -147,7 +148,7 @@ default and how to change it; the details and examples are on the linked pages. 
 | `GetCoordinates(element)` | the geometry of the document in the coordinates of your element — [Coordinates](Coordinates) |
 | `GetMarksAt(point)`, `GetMarksAt(position)` | the marks under the mouse: a context menu, tooltips — [Marks and Search](Search-Highlighting#what-is-under-the-mouse) |
 | `TextMap.Track`, `TextMap.TrackSourceLines`, `TextMap.Find` | places that survive a new text — [Selection](Selection#places-that-survive-a-new-text) |
-| `TextMap.RangeOfSourceLines`, `TextMap.SourceLineOf`, `TextMap.SourceOffsetOf`, `TextMap.Headings`, `MdTextMap.AnchorOf` | text map, source lines and places, headings — [Selection](Selection#positions-the-text-map), [Links and Anchors](Links-and-Anchors#table-of-contents) |
+| `TextMap.RangeOfSourceLines`, `TextMap.SourceLineOf`, `TextMap.SourceOffsetOf`, `TextMap.PositionOfSource`, `TextMap.Headings`, `MdTextMap.AnchorOf` | text map, source lines and places, headings — [Selection](Selection#positions-the-text-map), [Links and Anchors](Links-and-Anchors#table-of-contents) |
 
 ## A control of your own
 

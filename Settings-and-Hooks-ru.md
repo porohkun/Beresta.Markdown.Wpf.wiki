@@ -72,6 +72,7 @@
 | `Decorations` | нет | залитые куски, нижний слой пометок — [Пометки и поиск](Search-Highlighting-ru#декорации) |
 | `MdSearch` | — | поиск во вьюере: совпадения, текущее, дальше и назад — [Пометки и поиск](Search-Highlighting-ru#поиск) |
 | `MdFeedSearch.Query`, `.MatchCase`, `.WholeWord` — вложенные свойства, наследуются | нет | поиск в каждом вьюере списка — [Пометки и поиск](Search-Highlighting-ru#поиск-в-ленте) |
+| `MdSourceSearch` | — | поиск и замена в исходнике редактора — [Пометки и поиск](Search-Highlighting-ru#поиск-и-замена-в-редакторе) |
 
 ## Код, номера строк
 
@@ -147,7 +148,7 @@
 | `GetCoordinates(element)` | геометрия документа в координатах своего элемента — [Координаты](Coordinates-ru) |
 | `GetMarksAt(point)`, `GetMarksAt(position)` | пометки под мышью: контекстное меню, подсказки — [Пометки и поиск](Search-Highlighting-ru#что-под-мышью) |
 | `TextMap.Track`, `TextMap.TrackSourceLines`, `TextMap.Find` | места, которые переживают новый текст — [Выделение](Selection-ru#места-которые-переживают-новый-текст) |
-| `TextMap.RangeOfSourceLines`, `TextMap.SourceLineOf`, `TextMap.SourceOffsetOf`, `TextMap.Headings`, `MdTextMap.AnchorOf` | текстовая карта, строки и места исходника, заголовки — [Выделение](Selection-ru#позиции-текстовая-карта), [Ссылки и якоря](Links-and-Anchors-ru#оглавление) |
+| `TextMap.RangeOfSourceLines`, `TextMap.SourceLineOf`, `TextMap.SourceOffsetOf`, `TextMap.PositionOfSource`, `TextMap.Headings`, `MdTextMap.AnchorOf` | текстовая карта, строки и места исходника, заголовки — [Выделение](Selection-ru#позиции-текстовая-карта), [Ссылки и якоря](Links-and-Anchors-ru#оглавление) |
 
 ## Свой контрол
 

@@ -38,6 +38,8 @@ A position of the map leads back to the source: `TextMap.SourceLineOf(position)`
 `TextMap.SourceOffsetOf(position)` — its place in the source text. In text the source has as it is the
 place is the same character; where the drawing differs from the source — escapes, entities, a link
 without its address — it is the start of that piece; in a code block — the same line and column.
+`TextMap.PositionOfSource(offset)` goes back: the position of the map at a place of the source, `null`
+where the place is not drawn — the address of a link, a fence of code.
 
 **`MainWindow.xaml.cs`**, the place in the source under the mouse:
 

@@ -221,3 +221,5 @@ extension can describe it over that — see [Extensions](Extensions#the-look-in-
 - A long text may be parsed in the background, as in the viewer — see
   [Live Preview](Live-Preview#long-text-in-the-background): until the new parse lands, the drawing
   shows the previous text.
+- Search and replace in the source is `MdSourceSearch` — see
+  [Marks and Search](Search-Highlighting#search-and-replace-in-the-editor).

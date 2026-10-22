@@ -95,6 +95,43 @@ private void OnSearchKeyDown(object sender, KeyEventArgs e)
 </DockPanel>
 ```
 
+## Поиск и замена в редакторе
+
+`MdSourceSearch` из пакета редактора ищет в исходнике [`MarkdownEditor`](Editor-ru), а не в нарисованном
+тексте, поэтому находит и то, что отрисовка прячет: адрес ссылки, знак разметки. Совпадения закрашиваются
+под исходником правимых блоков и пометками в отрисовке — там, где найденный текст нарисован, — теми же
+оформлениями темы `Found` и `Current`. Он привязывается, как `MdSearch`, и умеет заменять.
+
+**`MainWindow.xaml.cs`**, в классе окна (`using Beresta.Markdown.Wpf.Editor;`):
+
+```csharp
+private readonly MdSourceSearch _search;
+
+public MainWindow()
+{
+    InitializeComponent();
+    _search = new MdSourceSearch(Editor);
+    SearchBar.DataContext = _search;
+}
+
+private void OnReplace(object sender, RoutedEventArgs e) => _search.Replace(ReplaceBox.Text);
+
+private void OnReplaceAll(object sender, RoutedEventArgs e) => _search.ReplaceAll(ReplaceBox.Text);
+```
+
+| Член | Что делает |
+|---|---|
+| `Query`, `MatchCase`, `WholeWord` | что искать; новое значение ищется сразу, и текущим становится совпадение у каретки или после неё |
+| `Next()`, `Previous()` | делают текущим следующее или предыдущее совпадение: в `Blocks` и `Full` оно выделяется в исходнике, и его блоки становятся правимыми, в `View` и `Controls` к нему прокручивается отрисовка |
+| `Replace(text)` | заменяет текущее совпадение и переходит к следующему |
+| `ReplaceAll(text)` | заменяет все совпадения одним шагом отмены и возвращает, сколько заменено |
+| `Matches`, `Count`, `CurrentIndex`, `Current` | совпадения местами исходника — `MdSourceSpan` со строками с нуля, — их число, текущее |
+| `Dispose()` | убирает пометки и фон поиска |
+
+Совпадения следуют за каждой правкой исходника сразу, не дожидаясь отрисовки. В `View` ничего не
+заменяется. Совпадение находится в отрисовке через `TextMap.PositionOfSource(offset)` — см.
+[Выделение](Selection-ru#позиции-текстовая-карта).
+
 ## Слои пометок
 
 Пометка — кусок текстовой карты или строки исходника с оформлением. Пометки одного владельца — поиска,
