@@ -102,7 +102,7 @@ The ways to show Markdown in WPF:
 
 | | Selection across blocks | Copying | Search |
 |---|---|---|---|
-| This viewer | yes | plain text, Markdown, HTML | marks the matches and steps through them — [Marks and Search](Search-Highlighting) |
+| This viewer | yes | plain text, Markdown, HTML | marks the matches and steps through them — [Marks and Search](Search-Highlighting); the editor also replaces in the source |
 | MarkdownViewer.Wpf | not stated | not stated | not stated |
 | MarkdownWPF | no: the text is in `TextBlock`s | no | not stated |
 | MdXaml | yes | plain text, RTF, XAML | the find dialog of WPF |
@@ -117,7 +117,7 @@ The ways to show Markdown in WPF:
 
 | | Source lines and two panes | Where the text is on the screen | Link clicks | Ticking tasks | Editing |
 |---|---|---|---|---|---|
-| This viewer | yes; two panes scroll together or line up — [Source Lines and Two Panes](Source-Lines-and-Two-Panes#two-panes) | rectangles of text and source lines, relative to any element — [Coordinates](Coordinates) | an event, a command, its own opener | yes, when switched on: the click is written into the source — [Task Lists](Task-Lists#ticking-tasks) | point edits, see [Editing](#editing) |
+| This viewer | yes; two panes scroll together or line up — [Source Lines and Two Panes](Source-Lines-and-Two-Panes#two-panes) | rectangles of text and source lines, relative to any element — [Coordinates](Coordinates) | an event, a command, its own opener | yes, when switched on: the click is written into the source — [Task Lists](Task-Lists#ticking-tasks) | point edits; the editor — block by block or the whole text, see [Editing](#editing) |
 | MarkdownViewer.Wpf | not stated | not stated | its own navigator | not stated | not stated; its sample has an editor beside it |
 | MarkdownWPF | not stated | not stated | no: it opens web and mail links itself | no: the check box is disabled | not stated; its sample has an editor beside it |
 | MdXaml | not stated | character positions via `GetCharacterRect` of WPF | a command | not stated | not stated |
@@ -183,6 +183,12 @@ drawn was not found. Editing Markdown comes in four forms:
 | Point edits | a control inside the document changes its own piece of the source | this viewer: a task box, folding, the fields of the properties card and the widgets of extensions write into the source once switched on — [Task Lists](Task-Lists#ticking-tasks), [Media and Data](Kit-Media#editing-values); [review changes](Kit-Text#criticmarkup) are only shown |
 | Editing the rendered document | text is edited the way it looks, as in a word processor | WPF edits a `FlowDocument` in a `RichTextBox`, but MdXaml, Markdig.Wpf, WpfMarkdown and DotNetElements.Wpf.Markdown do not say they turn an edited document back into Markdown |
 | Editing block by block | the block under the cursor shows its Markdown, the rest stays rendered | applications: the live preview of Obsidian, Typora. A WPF component: the editor of this project — see [Editor](Editor) |
+
+The source of the edited blocks keeps the look of the drawing: headings keep their size, a table stands in
+its columns, code is highlighted as in the drawing, callouts, wiki links, tags, mentions and review marks
+keep their colors. The editor searches and replaces in the source, pastes HTML from the clipboard as
+Markdown, frames text with Ctrl+B and Ctrl+I, renumbers a numbered list and edits front matter by the
+types of its values — see [Editor](Editor).
 
 ## Sources
 
