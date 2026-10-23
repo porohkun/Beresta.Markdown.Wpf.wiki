@@ -152,7 +152,7 @@ into its undo. Nested and multiline values, `{…}` maps, anchors, aliases and t
 | `Text` | the rest | an input field: Enter and losing focus write the value, Esc returns the written one | the way the old value was written — see below |
 | `Bool` | `true`, `false`, `yes`, `no`, `on`, `off` without quotes | a check box | `true` or `false`; a value written `yes` or `on` — with its own word, in the same case |
 | `Date` | a date `yyyy-MM-dd` | `DatePicker` | `yyyy-MM-dd` without quotes |
-| `List` | `[a, b]` and `- a` lines | chips with a cross and a field for a new item: Enter adds it | the list the way it was written, each item as a plain value |
+| `List` | `[a, b]` and `- a` lines | chips with a cross and a field for a new item: Enter adds it | the list the way it was written, each item as a plain value while it reads back the same, otherwise in double quotes; an item may hold a comma |
 
 The cross of a row removes all the lines of its property. The row that adds a property takes a key and
 writes a line `key: ` before the closing `---`; a key with `: ` or ` #` inside or a YAML sign at its start

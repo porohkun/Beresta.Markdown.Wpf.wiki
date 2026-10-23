@@ -128,8 +128,9 @@ private void OnReplaceAll(object sender, RoutedEventArgs e) => _search.ReplaceAl
 | `Matches`, `Count`, `CurrentIndex`, `Current` | the matches as places of the source — `MdSourceSpan` with lines from 0 —, their number, the current one |
 | `Dispose()` | removes the marks and the background of the search |
 
-The matches follow every edit of the source at once, without waiting for the drawing. In `View` nothing
-is replaced. A match is found in the drawing by `TextMap.PositionOfSource(offset)` — see
+The matches move with every edit of the source at once, without waiting for the drawing; a match the edit
+touches goes away, and the source is searched anew once the edits pause for a quarter of a second. In
+`View` nothing is replaced. A match is found in the drawing by `TextMap.PositionOfSource(offset)` — see
 [Selection](Selection#positions-the-text-map).
 
 ## Layers of marks

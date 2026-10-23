@@ -72,7 +72,7 @@ The ways to show Markdown in WPF:
 
 | | How it draws | Parser | License | .NET | State in October 2026 |
 |---|---|---|---|---|---|
-| This viewer | WPF elements | Markdig | MIT | .NET 7+ | 0.10.0 |
+| This viewer | WPF elements | Markdig | MIT | .NET 7+ | 0.9.0 |
 | MarkdownViewer.Wpf | WPF elements | Markdig | MIT | .NET 10 | 2.0.4368 |
 | MarkdownWPF | WPF elements in a `VirtualizingStackPanel` | Markdig | MIT | .NET Framework 4.7.2+, .NET 8 | 1.1.4 of June 2026 |
 | MdXaml | a `FlowDocument` | its own, from Markdown.Xaml | MIT | .NET Framework 4.5+, .NET Core 3.0+, .NET 6 | 1.27.0 of February 2024, 2.0 in preview |

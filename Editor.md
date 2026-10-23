@@ -14,8 +14,9 @@ the blocks under the caret show their Markdown, and the rest of the document sta
 dotnet add package Beresta.Markdown.Wpf.Editor
 ```
 
-The package brings the viewer of the same version and AvalonEdit. Merge the theme of the editor into the
-application resources **after** the theme of the viewer: it holds the keys of the source look.
+The package brings the viewer of the same version, AvalonEdit, and ReverseMarkdown for pasting HTML as
+Markdown. Merge the theme of the editor into the application resources **after** the theme of the viewer:
+it holds the keys of the source look.
 
 **`App.xaml`**, the application resources:
 
@@ -103,11 +104,12 @@ key; leaving to `View` hands the text over.
 | PageUp, PageDown | by the height of the screen, not of the edited blocks |
 | Ctrl+A | selects the whole source, and it all becomes edited |
 | Esc, the editor loses focus | the edited blocks are drawn again; the typed text stays and goes to `Markdown` at once |
-| Enter in a list item | a new item with the same marker: the next number, `- [ ] ` after a task; in an item with only a marker — leaves the list |
-| Tab, Shift+Tab in a list item | moves the item with all its lines under the text of the item above, or back to its parent |
+| Enter in a list item | a new item with the same marker: the next number, `- [ ] ` after a task; in an item with only a marker — leaves the list. Inside a quote or a callout the new item keeps the `>` of the line |
+| Enter in a quote | the new line starts with the same `>`; on a line with only `>` — leaves the quote, one level at a time |
+| Tab, Shift+Tab in a list item | moves the item with all its lines under the text of the item above, or back to its parent; a selection across several items moves each of them |
 | Enter, Tab, Shift+Tab, and Backspace or Delete that remove a line of an item | the items of the numbered list below get numbers in a row after the item above; the delimiter `.` or `)` and the column of the text stay; a list where every item has the same number, `1.`, `1.`, `1.`, is left as it is |
 | Ctrl+B, Ctrl+I | `**` or `*` around the selection, or around the word under the caret; outside a word — a pair with the caret between. A selection already framed by them, outside or inside, loses them. A selection across lines is framed line by line, without the markers of items, quotes and headings and without blank lines. The caret and the selection stay on the same text; `EditingCommands.ToggleBold` and `ToggleItalic` do the same from a button |
-| typing ```` ``` ```` or `~~~` at the start of a line | the fence closes on the next line if nothing below closes it |
+| typing ```` ``` ```` or `~~~` at the start of a line | the fence closes on the next line if nothing below closes it; a longer opening fence lengthens the closing one too |
 | Ctrl+V | pastes plain text only |
 | Ctrl+Shift+V | pastes the HTML from the clipboard as Markdown in place of the selection — see [Paste with formatting](#paste-with-formatting) |
 | Ctrl+Z, Ctrl+Y | undo and redo across the whole document; the caret goes to the undone place; a key and the renumbering it caused are one step |
@@ -119,9 +121,9 @@ same way before and after — drawn both times or edited both times — keeps it
 
 Ctrl+Shift+V and «Paste with formatting» in the menu of the source turn the HTML a browser or an office
 program puts into the clipboard into Markdown: headings, bold and italic, links, lists, tables, code with
-its language, images, quotes; an unknown tag gives its text. Without HTML in the clipboard the text is
-pasted as by Ctrl+V. The paste is one step of undo; from a button of yours it is
-`MarkdownEditor.PasteFormattedCommand`.
+its language, images, quotes; an unknown tag gives its text. HTML that does not convert is pasted as
+text. Without HTML in the clipboard the text is pasted as by Ctrl+V. The paste is one step of undo; from
+a button of yours it is `MarkdownEditor.PasteFormattedCommand`.
 
 A right click on the source opens its menu — Cut, Copy, Paste, Paste with formatting, Select all; the drawing
 keeps the menu of the viewer. The menu is the resource `Md.Source.ContextMenu` of the editor theme, its
@@ -208,7 +210,7 @@ a folded callout grows by its body, which the source shows. A code block takes i
 language, `Md.CodeBlock.HeaderFontSize` and `Md.CodeBlock.HeaderMargin`; a table takes its border and
 the padding of its cells, `Md.Table.BorderThickness` and `Md.Table.CellPadding`. The drawing has no fences
 and no delimiter row: fences take the room of these margins, so the lines of code stand a little higher
-than in the drawing, and the rows of a table share their margins with the delimiter row evenly. A blank line between blocks, empty or of spaces, takes the height of its space in the
+than in the drawing, and the rows of a table share their margins with the delimiter row evenly. A blank line between blocks, empty, of spaces or of the `>` of a quote, takes the height of its space in the
 drawing, `Md.BlankLine.Height`, and an empty line of code — the height of a line of code. A wrapped line of
 a list item or a quote starts after its marker, under the text.
 
