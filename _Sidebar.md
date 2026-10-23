@@ -34,6 +34,10 @@
 - [Coordinates](Coordinates)
 - [Live Preview](Live-Preview)
 
+**Editing**
+
+- [Editor](Editor)
+
 **Your Own Syntax**
 
 - [Extensions](Extensions)
@@ -90,6 +94,10 @@
 - [Строки исходника и две панели](Source-Lines-and-Two-Panes-ru)
 - [Координаты](Coordinates-ru)
 - [Живой предпросмотр](Live-Preview-ru)
+
+**Правка**
+
+- [Редактор](Editor-ru)
 
 **Свой синтаксис**
 

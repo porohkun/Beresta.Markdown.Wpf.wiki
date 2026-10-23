@@ -34,6 +34,21 @@ breaks, table cells by tabs; an image or an atomic widget is one character `MdTe
 map covers the blocks that are not created too, so you search it with plain string methods. Every new
 `Markdown` value builds a new map.
 
+A position of the map leads back to the source: `TextMap.SourceLineOf(position)` is its source line,
+`TextMap.SourceOffsetOf(position)` — its place in the source text. In text the source has as it is the
+place is the same character; where the drawing differs from the source — escapes, entities, a link
+without its address — it is the start of that piece; in a code block — the same line and column.
+`TextMap.PositionOfSource(offset)` goes back: the position of the map at a place of the source, `null`
+where the place is not drawn — the address of a link, a fence of code.
+
+**`MainWindow.xaml.cs`**, the place in the source under the mouse:
+
+```csharp
+var place = Viewer.GetPositionFromPoint(e.GetPosition(Viewer), snapToText: true) is { } position
+    ? Viewer.TextMap.SourceOffsetOf(position)
+    : null;
+```
+
 ## Selecting from code
 
 `Select(start, length)`, `SelectAll()` and `ClearSelection()` change the selection;

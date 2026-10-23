@@ -19,6 +19,8 @@
 | `ConvertInlines(inline, context)` | превращает инлайн Markdig в несколько строчных моделей — текст, [оформленный текст](#оформленный-текст), виджеты; `null` — не свой |
 | `SelectTemplate(item, container)` | возвращает шаблон своей модели; `null` — не своя |
 | `CreateState(node)` | создаёт состояние виджета, которое переживает его контрол; `null` — состояния нет |
+| `EditSource(node, state, context)` | что записать в исходник, когда твой виджет нажали или его состояние сменилось; `null` — ничего |
+| `DescribeSource(node, look)` | как твой виджет выглядит в исходнике [редактора](Editor-ru), поверх вида по умолчанию |
 
 Вьюер опрашивает расширения по порядку, раньше своего разбора и раньше провайдера стилей, так что
 побеждает первое ответившее. `MdConvertContext` разбирает содержимое своего узла так же, как остальной
@@ -313,6 +315,117 @@ The butler did it.
 
 Сворачиваемая плашка — `CalloutVm` с `IsFoldable = true`; с `IsFolded = true` она сначала свёрнута.
 
+## Запись в исходник
+
+Пока контролы правят исходник — `AreControlsEditable`, см. [Отметка задач](Task-Lists-ru#отметка-задач), —
+виджет может менять свой кусок исходника. Вьюер спрашивает расширение, создавшее модель:
+`EditSource(node, state, context)` возвращает `MdSourceEdit` — начало и длину заменяемого куска и новый
+текст — или `null`. `state` — новое состояние, когда состояние от `CreateState` или свёрнутость
+встроенного блока сообщает о смене через `INotifyPropertyChanged`, и `null`, когда виджет нажали.
+`context.Text` — показанный текст исходника, `node.Source` — место узла в нём. Правка проходит через
+`SourceEditRequested`, как отметка задачи.
+
+Спойлер из раздела выше помнит в исходнике, развёрнут ли он: `:::spoiler+`.
+
+**`SpoilerExtension.cs`**:
+
+```csharp
+using Markdig.Extensions.CustomContainers;
+using Markdig.Syntax;
+using Beresta.Markdown.Wpf;
+using Beresta.Markdown.Wpf.Extensions;
+using Beresta.Markdown.Wpf.ViewModels;
+
+public sealed class SpoilerExtension : MdExtension
+{
+    public override BlockVm? ConvertBlock(Block block, MdConvertContext context)
+        => block is CustomContainer { Info: "spoiler" or "spoiler+" } container
+            ? new DetailsVm([new RunVm(container.Arguments ?? "Spoiler")], context.ConvertChildren(container))
+            {
+                IsOpen = container.Info == "spoiler+"
+            }
+            : null;
+
+    public override MdSourceEdit? EditSource(NodeVm node, object? state, MdSourceContext context)
+    {
+        if (node is not DetailsVm details || state is not MdFoldState fold)
+        {
+            return null;
+        }
+
+        var mark = context.Text.IndexOf("spoiler", details.Source.Start, StringComparison.Ordinal) + "spoiler".Length;
+        var open = mark < context.Text.Length && context.Text[mark] == '+';
+        return open == fold.IsExpanded ? null : new MdSourceEdit(mark, open ? 1 : 0, open ? "" : "+");
+    }
+}
+```
+
+Контрол своего шаблона нажимается командой `MarkdownViewer.ActivateWidgetCommand` с моделью в
+параметре; пока контролы не правят исходник, команда недоступна.
+
+**`MainWindow.xaml`**, в шаблоне своего виджета:
+
+```xml
+<Button Content="Done"
+        Command="{x:Static md:MarkdownViewer.ActivateWidgetCommand}"
+        CommandParameter="{Binding}" />
+```
+
+## Оформление в исходнике
+
+В [редакторе](Editor-ru) правимые блоки показывают свой исходник, нарисованный ключами темы. Встроенная
+модель, которую сделало расширение, рисуется как встроенная. Своя модель рисуется по тому, что она пишет
+в текстовую карту, — см. [Текст виджета](#текст-виджета): инлайны и блоки, которые она пишет, выглядят
+как везде в документе, а текст вокруг них — знаки разметки; модель, которая не пишет ни того ни другого,
+остаётся простым текстом. Поверх этого расширение описывает свой виджет в `DescribeSource(node, look)`
+видами по имени: `look.Mark(start, length, name)` — для куска исходника,
+`look.MarkLines(firstLine, lastLine, name)` — для строк исходника, считая с нуля. Поздняя пометка
+рисуется поверх ранней, а пометки расширений — поверх встроенных. `look.MarkIndent(line, length)`
+отмечает первые знаки строки её маркером: перенесённые строки этой строки начинаются после него — пункты
+списков и цитаты отмечают свои маркеры сами. `look.MarkColumns(rows, alignments)` отмечает таблицу, чьи
+столбцы редактор выравнивает: строки — строки исходника с местами разделителей, которыми кончаются их
+ячейки. `look.Text` — показанный исходник, в котором места: в нём расширение находит свои знаки.
+
+Вид с именем `X` берёт ключи темы `Md.X.*`:
+
+| Ключи | Что дают |
+|---|---|
+| `Md.X.Foreground`, `Md.X.Background`, `Md.X.FontFamily`, `Md.X.FontWeight`, `Md.X.FontStyle`, `Md.X.FontSize` | цвет текста, фон и шрифт куска |
+| `Md.X.Background`, `Md.X.BorderBrush`, `Md.X.BorderThickness` | фон строк во всю ширину и полоса слева от них: её цвет и толщина слева |
+| `Md.X.Margin` | строки: верхнее поле перед первой строкой и нижнее после последней — высота, которая у блока в рисунке |
+| `Md.X.Height` | строки: высота пустой строки — ею встаёт пустая строка вида или строка из пробелов |
+
+Свойство без своего ключа берётся из сеттера стиля `Md.X.Style`, если он есть: `Foreground`,
+`Background`, `FontFamily`, `FontWeight`, `FontStyle`, `FontSize` и `TextDecorations`.
+
+Встроенные имена — `Heading1`–`Heading6`, `InlineCode`, `CodeBlock`, `Quote`, `Callout.<Вид>` для
+плашек, `BlankLine` для пустых строк между блоками, `Code.<Вид>` для подсвеченного кода и `Source.Markup` для знаков разметки, см. [Редактор](Editor-ru#вид-исходника); у `Bold`, `Italic`, `Strike` и `Link` своих ключей
+нет: это жирный, курсив, зачёркнутый и цвет `Md.Paragraph.LinkForeground`.
+
+Заметка из [блочного виджета](#блочный-виджет) пишет в текстовую карту свои вложенные блоки, поэтому в
+исходнике они выглядят как везде, а её строки `:::note` — знаки разметки. Расширение добавляет фон и
+полосу.
+
+**`NoteExtension.cs`**, в расширении:
+
+```csharp
+public override void DescribeSource(NodeVm node, MdSourceLook look)
+{
+    if (node is NoteVm note)
+    {
+        look.MarkLines(note.Source.StartLine, note.Source.EndLine, "Note");
+    }
+}
+```
+
+**`App.xaml`**, после темы редактора:
+
+```xml
+<SolidColorBrush x:Key="Md.Note.Background" Color="#F0F4FD" />
+<SolidColorBrush x:Key="Md.Note.BorderBrush" Color="#326CF3" />
+<Thickness x:Key="Md.Note.BorderThickness">4,0,0,0</Thickness>
+```
+
 ## Перекрытие встроенного синтаксиса
 
 Расширения видят узлы Markdig раньше вьюера, поэтому могут взять на себя любую встроенную
@@ -430,7 +543,9 @@ public override BlockVm? ConvertBlock(Block block, MdConvertContext context)
 правки — может остаться текстом. Тогда он выделяется кусками, находится поиском и переносится, как
 остальной текст. Кусок текста `RunVm` несёт имя своего оформления в `StyleName` и рисуется стилем
 `Span` с ключом темы `Md.<StyleName>.Style`; `Markup` — обрамление, с которым он попадает в
-«Копировать как Markdown».
+«Копировать как Markdown». В исходнике [редактора](Editor-ru) кусок рисуется видом своего `StyleName`,
+а обрамление — знаками разметки там, где исходник им начинается и кончается, — см.
+[Оформление в исходнике](#оформление-в-исходнике).
 
 Один узел Markdig часто даёт несколько кусков — простой и жирный текст в одном чипе, — поэтому их
 возвращают из `ConvertInlines`. Пустой список прячет узел. Кусок текста, созданный с нуля, берёт
@@ -557,6 +672,7 @@ Viewer.Extensions.Add(new ReviewSet());
   потом встроенному разбору;
 - `SetupPipeline`, который бросил, не оставляет ни одного своего расширения Markdig;
 - `SelectTemplate`, который бросил, уступает шаблону темы, `CreateState` — следующему расширению;
+- `EditSource`, который бросил, оставляет исходник как был;
 - виджет, у которого бросил `WriteText`, становится неделимым; в скопированной разметке виджет, у
   которого бросил текст, пишется своим исходником.
 

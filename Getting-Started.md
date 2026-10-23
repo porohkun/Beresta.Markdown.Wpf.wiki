@@ -18,6 +18,9 @@ dotnet add package Beresta.Markdown.Wpf
 IntelliSense documentation comes in English and Russian: Visual Studio with a Russian interface shows
 the Russian one.
 
+To edit Markdown right where it is drawn, add the second package, `Beresta.Markdown.Wpf.Editor` — see
+[Editor](Editor#install).
+
 ## Connect the theme
 
 The viewer draws blocks with the templates of its theme, `Themes/Generic.xaml`. Merge it into the

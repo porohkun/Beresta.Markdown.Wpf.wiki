@@ -158,7 +158,8 @@ The default templates are in
 under the key `Md.DefaultStyleProvider` — copy one as a starting point.
 
 Whether a callout or a collapsible block is folded lives in its [widget state](Extensions#widget-state),
-an `MdFoldState` with `IsExpanded`: it survives scrolling and a new text. A template of your own binds
+an `MdFoldState` with `IsExpanded`: it survives scrolling and a new text, and while controls edit the
+source it is written there — see [Callouts](Kit-Callouts#folding-in-the-source). A template of your own binds
 the presenter to it the way the default one does (`xmlns:md="https://github.com/porohkun/Beresta.Markdown.Wpf"`):
 
 ```xml

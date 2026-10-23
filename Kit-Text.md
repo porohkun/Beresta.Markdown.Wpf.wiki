@@ -81,12 +81,19 @@ no spoiler there.
 
 `TaskStatuses`: `- [/]` in progress, `- [-]` cancelled, `- [>]` moved, `- [?]` in question, `- [!]`
 important — a sign in the same box as a [task](Task-Lists) has, in its color `Md.Task.Brush`;
-`Task.Status` is the status character.
+`Task.Status` is the status character. While controls edit the source, a click writes the next status in
+this order and then the first one again — see [Ticking tasks](Task-Lists#ticking-tasks).
 
 ## Footnotes as tooltips
 
 `FootnoteTips`: a footnote reference shows the footnote in a tooltip, and the definition is not drawn
 where it is written.
+
+## In the source of the editor
+
+In the [editor](Editor) chips, review marks and spoilers are drawn with their `Span` styles: the
+background, the color and the line of the drawing; their frames — `::`, `{++` and `++}`, `||` and the
+others — are markup, a comment `{>>…<<}` is markup as a whole. A spoiler is not covered in the source.
 
 ## Look
 

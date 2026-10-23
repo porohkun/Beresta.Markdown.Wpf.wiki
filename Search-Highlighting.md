@@ -95,6 +95,44 @@ are set the same way.
 </DockPanel>
 ```
 
+## Search and replace in the editor
+
+`MdSourceSearch` from the editor package searches the source of a [`MarkdownEditor`](Editor), not its
+drawn text, so it finds what the drawing hides too: the address of a link, a sign of markup. The matches
+are painted under the source of the edited blocks and as marks in the drawing — where the found text is
+drawn — with the same theme styles `Found` and `Current`. It is bound like `MdSearch`, and it replaces.
+
+**`MainWindow.xaml.cs`**, in the window class (`using Beresta.Markdown.Wpf.Editor;`):
+
+```csharp
+private readonly MdSourceSearch _search;
+
+public MainWindow()
+{
+    InitializeComponent();
+    _search = new MdSourceSearch(Editor);
+    SearchBar.DataContext = _search;
+}
+
+private void OnReplace(object sender, RoutedEventArgs e) => _search.Replace(ReplaceBox.Text);
+
+private void OnReplaceAll(object sender, RoutedEventArgs e) => _search.ReplaceAll(ReplaceBox.Text);
+```
+
+| Member | What it does |
+|---|---|
+| `Query`, `MatchCase`, `WholeWord` | what to find; a new value searches at once, and the match at the caret or after it becomes the current one |
+| `Next()`, `Previous()` | make the next or the previous match current: in `Blocks` and `Full` it is selected in the source and its blocks become edited, in `View` and `Controls` the drawing scrolls to it |
+| `Replace(text)` | replaces the current match and goes to the next one |
+| `ReplaceAll(text)` | replaces every match in one step of undo and returns how many were replaced |
+| `Matches`, `Count`, `CurrentIndex`, `Current` | the matches as places of the source — `MdSourceSpan` with lines from 0 —, their number, the current one |
+| `Dispose()` | removes the marks and the background of the search |
+
+The matches move with every edit of the source at once, without waiting for the drawing; a match the edit
+touches goes away, and the source is searched anew once the edits pause for a quarter of a second. In
+`View` nothing is replaced. A match is found in the drawing by `TextMap.PositionOfSource(offset)` — see
+[Selection](Selection#positions-the-text-map).
+
 ## Layers of marks
 
 A mark is a piece of the text map or a range of source lines with a look. The marks of one owner — the

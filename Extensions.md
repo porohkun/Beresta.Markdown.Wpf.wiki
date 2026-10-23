@@ -19,6 +19,8 @@ An extension derives from `MdExtension` and overrides what it needs:
 | `ConvertInlines(inline, context)` | turns a Markdig inline into several inline models — text, [styled text](#styled-text), widgets; `null` — not yours |
 | `SelectTemplate(item, container)` | returns the template of your model; `null` — not yours |
 | `CreateState(node)` | creates the state of a widget that outlives its control; `null` — no state |
+| `EditSource(node, state, context)` | what to write into the source when your widget is pressed or its state changes; `null` — nothing |
+| `DescribeSource(node, look)` | how your widget looks in the source of the [editor](Editor), over the default look |
 
 The viewer asks its extensions in order, before its own conversion and before the style provider, so
 the first extension that answers wins. `MdConvertContext` converts the content of your node like the
@@ -316,6 +318,117 @@ The butler did it.
 
 A foldable callout is a `CalloutVm` with `IsFoldable = true`; `IsFolded = true` makes it start folded.
 
+## Writing to the source
+
+While controls edit the source — `AreControlsEditable`, see [Ticking tasks](Task-Lists#ticking-tasks) —
+a widget may change its own piece of the source. The viewer asks the extension that made the model:
+`EditSource(node, state, context)` returns an `MdSourceEdit` — the start and length of the replaced piece
+and the new text — or `null`. `state` is the new state when a state from `CreateState`, or the fold of a
+built-in block, reports a change through `INotifyPropertyChanged`, and `null` when the widget is pressed.
+`context.Text` is the shown source text, `node.Source` — the place of the node in it. The edit goes
+through `SourceEditRequested` like a ticked task.
+
+The spoiler from the section above remembers in the source whether it is expanded: `:::spoiler+`.
+
+**`SpoilerExtension.cs`**:
+
+```csharp
+using Markdig.Extensions.CustomContainers;
+using Markdig.Syntax;
+using Beresta.Markdown.Wpf;
+using Beresta.Markdown.Wpf.Extensions;
+using Beresta.Markdown.Wpf.ViewModels;
+
+public sealed class SpoilerExtension : MdExtension
+{
+    public override BlockVm? ConvertBlock(Block block, MdConvertContext context)
+        => block is CustomContainer { Info: "spoiler" or "spoiler+" } container
+            ? new DetailsVm([new RunVm(container.Arguments ?? "Spoiler")], context.ConvertChildren(container))
+            {
+                IsOpen = container.Info == "spoiler+"
+            }
+            : null;
+
+    public override MdSourceEdit? EditSource(NodeVm node, object? state, MdSourceContext context)
+    {
+        if (node is not DetailsVm details || state is not MdFoldState fold)
+        {
+            return null;
+        }
+
+        var mark = context.Text.IndexOf("spoiler", details.Source.Start, StringComparison.Ordinal) + "spoiler".Length;
+        var open = mark < context.Text.Length && context.Text[mark] == '+';
+        return open == fold.IsExpanded ? null : new MdSourceEdit(mark, open ? 1 : 0, open ? "" : "+");
+    }
+}
+```
+
+A control of your template is pressed with the command `MarkdownViewer.ActivateWidgetCommand` and the
+model as its parameter; while controls do not edit the source, the command is unavailable.
+
+**`MainWindow.xaml`**, in the template of your widget:
+
+```xml
+<Button Content="Done"
+        Command="{x:Static md:MarkdownViewer.ActivateWidgetCommand}"
+        CommandParameter="{Binding}" />
+```
+
+## The look in the source
+
+In the [editor](Editor) the edited blocks show their source, drawn with the keys of the theme. A
+built-in model your extension makes is drawn like a built-in one. A model of your own is drawn by what
+it writes into the text map — see [Text of a widget](#text-of-a-widget): the inlines and blocks it writes
+look as everywhere in the document, and the text around them is markup; a model that writes neither is
+plain text. Over that, your extension describes its widget in `DescribeSource(node, look)` with looks by
+name: `look.Mark(start, length, name)` for a piece of the source, `look.MarkLines(firstLine, lastLine, name)`
+for source lines counting from zero. A later mark is drawn over an earlier one, and the marks of
+extensions over the built-in ones. `look.MarkIndent(line, length)` marks the first characters of a line
+as its marker: the wrapped lines of this line start after it — list items and quotes mark their markers
+themselves. `look.MarkColumns(rows, alignments)` marks a table whose columns the editor lines up: the rows
+are source lines with the places of the separators that end their cells. `look.Text` is the shown source
+the places are in: the extension finds its marks in it.
+
+A look named `X` takes the theme keys `Md.X.*`:
+
+| Keys | What they give |
+|---|---|
+| `Md.X.Foreground`, `Md.X.Background`, `Md.X.FontFamily`, `Md.X.FontWeight`, `Md.X.FontStyle`, `Md.X.FontSize` | the text color, the background and the font of a piece |
+| `Md.X.Background`, `Md.X.BorderBrush`, `Md.X.BorderThickness` | the background of lines across the width and the bar on their left: its color and its left thickness |
+| `Md.X.Margin` | lines: the top margin before the first line and the bottom one after the last — the height the block has in the drawing |
+| `Md.X.Height` | lines: the height of a blank line — an empty line of the look or a line of spaces takes it |
+
+A property without its own key comes from the setter of the style `Md.X.Style`, if there is one:
+`Foreground`, `Background`, `FontFamily`, `FontWeight`, `FontStyle`, `FontSize` and `TextDecorations`.
+
+The built-in names are `Heading1`–`Heading6`, `InlineCode`, `CodeBlock`, `Quote`, `Callout.<Kind>` for
+callouts, `BlankLine` for blank lines between blocks, `Code.<Look>` for highlighted code and `Source.Markup` for markup — see [Editor](Editor#the-look-of-the-source); `Bold`, `Italic`, `Strike` and `Link` have no keys
+of their own: they are bold, italic, struck out and the color `Md.Paragraph.LinkForeground`.
+
+The note from [A block widget](#a-block-widget) writes its nested blocks into the text map, so in the
+source they look as everywhere, and its `:::note` lines are markup. The extension adds a background and
+a bar.
+
+**`NoteExtension.cs`**, in the extension:
+
+```csharp
+public override void DescribeSource(NodeVm node, MdSourceLook look)
+{
+    if (node is NoteVm note)
+    {
+        look.MarkLines(note.Source.StartLine, note.Source.EndLine, "Note");
+    }
+}
+```
+
+**`App.xaml`**, after the theme of the editor:
+
+```xml
+<SolidColorBrush x:Key="Md.Note.Background" Color="#F0F4FD" />
+<SolidColorBrush x:Key="Md.Note.BorderBrush" Color="#326CF3" />
+<Thickness x:Key="Md.Note.BorderThickness">4,0,0,0</Thickness>
+```
+
 ## Overriding built-in syntax
 
 Extensions see the Markdig nodes before the viewer, so they can take over any built-in construct.
@@ -434,7 +547,9 @@ Not every syntax of yours needs a widget: a piece of text with a look of its own
 or a deletion of a review — can stay text. Then it is selected by pieces, found by search and wrapped
 like the rest of the text. A text piece `RunVm` carries the name of its look in `StyleName` and is drawn
 with the `Span` style under the theme key `Md.<StyleName>.Style`; `Markup` is the frame it gets in
-«Copy as Markdown».
+«Copy as Markdown». In the source of the [editor](Editor) the piece has the look of its `StyleName`,
+and the frame is markup where the source starts and ends with it — see
+[The look in the source](#the-look-in-the-source).
 
 One Markdig node often gives several pieces — plain and bold text in one chip — so return them from
 `ConvertInlines`. An empty list hides the node. A piece of text made from scratch takes the formatting
@@ -563,6 +678,7 @@ down:
 - a `SetupPipeline` that threw leaves none of its Markdig extensions behind;
 - a `SelectTemplate` that threw gives way to the template of the theme, a `CreateState` — to the next
   extension;
+- an `EditSource` that threw leaves the source as it was;
 - a widget whose `WriteText` threw becomes indivisible; in copied Markdown a widget whose text threw is
   written as its source.
 

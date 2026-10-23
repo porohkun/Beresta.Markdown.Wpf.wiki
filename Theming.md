@@ -66,6 +66,16 @@ removed to go back. The text color and the background come from your window, so 
     <SolidColorBrush x:Key="Md.CodeBlock.Background" Color="#161B22" />
     <SolidColorBrush x:Key="Md.CodeBlock.Foreground" Color="#E6EDF3" />
     <SolidColorBrush x:Key="Md.CodeBlock.BorderBrush" Color="#3D444D" />
+    <SolidColorBrush x:Key="Md.Code.Keyword.Foreground" Color="#FF7B72" />
+    <SolidColorBrush x:Key="Md.Code.Type.Foreground" Color="#FFA657" />
+    <SolidColorBrush x:Key="Md.Code.String.Foreground" Color="#A5D6FF" />
+    <SolidColorBrush x:Key="Md.Code.Number.Foreground" Color="#79C0FF" />
+    <SolidColorBrush x:Key="Md.Code.Comment.Foreground" Color="#8B949E" />
+    <SolidColorBrush x:Key="Md.Code.Preprocessor.Foreground" Color="#D2A8FF" />
+    <SolidColorBrush x:Key="Md.Code.Tag.Foreground" Color="#7EE787" />
+    <SolidColorBrush x:Key="Md.Code.Attribute.Foreground" Color="#79C0FF" />
+    <SolidColorBrush x:Key="Md.Code.Inserted.Foreground" Color="#AFF5B4" />
+    <SolidColorBrush x:Key="Md.Code.Deleted.Foreground" Color="#FFDCD7" />
     <SolidColorBrush x:Key="Md.Kbd.Background" Color="#161B22" />
     <SolidColorBrush x:Key="Md.Kbd.Foreground" Color="#E6EDF3" />
     <SolidColorBrush x:Key="Md.Kbd.BorderBrush" Color="#3D444D" />
@@ -83,7 +93,8 @@ removed to go back. The text color and the background come from your window, so 
 ## Interface strings
 
 The captions of the context menu, the name of the code copy button, the titles of callout kinds and
-of a collapsible block without its own title are keys too, English by default. Translate them in the
+of a collapsible block without its own title, the captions of the properties card are keys too, English
+by default; the editor adds the captions of the menu of its source, `Md.Source.ContextMenu.*`. Translate them in the
 application resources.
 
 **`App.xaml`**, the application resources:
@@ -99,6 +110,9 @@ application resources.
 <sys:String x:Key="Md.Callout.Warning.Title">Предупреждение</sys:String>
 <sys:String x:Key="Md.Callout.Caution.Title">Осторожно</sys:String>
 <sys:String x:Key="Md.Details.Title">Подробности</sys:String>
+<sys:String x:Key="Md.Properties.Remove">Убрать</sys:String>
+<sys:String x:Key="Md.Properties.Add">Добавить свойство</sys:String>
+<sys:String x:Key="Md.Properties.AddItem">Добавить пункт</sys:String>
 ```
 
 ## Callout kinds
@@ -130,6 +144,7 @@ Now `> [!QUESTION]` is drawn in its own color, with its own icon and title.
 | Code block | `Md.CodeBlock.FontFamily`, `.FontSize`, `.Foreground`, `.Background`, `.BorderBrush`, `.BorderThickness`, `.Padding`, `.CornerRadius`, `.LineNumberForeground`, `.LineNumberMargin` |
 | Code block header | `Md.CodeBlock.HeaderFontFamily`\*, `.HeaderForeground`, `.HeaderFontSize`, `.HeaderMargin` |
 | Code copy button | `Md.CodeBlock.CopyToolTip`, `Md.CodeBlock.CopyIcon`, `Md.CodeBlock.CopiedIcon` (both `Geometry`), `.CopyIconSize`, `.CopyButtonPadding`, `.CopyButtonMargin`; the frame — `.BorderThickness` and `.CornerRadius` of the block |
+| Code highlighting | `Md.Code.<Look>.Foreground` and the styles `Md.Code.<Look>.Style` for the looks `Keyword`, `Type`, `String`, `Number`, `Comment`, `Preprocessor`, `Tag`, `Attribute`, `Inserted`, `Deleted`; `Md.Code.Punctuation.Style` — see [Code Blocks](Code-Blocks#a-highlighter-of-your-own) |
 | Quote | `Md.Quote.BorderBrush`, `.BorderThickness`, `.Padding`, `.Margin` |
 | Callout | `Md.Callout.BorderThickness`, `.Padding`, `.Margin`, `.CornerRadius`, `.Background`, `.ChevronMargin`, `.ContentMargin`; the fold arrow — `Md.Details.MarkerIcon` and `Md.Details.MarkerSize`; for the kinds `Note`, `Tip`, `Important`, `Warning`, `Caution` and, for the [ready-made extensions](Kit-Callouts#kinds), `Abstract`, `Info`, `Todo`, `Success`, `Question`, `Failure`, `Danger`, `Bug`, `Example`, `Quote` — `Md.Callout.<Kind>.Brush`, `.Icon` (`Geometry`), `.Title` |
 | Collapsible block | `Md.Details.Title`, `.Margin`, `.ContentMargin`, `.MarkerForeground`, `.MarkerIcon` (`Geometry`), `.MarkerSize`, `.MarkerMargin` |

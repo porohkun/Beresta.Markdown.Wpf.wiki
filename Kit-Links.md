@@ -125,6 +125,13 @@ Viewer.Extensions.Add(issues);
 headings of the document. An item leads to its heading by the `#id` link, and the list follows the
 text as it changes.
 
+## In the source of the editor
+
+In the [editor](Editor) the brackets of a wiki link or an embed, `|`, `#` and the page before a caption
+are markup; the caption or the page has the look of a link, a missing page — the color of
+`Md.WikiLink.Missing.Style`. A tag is a link with the background of its style `Md.Tag.Style`, a
+mention — a link with the background `Md.Mention.Background`.
+
 ## Look
 
 | Key | What it is |

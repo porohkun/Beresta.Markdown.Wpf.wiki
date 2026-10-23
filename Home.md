@@ -21,6 +21,10 @@ parses the text, and the viewer draws it with WPF controls and templates.
 - **Many Markdown elements, only the ones you need.** CommonMark, Markdig extensions and HTML from
   READMEs out of the box; the syntax of GitHub, GitLab, Obsidian, MkDocs, Docusaurus, HackMD and chats
   as ready-made extensions, one by one or as sets — see [Supported Markdown](Supported-Markdown).
+- **An editor in the same drawing.** The second package edits the source right where it is drawn: the
+  blocks under the caret show their Markdown, the rest stays drawn. The source keeps the look of the
+  drawing, from tables in columns to highlighted code; the editor finds and replaces, pastes HTML as
+  Markdown and edits front matter by the types of its values — see [Editor](Editor).
 
 Also: a [live preview](Live-Preview) that does not flicker, [source line numbers](Line-Numbers),
 [sync with an editor and two panes side by side](Source-Lines-and-Two-Panes),
@@ -42,6 +46,9 @@ Also: a [live preview](Live-Preview) that does not flicker, [source line numbers
 | add my own syntax | [Extensions](Extensions) |
 | show a chat or a feed of messages | [Scrolling and Virtualization](Scrolling-and-Virtualization#in-a-virtualized-list) |
 | show a preview next to an editor | [Live Preview](Live-Preview) |
+| edit Markdown right where it is drawn | [Editor](Editor) |
+| find and replace in the source of the editor | [Marks and Search](Search-Highlighting#search-and-replace-in-the-editor) |
+| highlight the syntax of code blocks | [Code Blocks](Code-Blocks#syntax-highlighting) |
 | show an answer of a model as it streams | [Live Preview](Live-Preview#a-streamed-answer) |
 | find text, mark changes and comments | [Marks and Search](Search-Highlighting) |
 | put my own buttons and shapes next to the text | [Coordinates](Coordinates) |
@@ -56,7 +63,8 @@ Also: a [live preview](Live-Preview) that does not flicker, [source line numbers
 The repository has a showcase application with the scenarios from this wiki: a full document with a
 table of contents, a custom look, extensions, ready-made extensions and sets with a document in the
 syntax of every program, search, buttons in the margin, copying, live preview, two panes, a large
-document, a chat of ten thousand messages and a streamed answer. Run it from the repository root:
+document, a chat of ten thousand messages, a streamed answer and the editor. Run it from the repository
+root:
 
 ```bash
 dotnet run --project Beresta.Markdown.Wpf.Showcase

@@ -18,6 +18,9 @@ dotnet add package Beresta.Markdown.Wpf
 Документация IntelliSense — на английском и русском: Visual Studio с русским интерфейсом показывает
 русскую.
 
+Чтобы править Markdown прямо там, где он нарисован, добавьте второй пакет, `Beresta.Markdown.Wpf.Editor`, —
+см. [Редактор](Editor-ru#установка).
+
 ## Подключение темы
 
 Вьюер рисует блоки шаблонами своей темы, `Themes/Generic.xaml`. Её один раз вливают в ресурсы

@@ -44,6 +44,8 @@ The ways to show Markdown in WPF:
   changed parts, as diff tools do.
 - **Syntax of other programs is ready.** GitHub, GitLab, Obsidian, MkDocs, Docusaurus, HackMD and chats
   are connected as [sets](Kit-Sets) in one line, and your own syntax is an [extension](Extensions).
+- **It edits where it draws.** The editor from the second package shows the source of the blocks under
+  the caret in AvalonEdit, and the rest of the document stays drawn — see [Editor](Editor).
 
 ## Where others are stronger
 
@@ -62,14 +64,15 @@ The ways to show Markdown in WPF:
 - **A browser** shows any HTML and CSS and draws formulas and diagrams with JavaScript libraries. The
   price is the WebView2 Runtime with its own processes; WPF elements cannot be drawn over the ordinary
   WebView2 control, only over `WebView2CompositionControl`.
-- **This viewer** needs .NET 7 or later and has no code highlighting, formulas, diagrams or printing out
-  of the box: they are left to [extensions](Extensions).
+- **This viewer** needs .NET 7 or later and has no formulas, diagrams or printing out of the box: they
+  are left to [extensions](Extensions). Code is highlighted by the AvalonEdit highlighter from the editor
+  package or by a highlighter of yours.
 
 ## The project
 
 | | How it draws | Parser | License | .NET | State in October 2026 |
 |---|---|---|---|---|---|
-| This viewer | WPF elements | Markdig | MIT | .NET 7+ | 0.8.0 |
+| This viewer | WPF elements | Markdig | MIT | .NET 7+ | 0.9.0 |
 | MarkdownViewer.Wpf | WPF elements | Markdig | MIT | .NET 10 | 2.0.4368 |
 | MarkdownWPF | WPF elements in a `VirtualizingStackPanel` | Markdig | MIT | .NET Framework 4.7.2+, .NET 8 | 1.1.4 of June 2026 |
 | MdXaml | a `FlowDocument` | its own, from Markdown.Xaml | MIT | .NET Framework 4.5+, .NET Core 3.0+, .NET 6 | 1.27.0 of February 2024, 2.0 in preview |
@@ -99,7 +102,7 @@ The ways to show Markdown in WPF:
 
 | | Selection across blocks | Copying | Search |
 |---|---|---|---|
-| This viewer | yes | plain text, Markdown, HTML | marks the matches and steps through them — [Marks and Search](Search-Highlighting) |
+| This viewer | yes | plain text, Markdown, HTML | marks the matches and steps through them — [Marks and Search](Search-Highlighting); the editor also replaces in the source |
 | MarkdownViewer.Wpf | not stated | not stated | not stated |
 | MarkdownWPF | no: the text is in `TextBlock`s | no | not stated |
 | MdXaml | yes | plain text, RTF, XAML | the find dialog of WPF |
@@ -114,7 +117,7 @@ The ways to show Markdown in WPF:
 
 | | Source lines and two panes | Where the text is on the screen | Link clicks | Ticking tasks | Editing |
 |---|---|---|---|---|---|
-| This viewer | yes; two panes scroll together or line up — [Source Lines and Two Panes](Source-Lines-and-Two-Panes#two-panes) | rectangles of text and source lines, relative to any element — [Coordinates](Coordinates) | an event, a command, its own opener | no: a task is a picture of its state | no, see [Editing](#editing) |
+| This viewer | yes; two panes scroll together or line up — [Source Lines and Two Panes](Source-Lines-and-Two-Panes#two-panes) | rectangles of text and source lines, relative to any element — [Coordinates](Coordinates) | an event, a command, its own opener | yes, when switched on: the click is written into the source — [Task Lists](Task-Lists#ticking-tasks) | point edits; the editor — block by block or the whole text, see [Editing](#editing) |
 | MarkdownViewer.Wpf | not stated | not stated | its own navigator | not stated | not stated; its sample has an editor beside it |
 | MarkdownWPF | not stated | not stated | no: it opens web and mail links itself | no: the check box is disabled | not stated; its sample has an editor beside it |
 | MdXaml | not stated | character positions via `GetCharacterRect` of WPF | a command | not stated | not stated |
@@ -157,7 +160,7 @@ The ways to show Markdown in WPF:
 
 | | HTML | Code highlighting | Formulas | Mermaid diagrams | Syntax of other programs |
 |---|---|---|---|---|---|
-| This viewer | the tags of READMEs: `<details>`, `<p align>`, `<img>` and more | no | shown as source | shown as code | [ready-made extensions](Kit-Sets) |
+| This viewer | the tags of READMEs: `<details>`, `<p align>`, `<img>` and more | yes: AvalonEdit or your own — [Code Blocks](Code-Blocks#syntax-highlighting) | shown as source | shown as code | [ready-made extensions](Kit-Sets) |
 | MarkdownViewer.Wpf | some | not stated | not stated | not stated | not stated |
 | MarkdownWPF | a separate package: tables, lists, images, inline tags | no | no | shown as code | not stated |
 | MdXaml | a separate package | yes | not stated | not stated | not stated |
@@ -170,16 +173,22 @@ The ways to show Markdown in WPF:
 
 ## Editing
 
-The components above show Markdown and have no editing mode of their own. Markdown editors for WPF exist,
-and they edit the source; a component that edits Markdown right where it is drawn was not found.
-Editing Markdown comes in four forms:
+The other components above show Markdown and have no editing mode of their own. Markdown editors for WPF
+exist, and they edit the source; besides this project, a component that edits Markdown right where it is
+drawn was not found. Editing Markdown comes in four forms:
 
 | Form | What it is | Where it is |
 |---|---|---|
 | A preview next to a source editor | the source in a text editor, the drawn document next to it | components: AvalonEdit, which has Markdown highlighting, and Rhizine.AvalonEdit.MarkdownEditor built on it — with any viewer here next to them; RichMarkdownPad — an editor with a WebView2 preview. An application on WPF: Markdown Monster, with its editor and preview in WebView2. This viewer applies every change as edits, so the preview does not jump — see [Live Preview](Live-Preview) |
-| Point edits | a control inside the document changes its own piece of the source | not in this viewer: [tasks](Task-Lists) and [review changes](Kit-Text#criticmarkup) are only shown |
+| Point edits | a control inside the document changes its own piece of the source | this viewer: a task box, folding, the fields of the properties card and the widgets of extensions write into the source once switched on — [Task Lists](Task-Lists#ticking-tasks), [Media and Data](Kit-Media#editing-values); [review changes](Kit-Text#criticmarkup) are only shown |
 | Editing the rendered document | text is edited the way it looks, as in a word processor | WPF edits a `FlowDocument` in a `RichTextBox`, but MdXaml, Markdig.Wpf, WpfMarkdown and DotNetElements.Wpf.Markdown do not say they turn an edited document back into Markdown |
-| Editing block by block | the block under the cursor shows its Markdown, the rest stays rendered | applications: the live preview of Obsidian, Typora. A WPF component that does it was not found |
+| Editing block by block | the block under the cursor shows its Markdown, the rest stays rendered | applications: the live preview of Obsidian, Typora. A WPF component: the editor of this project — see [Editor](Editor) |
+
+The source of the edited blocks keeps the look of the drawing: headings keep their size, a table stands in
+its columns, code is highlighted as in the drawing, callouts, wiki links, tags, mentions and review marks
+keep their colors. The editor searches and replaces in the source, pastes HTML from the clipboard as
+Markdown, frames text with Ctrl+B and Ctrl+I, renumbers a numbered list and edits front matter by the
+types of its values — see [Editor](Editor).
 
 ## Sources
 

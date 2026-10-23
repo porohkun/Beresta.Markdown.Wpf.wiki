@@ -108,6 +108,27 @@ Hidden text.
 :::
 ```
 
+## Folding in the source
+
+By default whether a block is expanded lives in the viewer only. While controls edit the source —
+`AreControlsEditable`, see [Ticking tasks](Task-Lists#ticking-tasks) — expanding and collapsing
+writes into the source the way the syntax marks it, the HTML `<details>` included:
+
+| Block | Expanded | Collapsed |
+|---|---|---|
+| `<details>` | `<details open>` | the `open` attribute is removed in any spelling: `open`, `open=""`, `open="open"` |
+| Obsidian callout | `> [!faq]+` | `> [!faq]-` |
+| MkDocs admonition | `???+ tip` | `??? tip` |
+| container `:::details`, `:::spoiler` | `state="open"` in the braces after the name: `:::details {state="open"} Title` | the parameters with `open` are removed, and empty braces with them |
+
+The rest of the line stays as written: other attributes, the title, other parameters.
+
+## In the source of the editor
+
+In the [editor](Editor) the lines of a callout get a bar in the color of its kind,
+`Md.Callout.<Kind>.Brush`, and the kind in the title line — `[!note]`, the word after `!!!` or `:::` —
+the same color. A kind without its own brush is drawn as `note`, as in the drawing.
+
 ## Copy as Markdown
 
 The callouts of all three extensions are copied in the Obsidian syntax — `> [!KIND]` with the fold
