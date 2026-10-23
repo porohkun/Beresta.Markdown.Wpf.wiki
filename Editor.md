@@ -47,20 +47,23 @@ The editor lives in your scrolling like the viewer. The XAML namespace is the sa
 </ScrollViewer>
 ```
 
-The source lives in the document of AvalonEdit. The edited text goes to `Markdown` a second after the
-last edit and at least every five seconds while typing goes on; a two-way binding hands it to your
-application. `CommitText()` hands it over at once — call it before saving.
-
-**`MainWindow.xaml.cs`**, before saving the file:
-
-```csharp
-Editor.CommitText();
-File.WriteAllText(path, Editor.Markdown);
-```
+The source lives in the document of AvalonEdit. The edited text goes to `Markdown` after every edit,
+and a two-way binding hands it to your application at once: read it whenever you like, before saving
+too. The drawing catches up with the text a second after the last edit, at least every five seconds while
+typing goes on, and at once when the editor loses the keyboard focus; `CommitText()` draws it at once.
 
 A new `Markdown` from your application goes into AvalonEdit the way AvalonEdit takes a new text: the
-caret goes to the start, the undo history is cleared, the edited blocks are drawn again. Merging the
-edits of the user with a text from outside is up to the application.
+caret goes to the start, the undo history is cleared, the edited blocks are drawn again — right for
+another document. With `MergeExternalText="True"` a text that differs lands as one edit of the part
+between the common start and end: the caret and the selection stay on their text, the edit is one step of
+undo, the edited blocks stay open, and the page does not follow the caret — right for the same document
+changed from outside.
+
+**`MainWindow.xaml`**, a page that the application also changes:
+
+```xml
+<md:MarkdownEditor Markdown="{Binding Text, Mode=TwoWay}" EditMode="Full" MergeExternalText="True" />
+```
 
 ## Modes
 
@@ -90,7 +93,7 @@ the blocks it left are drawn again. An unclosed code fence turns everything belo
 edited blocks grow to cover it.
 
 Switching the mode keeps the caret and the scrolling. In `Blocks` nothing is edited until a click or a
-key; leaving to `View` hands the text over.
+key; leaving to `View` draws the typed text at once.
 
 ## Keys and mouse
 
@@ -103,7 +106,7 @@ key; leaving to `View` hands the text over.
 | arrows, Ctrl+Home, Ctrl+End | across the whole document; the block the caret comes to becomes edited |
 | PageUp, PageDown | by the height of the screen, not of the edited blocks |
 | Ctrl+A | selects the whole source, and it all becomes edited |
-| Esc, the editor loses focus | the edited blocks are drawn again; the typed text stays and goes to `Markdown` at once |
+| Esc, the editor loses focus | the edited blocks are drawn again; the typed text stays and is drawn at once |
 | Enter in a list item | a new item with the same marker: the next number, `- [ ] ` after a task; in an item with only a marker — leaves the list. Inside a quote or a callout the new item keeps the `>` of the line |
 | Enter in a quote | the new line starts with the same `>`; on a line with only `>` — leaves the quote, one level at a time |
 | Tab, Shift+Tab in a list item | moves the item with all its lines under the text of the item above, or back to its parent; a selection across several items moves each of them |
@@ -135,9 +138,11 @@ English by default — see [Theming](Theming#interface-strings).
 | Members | What for |
 |---|---|
 | `Undo()`, `Redo()`, `CanUndo`, `CanRedo` | undo of AvalonEdit: typing, task boxes, folding and fields of the properties card are in it; the caret goes to the undone place |
-| `SourceCaretOffset`, `SourceSelectionStart`, `SourceSelectionLength`, `SelectSource(start, length)` | the caret and the selection in the source; in `Blocks` their blocks become edited. `SelectionStart` and `SelectionLength` of the viewer are the selection in the drawing |
+| `SourceCaretOffset`, `SourceSelectionStart`, `SourceSelectionLength`, `SelectSource(start, length)` | the caret and the selection in the source; in `Blocks` their blocks become edited. `SourceSelectionStart` and `SourceSelectionLength` are dependency properties that bind both ways: a toolbar of a view model reads and sets the selection through them. `SelectionStart` and `SelectionLength` of the viewer are the selection in the drawing |
+| `SourceSelectionChanged` — event | the caret or the selection in the source moved |
 | `InsertText(text)` | text in place of the selection or at the caret |
-| `CommitText()` | the edited text goes to `Markdown` at once |
+| `ReplaceSource(start, length, text)` | text in place of a piece of the source in one step of undo; the caret and the selection stay on their text, and the page does not follow the caret |
+| `CommitText()` | the edited text is drawn at once, without the pause after the last edit |
 | `SourceChanged` — event | every edit of the source: the place, how much went away, what came in |
 | `TextEditor` | AvalonEdit itself: its options and everything else |
 
@@ -145,6 +150,15 @@ English by default — see [Theming](Theming#interface-strings).
 
 ```csharp
 private void OnInsertLink(object sender, RoutedEventArgs e) => Editor.InsertText("[text](https://example.com)");
+```
+
+**`MainWindow.xaml`**, the selection of the source in the view model:
+
+```xml
+<md:MarkdownEditor Markdown="{Binding Text, Mode=TwoWay}"
+                   SourceSelectionStart="{Binding SelectionStart}"
+                   SourceSelectionLength="{Binding SelectionLength}"
+                   EditMode="Full" />
 ```
 
 A click on a task box asks for the edit with the routed event `SourceEditRequested`, as in the viewer.

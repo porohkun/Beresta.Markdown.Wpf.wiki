@@ -164,7 +164,8 @@ the [editor](Editor) puts AvalonEdit there this way. Protected members:
 | `ReleaseSourceWindow()` | lets your element go before it moves to other lines: the document does not scroll after it; `HoldSourceWindow()` keeps it again at the new place |
 | `TopBlockSpans` | places of the top-level blocks of the last parse, blank lines included |
 | `OnDocumentApplied()` | a new parse has been laid on the document |
-| `ShownMarkdown` | the text of the shown document: places of the model and of edits are in it; while a long text is parsed in the background, it lags behind `Markdown` |
+| `OnMarkdownChanged()`, `ParseMarkdown()` | a new `Markdown` came: by default the viewer parses it at once, and your override may leave it to a later `ParseMarkdown()` — the editor parses its own typing so, a moment after the last edit |
+| `ShownMarkdown` | the text of the shown document: places of the model and of edits are in it; while a long text is parsed in the background or the parse waits for `ParseMarkdown()`, it lags behind `Markdown` |
 | `ApplySourceEdit(edit)` | applies an edit of the source that no handler of `SourceEditRequested` took; by default — to `Markdown` |
 | `GetSourceLook()` | how the source of the shown document looks — [Extensions](Extensions#the-look-in-the-source) |
 
